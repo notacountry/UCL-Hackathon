@@ -1,4 +1,10 @@
-from pathlib import Path
+import sys
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from variant_generator import VariantGenerator
 
 def main():
@@ -16,6 +22,9 @@ def main():
         print(f"Variant generation failed: {e}")
         return
 
+    print("\nInput:\n")
+    print(f"Base Prompt:\n{prompt}\n")
+    print(f"Importance Guidance:\n{importance}\n")
     print("\nGenerated prompt variants:\n")
     for i, v in enumerate(variants, start=1):
         print(f"{i}. {v}\n")

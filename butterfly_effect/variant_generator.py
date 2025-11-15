@@ -1,8 +1,7 @@
 from typing import Any, Dict, List, Optional
 import re
 import json
-import requests
-import sys
+import core.react_agent.holistic_ai_bedrock as holistic_ai_bedrock
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -95,13 +94,8 @@ class VariantGenerator:
         """Calls Holistic AI Bedrock. Raises RuntimeError if Bedrock
         credentials are not found in `env`.
         """
-        try:
-            from react_agent.holistic_ai_bedrock import get_chat_model
-        except Exception as e:
-            raise RuntimeError(f"Failed to import HolisticAIBedrock helper: {e}")
-
         model_name = env.get('HOLISTIC_AI_MODEL')
-        llm = get_chat_model(model_name)
+        llm = holistic_ai_bedrock.get_chat_model(model_name)
 
         # Convert dict messages into BaseMessage objects
         lc_messages = []
