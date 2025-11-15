@@ -43,12 +43,12 @@ class VariantGenerator:
         # Build an instruction for the model
         instruction = (
             "You are a prompt-authoring assistant. Given the base prompt and an "
-            "importance prompt that highlights which parts are important, produce"
+            "importance prompt that highlights which parts of the prompt are important, produce"
             f" {num_variants} distinct, high-quality variants of the base prompt."
             " Output only a JSON array of strings (no extra commentary). Each array"
             " element should be a full prompt variant suitable for feeding to an LLM.\n\n"
             "BASE PROMPT:\n" + base + "\n\n"
-            "IMPORTANCE:\n" + (self.importance_prompt.strip() if self.importance_prompt else "None")
+            "IMPORTANCE:\n" + (self.importance_prompt.strip() if self.importance_prompt else "Not specified.")
         )
 
         messages = [
@@ -63,8 +63,6 @@ class VariantGenerator:
             raise RuntimeError(f"AI call failed: {e}")
 
         # Expect resp_text to be a JSON array of strings; try to parse
-        import json
-
         variants: List[str] = []
         try:
             parsed = json.loads(resp_text)
@@ -82,71 +80,43 @@ class VariantGenerator:
         return variants
 
     def _call_ai(self, messages: List[Dict[str, str]], env: Dict[str, str], n: int) -> str:
-        """Call an available LLM provider and return the raw text response.
-
-        Prefers OpenAI when `OPENAI_API_KEY` is present in `env`. Otherwise
-        attempts Holistic AI Bedrock when `HOLISTIC_AI_API_TOKEN` and
-        `HOLISTIC_AI_TEAM_ID` are present. Raises RuntimeError if no creds.
+        """Calls Holistic AI Bedrock. Raises RuntimeError if Bedrock
+        credentials are not found in `env`.
         """
-        # 1) OpenAI
-        openai_key = env.get('OPENAI_API_KEY') or env.get('OPENAI_KEY')
-        if openai_key:
-            model = env.get('OPENAI_MODEL', 'gpt-4')
-            url = 'https://api.openai.com/v1/chat/completions'
-            payload = {
-                'model': model,
-                'messages': messages,
-                'n': 1,
-                'max_tokens': 1024,
-            }
-            headers = {
-                'Content-Type': 'application/json',
-                'Authorization': f'Bearer {openai_key}',
-            }
-            resp = requests.post(url, headers=headers, json=payload, timeout=60)
-            resp.raise_for_status()
-            data = resp.json()
-            # Expecting Chat Completions format
-            try:
-                return data['choices'][0]['message']['content']
-            except Exception:
-                return json.dumps(data)
-
-        # 2) Holistic AI Bedrock fallback
         team_id = env.get('HOLISTIC_AI_TEAM_ID')
         api_token = env.get('HOLISTIC_AI_API_TOKEN')
-        if team_id and api_token:
-            endpoint = env.get(
-                'HOLISTIC_API_ENDPOINT',
-                'https://ctwa92wg1b.execute-api.us-east-1.amazonaws.com/prod/invoke',
-            )
-            payload = {
-                'team_id': team_id,
-                'api_token': api_token,
-                'model': env.get('HOLISTIC_AI_MODEL', 'us.anthropic.claude-3-5-sonnet-20241022-v2:0'),
-                'messages': messages,
-                'max_tokens': 1024,
-            }
-            headers = {
-                'Content-Type': 'application/json',
-                'X-Team-ID': team_id,
-                'X-API-Token': api_token,
-            }
-            resp = requests.post(endpoint, headers=headers, json=payload, timeout=60)
-            resp.raise_for_status()
-            data = resp.json()
-            # Try to extract text similarly to HolisticAIBedrock._generate
-            if isinstance(data, dict):
-                if 'content' in data and len(data['content']) > 0:
-                    first = data['content'][0]
-                    if isinstance(first, dict):
-                        return first.get('text', json.dumps(first))
-                    return str(first)
-                if 'text' in data:
-                    return data['text']
-            return json.dumps(data)
+        if not (team_id and api_token):
+            raise RuntimeError('HOLISTIC_AI_TEAM_ID and HOLISTIC_AI_API_TOKEN must be set in .env')
 
-        raise RuntimeError('No supported LLM API key found in environment (.env)')
+        endpoint = env.get(
+            'HOLISTIC_API_ENDPOINT',
+            'https://ctwa92wg1b.execute-api.us-east-1.amazonaws.com/prod/invoke',
+        )
+        payload = {
+            'team_id': team_id,
+            'api_token': api_token,
+            'model': env.get('HOLISTIC_AI_MODEL', 'us.anthropic.claude-3-5-sonnet-20241022-v2:0'),
+            'messages': messages,
+            'max_tokens': 1024,
+        }
+        headers = {
+            'Content-Type': 'application/json',
+            'X-Team-ID': team_id,
+            'X-API-Token': api_token,
+        }
+        resp = requests.post(endpoint, headers=headers, json=payload, timeout=60)
+        resp.raise_for_status()
+        data = resp.json()
+        # Try to extract text similarly to HolisticAIBedrock._generate
+        if isinstance(data, dict):
+            if 'content' in data and len(data['content']) > 0:
+                first = data['content'][0]
+                if isinstance(first, dict):
+                    return first.get('text', json.dumps(first))
+                return str(first)
+            if 'text' in data:
+                return data['text']
+        return json.dumps(data)
 
     def as_dict(self) -> Dict[str, Any]:
         return {
