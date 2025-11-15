@@ -8,12 +8,6 @@ import logging
 
 logging.getLogger("langchain").setLevel(logging.INFO)
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGCHAIN_API_KEY"] = "dummy"
-
-os.environ["HOLISTIC_AI_TEAM_ID"] = None
-
-# API key. DO NOT PUSHH
-os.environ["HOLISTIC_AI_API_TOKEN"] = None
 
 env_path = Path('../.env')
 if env_path.exists():
@@ -53,7 +47,7 @@ class TaskSolvingAgent(Agent):
     def __init__(self, agent):
         self.agent = agent
         self.lastResponse = None
-        self.lastResponseTime
+        self.lastResponseTime = None
 
     def sendPrompt(self, prompt: str) -> Any:
         startTime = time.time()
@@ -86,10 +80,14 @@ response = agent.sendPrompt(question)
 
 
 print("\nResponse:")
-if response and 'messages' in response:
-    print(response['messages'][-1].content)
+if response and isinstance(response, dict) and 'messages' in response:
+    try:
+        print(response['messages'][-1].content)
+    except Exception:
+        print(response)
     print()
 else:
     print(response)
 
+elapsed = agent.lastResponseTime if getattr(agent, 'lastResponseTime', None) is not None else 0.0
 print(f"\nTime elapsed: {elapsed:.2f}s")

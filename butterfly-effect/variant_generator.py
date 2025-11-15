@@ -2,7 +2,9 @@ from typing import Any, Dict, List, Optional
 import re
 import json
 import requests
-import env_handler
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 
 from langchain_core.messages import (
     BaseMessage,
@@ -38,7 +40,20 @@ class VariantGenerator:
         if not base:
             return []
 
-        env = env_handler._load_env()
+        # Ensure .env from repo root is loaded so credentials are available
+        # in `os.environ`. The repo root is the parent of this file's parent.
+        repo_root = Path(__file__).resolve().parents[1]
+        env_file = repo_root / '.env'
+        if env_file.exists():
+            load_dotenv(str(env_file))
+
+        # Read required Holistic Bedrock credentials from environment
+        env = {
+            'HOLISTIC_AI_TEAM_ID': os.getenv('HOLISTIC_AI_TEAM_ID'),
+            'HOLISTIC_AI_API_TOKEN': os.getenv('HOLISTIC_AI_API_TOKEN'),
+            'HOLISTIC_API_ENDPOINT': os.getenv('HOLISTIC_API_ENDPOINT'),
+            'HOLISTIC_AI_MODEL': os.getenv('HOLISTIC_AI_MODEL'),
+        }
 
         # Build an instruction for the model
         instruction = (
