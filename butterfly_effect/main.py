@@ -8,6 +8,25 @@ if str(ROOT) not in sys.path:
 
 from variant_generator import VariantGenerator
 from butterfly_effect.orchestrator import Orchestrator
+from butterfly_effect.task_solving import TaskSolvingAgent
+
+def test_task_solving():
+    prompt = (
+        "Provide a concise summary of why onboarding wording may affect user retention, "
+        "and list two suggested A/B test ideas."
+    )
+
+    model_name = "claude-3-5-sonnet"
+    agent = TaskSolvingAgent(model_name=model_name)
+
+    try:
+        out = agent.run(prompt)
+    except Exception as e:
+        print(f"TaskSolvingAgent failed: {e}")
+        return
+
+    print("TaskSolvingAgent output:\n")
+    print(out)
 
 def test_variant_generator():
     # Example prompt and importance guidance
@@ -41,4 +60,4 @@ def test_orchestrator():
     print(json.dumps(cfg, indent=2))
 
 if __name__ == "__main__":
-    test_orchestrator()
+    test_task_solving()
