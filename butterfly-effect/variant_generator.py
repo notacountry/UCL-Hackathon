@@ -2,6 +2,7 @@ from typing import Any, Dict, List, Optional
 import re
 import json
 import requests
+import sys
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -34,14 +35,10 @@ class VariantGenerator:
         Returns:
             A list of prompt variant strings.
         """
-        # Use an LLM to generate variants. Prefer OpenAI when an API key is
-        # available; otherwise attempt Holistic AI Bedrock using .env creds.
         base = self.prompt.strip()
         if not base:
             return []
 
-        # Ensure .env from repo root is loaded so credentials are available
-        # in `os.environ`. The repo root is the parent of this file's parent.
         repo_root = Path(__file__).resolve().parents[1]
         env_file = repo_root / '.env'
         if env_file.exists():
@@ -55,11 +52,11 @@ class VariantGenerator:
             'HOLISTIC_AI_MODEL': os.getenv('HOLISTIC_AI_MODEL'),
         }
 
-        # Build an instruction for the model
+        # Instructions
         instruction = (
-            "You are a prompt-authoring assistant. Given the base prompt and an "
+            "You are testing the robustness of AI models using the butterfly effect. Given the base prompt and an "
             "importance prompt that highlights which parts of the prompt are important, produce"
-            f" {num_variants} distinct, high-quality variants of the base prompt."
+            f" {num_variants} distinct variants of the base prompt, changing one or two words in each variant."
             " Output only a JSON array of strings (no extra commentary). Each array"
             " element should be a full prompt variant suitable for feeding to an LLM.\n\n"
             "BASE PROMPT:\n" + base + "\n\n"
@@ -98,40 +95,33 @@ class VariantGenerator:
         """Calls Holistic AI Bedrock. Raises RuntimeError if Bedrock
         credentials are not found in `env`.
         """
-        team_id = env.get('HOLISTIC_AI_TEAM_ID')
-        api_token = env.get('HOLISTIC_AI_API_TOKEN')
-        if not (team_id and api_token):
-            raise RuntimeError('HOLISTIC_AI_TEAM_ID and HOLISTIC_AI_API_TOKEN must be set in .env')
+        try:
+            from react_agent.holistic_ai_bedrock import get_chat_model
+        except Exception as e:
+            raise RuntimeError(f"Failed to import HolisticAIBedrock helper: {e}")
 
-        endpoint = env.get(
-            'HOLISTIC_API_ENDPOINT',
-            'https://ctwa92wg1b.execute-api.us-east-1.amazonaws.com/prod/invoke',
-        )
-        payload = {
-            'team_id': team_id,
-            'api_token': api_token,
-            'model': env.get('HOLISTIC_AI_MODEL', 'us.anthropic.claude-3-5-sonnet-20241022-v2:0'),
-            'messages': messages,
-            'max_tokens': 1024,
-        }
-        headers = {
-            'Content-Type': 'application/json',
-            'X-Team-ID': team_id,
-            'X-API-Token': api_token,
-        }
-        resp = requests.post(endpoint, headers=headers, json=payload, timeout=60)
-        resp.raise_for_status()
-        data = resp.json()
-        # Try to extract text similarly to HolisticAIBedrock._generate
-        if isinstance(data, dict):
-            if 'content' in data and len(data['content']) > 0:
-                first = data['content'][0]
-                if isinstance(first, dict):
-                    return first.get('text', json.dumps(first))
-                return str(first)
-            if 'text' in data:
-                return data['text']
-        return json.dumps(data)
+        model_name = env.get('HOLISTIC_AI_MODEL')
+        llm = get_chat_model(model_name)
+
+        # Convert dict messages into BaseMessage objects
+        lc_messages = []
+        for m in messages:
+            role = m.get('role', 'user')
+            content = m.get('content', '')
+            if role == 'system':
+                lc_messages.append(SystemMessage(content=content))
+            else:
+                lc_messages.append(HumanMessage(content=content))
+
+        # Call the model using its _generate method and extract text
+        result = llm._generate(messages=lc_messages)
+        try:
+            content = result.generations[0].message.content
+            if isinstance(content, str):
+                return content
+            return json.dumps(content)
+        except Exception as e:
+            raise RuntimeError(f"Failed to extract generation content: {e}")
 
     def as_dict(self) -> Dict[str, Any]:
         return {
