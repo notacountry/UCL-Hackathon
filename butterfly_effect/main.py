@@ -1,13 +1,15 @@
 import sys
 import pathlib
+import json
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from variant_generator import VariantGenerator
+from butterfly_effect.orchestrator import Orchestrator
 
-def main():
+def test_variant_generator():
     # Example prompt and importance guidance
     prompt = (
         "Summarize the latest user retention metrics and recommend the top 3 actions "
@@ -29,6 +31,14 @@ def main():
     for i, v in enumerate(variants, start=1):
         print(f"{i}. {v}\n")
 
+def test_orchestrator():
+    # Dummy explainer output (the orchestrator expects a JSON array/string)
+    explainer_output = '[{"text":"Huge difference in prompts which use the word onboarding vs synonyms"}]'
+
+    orchestrator = Orchestrator()
+    cfg = orchestrator.orchestrate(explainer_output=explainer_output)
+    print("Orchestrator returned:\n")
+    print(json.dumps(cfg, indent=2))
 
 if __name__ == "__main__":
-    main()
+    test_orchestrator()
