@@ -9,6 +9,7 @@ if str(ROOT) not in sys.path:
 from variant_generator import VariantGenerator
 from butterfly_effect.orchestrator import Orchestrator
 from butterfly_effect.task_solving import TaskSolvingAgent
+from sentence_transformers import SentenceTransformer
 
 def test_task_solving():
     prompt = (
@@ -59,5 +60,21 @@ def test_orchestrator():
     print("Orchestrator returned:\n")
     print(json.dumps(cfg, indent=2))
 
+def test_embedding_simple():
+    """Create an embedding for a simple sentence and print a brief summary."""
+    texts = ["This is a test sentence for embeddings."]
+
+    try:
+        model = SentenceTransformer("all-MiniLM-L6-v2")
+    except Exception:
+        print("Please install sentence-transformers to run this test: pip install sentence-transformers")
+        raise
+
+    embs = model.encode(texts, show_progress_bar=False)
+    vec = embs[0].tolist() if hasattr(embs[0], 'tolist') else list(embs[0])
+    print("\nEmbedding created locally for:\n ", texts[0])
+    print("Vector length:", len(vec))
+    print("First 10 values:", [round(x, 6) for x in vec[:10]])
+
 if __name__ == "__main__":
-    test_task_solving()
+    test_embedding_simple()
