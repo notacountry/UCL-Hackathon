@@ -75,6 +75,26 @@ class Orchestrator:
                             # take up to the last 5 entries for context
                             if isinstance(hist, list) and len(hist) > 0:
                                 extra_history = hist[-5:]
+                                # Normalize any entries where `explanation` is a JSON string
+                                for idx, item in enumerate(extra_history):
+                                    try:
+                                        if isinstance(item, dict) and "explanation" in item and isinstance(item["explanation"], str):
+                                            try:
+                                                parsed = json.loads(item["explanation"])
+                                                extra_history[idx]["explanation"] = parsed
+                                            except Exception:
+                                                # leave the string as-is if it isn't valid JSON
+                                                pass
+                                        elif isinstance(item, str):
+                                            # entry is a raw string; attempt to parse JSON, otherwise wrap
+                                            try:
+                                                parsed = json.loads(item)
+                                                extra_history[idx] = {"explanation": parsed}
+                                            except Exception:
+                                                extra_history[idx] = {"explanation": item}
+                                    except Exception:
+                                        # skip normalization errors
+                                        pass
                     except Exception:
                         extra_history = None
         except Exception:

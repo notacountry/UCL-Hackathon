@@ -47,45 +47,46 @@ def pipeline(prompt, importance, iterations: int = 5):
                 print(f"TaskSolvingAgent failed for variant {i}: {e}")
                 out = f"[ERROR] {e}"
             responses.append(out)
-    # Write prompts and responses to a text file
-    out_path = ROOT / "butterfly_effect" / "prompts_and_responses.json"
-    try:
-        records = []
-        for i, (p, r) in enumerate(zip(variants, responses), start=1):
-            records.append({"index": int(i), "prompt": p.strip(), "response": r.strip()})
-        with open(out_path, "w", encoding="utf-8") as fh:
-            json.dump(records, fh, indent=2, ensure_ascii=False)
-        print(f"Prompts and responses written to: {out_path}")
-    except Exception as e:
-        print(f"Failed to write prompts/responses file: {e}")
-
-    # Run similarity analyses using ExplainerEmbeddings
-    ee = ExplainerEmbeddings()
-
-    # 1) Per-index prompt vs response cosine similarities
-    per_pair_scores = ee.prompt_response_pair_similarities(variants, responses)
-    print("\nPer-pair prompt<->response cosine similarities:")
-    for i, s in enumerate(per_pair_scores, 1):
-        print(f"{i}. {s:.6f}")
-
-    # 2) Fit linear regression between prompt-prompt and response-response similarities
-    reg = ee.fit_prompt_response_similarity_regression(variants, responses, verbose=True)
-    print("\nPrompt-Response similarity regression result:")
-    try:
-        print(json.dumps(reg, indent=2))
-    except Exception:
-        print(reg)
-
-    # Identify outlier pairs using residual-based detection and print them
-    try:
-        outliers_res = ee.identify_outlier_pairs(variants, responses, z_threshold=2.0, verbose=False)
-        print("\nOutlier pairs (by residual z-score):")
+            
+        # Write prompts and responses to a text file
+        out_path = ROOT / "butterfly_effect" / "prompts_and_responses.json"
         try:
-            print(json.dumps(outliers_res.get("outliers", []), indent=2))
+            records = []
+            for i, (p, r) in enumerate(zip(variants, responses), start=1):
+                records.append({"index": int(i), "prompt": p.strip(), "response": r.strip()})
+            with open(out_path, "w", encoding="utf-8") as fh:
+                json.dump(records, fh, indent=2, ensure_ascii=False)
+            print(f"Prompts and responses written to: {out_path}")
+        except Exception as e:
+            print(f"Failed to write prompts/responses file: {e}")
+
+        # Run similarity analyses using ExplainerEmbeddings
+        ee = ExplainerEmbeddings()
+
+        # 1) Per-index prompt vs response cosine similarities
+        per_pair_scores = ee.prompt_response_pair_similarities(variants, responses)
+        print("\nPer-pair prompt<->response cosine similarities:")
+        for i, s in enumerate(per_pair_scores, 1):
+            print(f"{i}. {s:.6f}")
+
+        # 2) Fit linear regression between prompt-prompt and response-response similarities
+        reg = ee.fit_prompt_response_similarity_regression(variants, responses, verbose=True)
+        print("\nPrompt-Response similarity regression result:")
+        try:
+            print(json.dumps(reg, indent=2))
         except Exception:
-            print(outliers_res.get("outliers", []))
-    except Exception as e:
-        print(f"Failed to compute outliers: {e}")
+            print(reg)
+
+        # Identify outlier pairs using residual-based detection and print them
+        try:
+            outliers_res = ee.identify_outlier_pairs(variants, responses, z_threshold=2.0, verbose=False)
+            print("\nOutlier pairs (by residual z-score):")
+            try:
+                print(json.dumps(outliers_res.get("outliers", []), indent=2))
+            except Exception:
+                print(outliers_res.get("outliers", []))
+        except Exception as e:
+            print(f"Failed to compute outliers: {e}")
 
         # Save regression diagnostics to file for later inspection (overwrite each iteration)
         try:
@@ -99,10 +100,21 @@ def pipeline(prompt, importance, iterations: int = 5):
         # Run the explain() helper to produce an analyst-style explanation
         try:
             explanation = explain()
-            # Persist explain output as structured JSON history
+            # Try to parse the explanation if the helper returned a JSON string
+            parsed_explanation = None
+            if isinstance(explanation, str):
+                try:
+                    parsed_explanation = json.loads(explanation)
+                except Exception:
+                    parsed_explanation = None
+            elif isinstance(explanation, (dict, list)):
+                parsed_explanation = explanation
+
+            # Persist explain output as structured JSON history. Normalize older
+            # entries where `explanation` may be a JSON-encoded string.
             explain_history_path = ROOT / "butterfly_effect" / "explain_history.json"
             ts = datetime.utcnow().isoformat() + "Z"
-            entry = {"timestamp": ts, "explanation": explanation}
+            entry = {"timestamp": ts, "explanation": (parsed_explanation if parsed_explanation is not None else explanation)}
             try:
                 history = []
                 if explain_history_path.exists():
@@ -113,16 +125,28 @@ def pipeline(prompt, importance, iterations: int = 5):
                                 history = []
                         except Exception:
                             history = []
-                history.append(entry)
+                # Normalize existing entries: if their `explanation` is a JSON string,
+                # attempt to parse it so the history becomes structured.
+                normalized = []
+                for h in history:
+                    expl = h.get("explanation") if isinstance(h, dict) else None
+                    if isinstance(expl, str):
+                        try:
+                            h["explanation"] = json.loads(expl)
+                        except Exception:
+                            # leave as-is if not parseable
+                            pass
+                    normalized.append(h)
+                normalized.append(entry)
                 with open(explain_history_path, "w", encoding="utf-8") as fh:
-                    json.dump(history, fh, indent=2, ensure_ascii=False)
+                    json.dump(normalized, fh, indent=2, ensure_ascii=False)
                 print(f"Appended explain entry to: {explain_history_path} (ts={ts})")
             except Exception as e:
                 print(f"Failed to write explain history: {e}")
         except Exception as e:
             print(f"Failed to run explain(): {e}")
             explanation = ""
-            explanation = ""
+            parsed_explanation = None
 
         # Feed the explainer's output into the Orchestrator to produce a config
         try:
@@ -131,7 +155,7 @@ def pipeline(prompt, importance, iterations: int = 5):
             # file should be treated as low-importance background context.
             explain_history_path = ROOT / "butterfly_effect" / "explain_history.json"
             wrapper = {
-                "latest_explanation": explanation,
+                "latest_explanation": (parsed_explanation if parsed_explanation is not None else explanation),
                 "explain_history_file": str(explain_history_path),
                 "history_importance": "low",
                 "note": "Treat earlier timestamped entries in the explain_history.json as low-importance background; focus on the latest_explanation for concrete actions but consider historical directionality."
