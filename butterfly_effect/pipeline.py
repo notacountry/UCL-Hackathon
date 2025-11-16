@@ -28,6 +28,10 @@ def pipeline(prompt, importance, iterations: int = 5):
     current_prompt = prompt
     current_importance = importance
     fixed_reg = None
+    
+    # Initialize for final status update (defined here to avoid linter warnings)
+    status_path = ROOT / "butterfly_effect" / "json_dump" / "ui_status.json"
+    status_obj = {"status": "running", "current_iteration": 0, "total_iterations": iterations}
 
     for iteration in range(1, iterations + 1):
         print(f"\n=== Pipeline iteration {iteration}/{iterations} ===")
@@ -320,19 +324,27 @@ def pipeline(prompt, importance, iterations: int = 5):
             from butterfly_effect.summariser import Summariser
             summary = Summariser().summarize_history()
 
-        # write summary to json_dump
-        summary_path = ROOT / "butterfly_effect" / "json_dump" / "summariser_summary.txt"
+        # write summary to both .txt and .json (for UI compatibility)
+        summary_txt_path = ROOT / "butterfly_effect" / "json_dump" / "summariser_summary.txt"
+        summary_json_path = ROOT / "butterfly_effect" / "json_dump" / "summariser_summary.json"
         try:
-            summary_path.parent.mkdir(parents=True, exist_ok=True)
+            summary_txt_path.parent.mkdir(parents=True, exist_ok=True)
         except Exception:
             pass
         try:
-            with open(summary_path, "w", encoding="utf-8") as fh:
+            # Write .txt file (existing behavior)
+            with open(summary_txt_path, "w", encoding="utf-8") as fh:
                 json.dump(summary, fh, indent=2, ensure_ascii=False)
-            print(f"Summariser output written to: {summary_path}")
+            print(f"Summariser output written to: {summary_txt_path}")
+            
+            # Write .json file (new for UI)
+            with open(summary_json_path, "w", encoding="utf-8") as fh:
+                json.dump(summary, fh, indent=2, ensure_ascii=False)
+            print(f"Summariser output written to: {summary_json_path}")
+            
             # final UI status
             try:
-                status_obj.update({"status": "done", "summariser_summary_path": str(summary_path)})
+                status_obj.update({"status": "done", "summariser_summary_path": str(summary_json_path)})
                 with open(status_path, "w", encoding="utf-8") as sf:
                     json.dump(status_obj, sf, indent=2, ensure_ascii=False)
             except Exception:
