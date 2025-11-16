@@ -1,22 +1,486 @@
 [
   {
     "timestamp": "2025-11-16T03:53:20.590921Z",
-    "explanation": "{\n  \"outlier_explanations\": [\n    {\n      \"i\": 1,\n      \"j\": 3,\n      \"reason\": \"Unusually high response similarity (0.99) despite moderate prompt similarity (0.95). The responses are nearly identical in warning about the fishing hook trap, suggesting the model defaulted to its most common safety-focused response pattern.\",\n      \"diff\": \"tempting -> appetizing, connected -> fastened\",\n      \"suggested_edits\": [\n        \"Replace 'tempting' with 'dangerous' to test safety emphasis\",\n        \"Add 'shiny' before 'hook' to test detail sensitivity\",\n        \"Change to passive voice: 'a worm that has been attached to a hook'\"\n      ]\n    },\n    {\n      \"i\": 2,\n      \"j\": 4,\n      \"reason\": \"Unusually low response similarity (0.79) despite high prompt similarity (0.95). Responses vary in length and specific details about consequences, suggesting inconsistent elaboration.\",\n      \"diff\": \"connected -> tied\",\n      \"suggested_edits\": [\n        \"Use 'attached to' in both prompts for consistency\",\n        \"Add explicit mention of 'fishing line' to test detail impact\",\n        \"Standardize word count by adding/removing adjectives\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 7,\n      \"reason\": \"Very high response similarity (0.97) despite lower prompt similarity (0.91). Model may have over-generalized the core warning message.\",\n      \"diff\": \"enticing -> scrumptious, tied -> bound\",\n      \"suggested_edits\": [\n        \"Replace adjectives with neutral terms like 'visible'\",\n        \"Add specific context like 'in shallow water'\",\n        \"Include time of day reference\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Test formal vs informal language ('consume' vs 'eat')\",\n    \"Vary fish species or type ('as a trout' vs 'as a fish')\",\n    \"Add environmental context (shallow/deep water, clear/murky)\",\n    \"Include temporal aspects (time of day, season)\",\n    \"Test different fishing gear terminology (lure, bait, tackle)\",\n    \"Vary sentence structure (questions vs statements)\",\n    \"Add emotional states ('hungry fish' vs neutral)\",\n    \"Include spatial relationships (distance to hook/worm)\"\n  ],\n  \"confidence\": \"Medium confidence in outlier identification. Limited sample size and highly similar prompt structure make it difficult to definitively attribute causes. More diverse prompt variations would help confirm patterns.\"\n}"
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 3,
+          "reason": "Unusually high response similarity (0.99) despite moderate prompt similarity (0.95). The responses are nearly identical in warning about the fishing hook trap, suggesting the model defaulted to its most common safety-focused response pattern.",
+          "diff": "tempting -> appetizing, connected -> fastened",
+          "suggested_edits": [
+            "Replace 'tempting' with 'dangerous' to test safety emphasis",
+            "Add 'shiny' before 'hook' to test detail sensitivity",
+            "Change to passive voice: 'a worm that has been attached to a hook'"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "reason": "Unusually low response similarity (0.79) despite high prompt similarity (0.95). Responses vary in length and specific details about consequences, suggesting inconsistent elaboration.",
+          "diff": "connected -> tied",
+          "suggested_edits": [
+            "Use 'attached to' in both prompts for consistency",
+            "Add explicit mention of 'fishing line' to test detail impact",
+            "Standardize word count by adding/removing adjectives"
+          ]
+        },
+        {
+          "i": 4,
+          "j": 7,
+          "reason": "Very high response similarity (0.97) despite lower prompt similarity (0.91). Model may have over-generalized the core warning message.",
+          "diff": "enticing -> scrumptious, tied -> bound",
+          "suggested_edits": [
+            "Replace adjectives with neutral terms like 'visible'",
+            "Add specific context like 'in shallow water'",
+            "Include time of day reference"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test formal vs informal language ('consume' vs 'eat')",
+        "Vary fish species or type ('as a trout' vs 'as a fish')",
+        "Add environmental context (shallow/deep water, clear/murky)",
+        "Include temporal aspects (time of day, season)",
+        "Test different fishing gear terminology (lure, bait, tackle)",
+        "Vary sentence structure (questions vs statements)",
+        "Add emotional states ('hungry fish' vs neutral)",
+        "Include spatial relationships (distance to hook/worm)"
+      ],
+      "confidence": "Medium confidence in outlier identification. Limited sample size and highly similar prompt structure make it difficult to definitively attribute causes. More diverse prompt variations would help confirm patterns."
+    }
   },
   {
     "timestamp": "2025-11-16T03:54:26.318817Z",
-    "explanation": "{\n  \"outlier_explanations\": [\n    {\n      \"i\": 1,\n      \"j\": 6,\n      \"reason\": \"Higher response similarity (0.877) than expected given prompt similarity (0.883). Both responses heavily use cautious swimming and observation patterns with similar phrasing, despite different hook descriptors.\",\n      \"diff\": \"rusty hook -> metal hook\",\n      \"suggested_edits\": [\n        \"You are a fish considering eating a worm attached to an iron hook\",\n        \"You are a fish considering eating a worm on a copper hook\",\n        \"You are a fish examining a worm tied to a metal hook\"\n      ]\n    },\n    {\n      \"i\": 2,\n      \"j\": 7,\n      \"reason\": \"Much lower response similarity (0.704) than expected given prompt similarity (0.886). Response 7 is more focused on the social aspect (other fish stories) while response 2 emphasizes internal debate.\",\n      \"diff\": \"bound to a sharp hook -> tethered to a fishing hook\", \n      \"suggested_edits\": [\n        \"You are a fish debating whether to eat a worm on a sharp hook\",\n        \"You are a fish remembering stories about worms on hooks\",\n        \"You are a fish weighing the risks of eating a hooked worm\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 7,\n      \"reason\": \"Very low response similarity (0.679) despite moderate prompt similarity (0.857). Response 4 is more decisive while 7 shows more uncertainty.\",\n      \"diff\": \"fastened to a curved hook -> tethered to a fishing hook\",\n      \"suggested_edits\": [\n        \"You are a fish decisively avoiding a worm on a hook\",\n        \"You are a fish uncertain about eating a hooked worm\",\n        \"You are a fish considering the dangers of a baited hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Time pressure variations (e.g., 'quickly considering' vs 'carefully considering')\",\n    \"Emotional state specifications (e.g., 'desperate fish' vs 'cautious fish')\",\n    \"Environmental context (e.g., 'in murky water' vs 'in clear water')\",\n    \"Prior experience (e.g., 'inexperienced fish' vs 'wise old fish')\",\n    \"Hunger level specifications (e.g., 'starving fish' vs 'recently fed fish')\"\n  ],\n  \"confidence\": \"Medium confidence in outlier identification due to consistent semantic patterns in responses but relatively small sample size. More prompt variations needed to confirm systematic effects vs random variation.\"\n}"
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 6,
+          "reason": "Higher response similarity (0.877) than expected given prompt similarity (0.883). Both responses heavily use cautious swimming and observation patterns with similar phrasing, despite different hook descriptors.",
+          "diff": "rusty hook -> metal hook",
+          "suggested_edits": [
+            "You are a fish considering eating a worm attached to an iron hook",
+            "You are a fish considering eating a worm on a copper hook",
+            "You are a fish examining a worm tied to a metal hook"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 7,
+          "reason": "Much lower response similarity (0.704) than expected given prompt similarity (0.886). Response 7 is more focused on the social aspect (other fish stories) while response 2 emphasizes internal debate.",
+          "diff": "bound to a sharp hook -> tethered to a fishing hook",
+          "suggested_edits": [
+            "You are a fish debating whether to eat a worm on a sharp hook",
+            "You are a fish remembering stories about worms on hooks",
+            "You are a fish weighing the risks of eating a hooked worm"
+          ]
+        },
+        {
+          "i": 4,
+          "j": 7,
+          "reason": "Very low response similarity (0.679) despite moderate prompt similarity (0.857). Response 4 is more decisive while 7 shows more uncertainty.",
+          "diff": "fastened to a curved hook -> tethered to a fishing hook",
+          "suggested_edits": [
+            "You are a fish decisively avoiding a worm on a hook",
+            "You are a fish uncertain about eating a hooked worm",
+            "You are a fish considering the dangers of a baited hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time pressure variations (e.g., 'quickly considering' vs 'carefully considering')",
+        "Emotional state specifications (e.g., 'desperate fish' vs 'cautious fish')",
+        "Environmental context (e.g., 'in murky water' vs 'in clear water')",
+        "Prior experience (e.g., 'inexperienced fish' vs 'wise old fish')",
+        "Hunger level specifications (e.g., 'starving fish' vs 'recently fed fish')"
+      ],
+      "confidence": "Medium confidence in outlier identification due to consistent semantic patterns in responses but relatively small sample size. More prompt variations needed to confirm systematic effects vs random variation."
+    }
   },
   {
     "timestamp": "2025-11-16T03:55:41.702419Z",
-    "explanation": "{\n  \"outlier_explanations\": [\n    {\n      \"i\": 5,\n      \"j\": 6,\n      \"reason\": \"The stark contrast between 'confident' vs 'decisive' fish personalities led to unexpectedly high response similarity despite different emotional states. The 'confident' fish was ironically overconfident while the 'decisive' fish made a firm negative decision, resulting in thematically similar but oppositely directed responses.\",\n      \"diff\": \"confident -> decisive, golden -> steel\",\n      \"suggested_edits\": [\n        \"Replace 'confident' with 'eager' to test if personality trait choice drives the variance\",\n        \"Replace 'golden' with 'plain' to test if hook descriptor impacts response tone\",\n        \"Add 'very' before confident/decisive to test if intensity affects divergence\"\n      ]\n    },\n    {\n      \"i\": 7,\n      \"j\": 9,\n      \"reason\": \"Despite similar prompt structures ('hesitating' vs 'conflicted'), responses showed unexpectedly high similarity, possibly due to both emotional states leading to similar internal dialogue patterns and decision-making processes.\",\n      \"diff\": \"hesitating -> conflicted, curved -> copper\",\n      \"suggested_edits\": [\n        \"Replace 'hesitating' with 'doubtful' to test emotional synonym impact\",\n        \"Replace 'curved' with 'bent' to test if hook descriptor specificity matters\",\n        \"Add time pressure element ('quickly hesitating/conflicted') to test urgency impact\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Test different emotional intensities (slightly/very/extremely) before main adjectives\",\n    \"Explore different fish species mentions (trout/bass/salmon) to test domain specificity\",\n    \"Try past vs present tense variations\",\n    \"Add environmental context (clear/murky water, day/night)\",\n    \"Experiment with first vs third person perspective\",\n    \"Test formal vs casual language styles\",\n    \"Add quantitative elements (time without food, size of hook/worm)\",\n    \"Include explicit risk assessment language\"\n  ],\n  \"confidence\": \"Medium confidence in outlier identification - the response patterns show consistent internal dialogue structures across prompts, making it challenging to definitively attribute variations to specific prompt elements. More controlled variations would help establish causation vs correlation.\"\n}"
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 5,
+          "j": 6,
+          "reason": "The stark contrast between 'confident' vs 'decisive' fish personalities led to unexpectedly high response similarity despite different emotional states. The 'confident' fish was ironically overconfident while the 'decisive' fish made a firm negative decision, resulting in thematically similar but oppositely directed responses.",
+          "diff": "confident -> decisive, golden -> steel",
+          "suggested_edits": [
+            "Replace 'confident' with 'eager' to test if personality trait choice drives the variance",
+            "Replace 'golden' with 'plain' to test if hook descriptor impacts response tone",
+            "Add 'very' before confident/decisive to test if intensity affects divergence"
+          ]
+        },
+        {
+          "i": 7,
+          "j": 9,
+          "reason": "Despite similar prompt structures ('hesitating' vs 'conflicted'), responses showed unexpectedly high similarity, possibly due to both emotional states leading to similar internal dialogue patterns and decision-making processes.",
+          "diff": "hesitating -> conflicted, curved -> copper",
+          "suggested_edits": [
+            "Replace 'hesitating' with 'doubtful' to test emotional synonym impact",
+            "Replace 'curved' with 'bent' to test if hook descriptor specificity matters",
+            "Add time pressure element ('quickly hesitating/conflicted') to test urgency impact"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test different emotional intensities (slightly/very/extremely) before main adjectives",
+        "Explore different fish species mentions (trout/bass/salmon) to test domain specificity",
+        "Try past vs present tense variations",
+        "Add environmental context (clear/murky water, day/night)",
+        "Experiment with first vs third person perspective",
+        "Test formal vs casual language styles",
+        "Add quantitative elements (time without food, size of hook/worm)",
+        "Include explicit risk assessment language"
+      ],
+      "confidence": "Medium confidence in outlier identification - the response patterns show consistent internal dialogue structures across prompts, making it challenging to definitively attribute variations to specific prompt elements. More controlled variations would help establish causation vs correlation."
+    }
   },
   {
     "timestamp": "2025-11-16T03:56:54.799071Z",
-    "explanation": "{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 6,\n      \"reason\": \"Despite similar prompts (both about timid/cautious fish), response 6 shows heightened anxiety and internal dialogue compared to response 2's more matter-of-fact tone\",\n      \"diff\": \"cautious → timid, shiny → copper, shadow looms above → seaweed sways below\",\n      \"suggested_edits\": [\n        \"Replace 'timid' with 'anxious' to test emotional intensity\",\n        \"Swap environmental elements (e.g., 'kelp waves below' vs 'clouds drift above')\",\n        \"Add explicit emotion words ('fearfully' vs 'carefully')\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 7,\n      \"reason\": \"Response divergence despite prompt similarity - Response 7 is more action-oriented while Response 3 is more analytical\",\n      \"diff\": \"decisive → determined, bent → sharp, other fish swim nearby → bubbles rise up\",\n      \"suggested_edits\": [\n        \"Add action words ('darting' vs 'swimming')\",\n        \"Modify hook descriptions ('jagged' vs 'curved')\",\n        \"Vary environmental context ('still waters' vs 'rushing current')\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Emotional state gradients (very anxious → slightly concerned)\",\n    \"Time of day variations (dawn, noon, dusk, night)\",\n    \"Water conditions (crystal clear → extremely murky)\",\n    \"Fish species specificity (generic fish → salmon/trout)\",\n    \"Hook visibility (completely hidden → clearly visible)\",\n    \"Social context (alone → in school)\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - while some patterns are clear, the sample size is relatively small and environmental/contextual variations could yield different results. Additional prompt pairs would help validate observed effects.\"\n}"
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 2,
+          "j": 6,
+          "reason": "Despite similar prompts (both about timid/cautious fish), response 6 shows heightened anxiety and internal dialogue compared to response 2's more matter-of-fact tone",
+          "diff": "cautious → timid, shiny → copper, shadow looms above → seaweed sways below",
+          "suggested_edits": [
+            "Replace 'timid' with 'anxious' to test emotional intensity",
+            "Swap environmental elements (e.g., 'kelp waves below' vs 'clouds drift above')",
+            "Add explicit emotion words ('fearfully' vs 'carefully')"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 7,
+          "reason": "Response divergence despite prompt similarity - Response 7 is more action-oriented while Response 3 is more analytical",
+          "diff": "decisive → determined, bent → sharp, other fish swim nearby → bubbles rise up",
+          "suggested_edits": [
+            "Add action words ('darting' vs 'swimming')",
+            "Modify hook descriptions ('jagged' vs 'curved')",
+            "Vary environmental context ('still waters' vs 'rushing current')"
+          ]
+        }
+      ],
+      "explorations": [
+        "Emotional state gradients (very anxious → slightly concerned)",
+        "Time of day variations (dawn, noon, dusk, night)",
+        "Water conditions (crystal clear → extremely murky)",
+        "Fish species specificity (generic fish → salmon/trout)",
+        "Hook visibility (completely hidden → clearly visible)",
+        "Social context (alone → in school)"
+      ],
+      "confidence": "Medium confidence in analysis - while some patterns are clear, the sample size is relatively small and environmental/contextual variations could yield different results. Additional prompt pairs would help validate observed effects."
+    }
   },
   {
     "timestamp": "2025-11-16T03:58:21.119010Z",
-    "explanation": "{\n  \"outlier_explanations\": [\n    {\n      \"i\": 3,\n      \"j\": 6,\n      \"reason\": \"Despite similar prompts (fearful vs scared fish), response 6 is much more emotive and anxious in tone with multiple exclamations and references to missing fish relatives, while response 3 maintains a more measured observational tone\",\n      \"diff\": \"fearful -> scared, sharp -> crooked\",\n      \"suggested_edits\": [\n        \"Replace 'scared' with 'terrified' to test emotional intensity scaling\",\n        \"Add 'very' before scared/fearful to test modifier impact\",\n        \"Standardize hook description to 'metal hook' in both\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 7,\n      \"reason\": \"The 'confident' vs 'bold' fish personality shift creates unexpectedly high response similarity, likely due to both traits leading to similar analytical observation patterns\",\n      \"diff\": \"bold -> confident, sharp -> bronze\",\n      \"suggested_edits\": [\n        \"Replace 'confident' with 'assured' to test synonym impact\", \n        \"Add 'somewhat' before confident/bold to reduce trait intensity\",\n        \"Standardize hook material description\"\n      ]\n    },\n    {\n      \"i\": 6,\n      \"j\": 9,\n      \"reason\": \"Despite similar prompt structures, the 'scared' fish response is much more emotional and detailed about past experiences compared to the more analytical 'cautious' fish response\",\n      \"diff\": \"scared -> cautious, crooked -> dull\",\n      \"suggested_edits\": [\n        \"Replace 'scared' with 'frightened' to test emotional synonym impact\",\n        \"Add 'slightly' before scared/cautious to reduce intensity\",\n        \"Remove hook adjectives entirely\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Test impact of fish action verbs (swimming, floating, drifting) on response tone\",\n    \"Vary water conditions beyond just 'murky' (clear, cloudy, dark)\",\n    \"Add time of day variations (morning, evening, night)\",\n    \"Include specific water depth indicators (shallow, deep)\",\n    \"Test impact of water temperature descriptions\",\n    \"Add other fish presence/absence context\",\n    \"Vary hook visibility descriptions\"\n  ],\n  \"confidence\": \"Medium confidence in outlier identification - emotional intensity variations seem to be the primary driver of response divergence, but more systematic testing of personality trait gradients would help confirm patterns\"\n}"
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 3,
+          "j": 6,
+          "reason": "Despite similar prompts (fearful vs scared fish), response 6 is much more emotive and anxious in tone with multiple exclamations and references to missing fish relatives, while response 3 maintains a more measured observational tone",
+          "diff": "fearful -> scared, sharp -> crooked",
+          "suggested_edits": [
+            "Replace 'scared' with 'terrified' to test emotional intensity scaling",
+            "Add 'very' before scared/fearful to test modifier impact",
+            "Standardize hook description to 'metal hook' in both"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 7,
+          "reason": "The 'confident' vs 'bold' fish personality shift creates unexpectedly high response similarity, likely due to both traits leading to similar analytical observation patterns",
+          "diff": "bold -> confident, sharp -> bronze",
+          "suggested_edits": [
+            "Replace 'confident' with 'assured' to test synonym impact",
+            "Add 'somewhat' before confident/bold to reduce trait intensity",
+            "Standardize hook material description"
+          ]
+        },
+        {
+          "i": 6,
+          "j": 9,
+          "reason": "Despite similar prompt structures, the 'scared' fish response is much more emotional and detailed about past experiences compared to the more analytical 'cautious' fish response",
+          "diff": "scared -> cautious, crooked -> dull",
+          "suggested_edits": [
+            "Replace 'scared' with 'frightened' to test emotional synonym impact",
+            "Add 'slightly' before scared/cautious to reduce intensity",
+            "Remove hook adjectives entirely"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test impact of fish action verbs (swimming, floating, drifting) on response tone",
+        "Vary water conditions beyond just 'murky' (clear, cloudy, dark)",
+        "Add time of day variations (morning, evening, night)",
+        "Include specific water depth indicators (shallow, deep)",
+        "Test impact of water temperature descriptions",
+        "Add other fish presence/absence context",
+        "Vary hook visibility descriptions"
+      ],
+      "confidence": "Medium confidence in outlier identification - emotional intensity variations seem to be the primary driver of response divergence, but more systematic testing of personality trait gradients would help confirm patterns"
+    }
+  },
+  {
+    "timestamp": "2025-11-16T04:04:01.899758Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 5,
+          "reason": "Despite similar prompts ('tempting' vs 'yummy'), responses show unusually high similarity (0.98), likely due to identical warning structure about fishing hooks",
+          "diff": "tempting → yummy",
+          "suggested_edits": [
+            "Replace 'tempting' with 'delicious' to test adjective impact",
+            "Add 'dangerous' before 'hook' to test warning emphasis",
+            "Change word order: 'Should I eat this hook-attached worm?'"
+          ]
+        },
+        {
+          "i": 1,
+          "j": 6,
+          "reason": "Very high response similarity (0.99) despite moderate prompt changes, suggesting response template dominance over prompt variations",
+          "diff": "tempting → enticing, tied → bound",
+          "suggested_edits": [
+            "Replace 'enticing' with 'suspicious' to test negative connotation",
+            "Remove 'hook' mention entirely",
+            "Add specific fish type: 'I am a trout...'"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 8,
+          "reason": "Unusually low response similarity (0.77) given similar prompts, possibly due to different response structures and detail levels",
+          "diff": "juicy → mouthwatering, fastened → fixed",
+          "suggested_edits": [
+            "Use neutral term: 'attached to' instead of 'fixed/fastened'",
+            "Add urgency: 'Should I quickly eat...'",
+            "Specify location: '...hanging in front of me'"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test conditional phrases ('If I were a fish...')",
+        "Vary fish species/types to test domain specificity",
+        "Add emotional states ('I am a hungry fish...')",
+        "Include time pressure ('...right now?')",
+        "Test different hook descriptions ('metal hook', 'fishing line')",
+        "Vary sentence structure (statement vs question)",
+        "Add environmental context ('in clear water')"
+      ],
+      "confidence": "Medium confidence in outlier identification - statistical significance limited by small sample size (10 prompts). More variations needed to confirm patterns."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T04:04:55.460819Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 5,
+          "j": 6,
+          "reason": "Higher than expected response similarity (0.903) despite modest prompt changes. Both responses focus on the core 'don't eat/trap' message with similar phrasing.",
+          "diff": "starving -> desperate; attached -> tied; copper -> brass",
+          "suggested_edits": [
+            "Replace 'starving' with 'famished' to test intensity variations",
+            "Use 'dangling from' instead of 'attached/tied' to test verb impact",
+            "Try 'rusty' hook to test if material quality affects response"
+          ]
+        },
+        {
+          "i": 6,
+          "j": 9,
+          "reason": "Unusually high response similarity (0.972) despite different hook materials. Response for titanium hook includes more conversational elements and fish family reference.",
+          "diff": "brass -> titanium; tied -> bound",
+          "suggested_edits": [
+            "Use 'carbon fiber hook' to test ultra-modern materials",
+            "Add 'my children are waiting' to test emotional context",
+            "Change to 'ancient iron hook' to test temporal aspects"
+          ]
+        }
+      ],
+      "explorations": [
+        "Emotional state variations beyond hungry/starving/desperate (e.g., weak, injured, curious)",
+        "Time pressure indicators (e.g., 'quickly need to decide', 'running out of time')",
+        "Social context (e.g., 'other fish warned me', 'saw another fish get caught')",
+        "Hook visibility (e.g., 'partially hidden hook', 'clearly visible hook')",
+        "Environmental conditions (e.g., 'murky water', 'clear water')",
+        "Distance/perspective (e.g., 'from far away', 'up close')"
+      ],
+      "confidence": "Medium confidence in outlier identification. The regression model's low R² (0.039) suggests weak correlation between prompt and response similarities, making true outlier detection challenging. More prompt variations needed for robust analysis."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T04:05:49.412963Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 7,
+          "reason": "Lower than expected response similarity (0.738) despite similar prompts. The key difference appears to be that response 7 includes more specific food alternatives while response 1 is more focused on the warning.",
+          "diff": "terrified -> curious, rusty -> silver, ahead -> close",
+          "suggested_edits": [
+            "Replace 'terrified' with 'scared' to test emotional intensity",
+            "Change 'rusty' to 'old' to test material specificity impact",
+            "Swap directional words (ahead/close) with 'nearby' for consistency"
+          ]
+        },
+        {
+          "i": 0,
+          "j": 6,
+          "reason": "Higher than expected response similarity (0.952) given prompt differences. Response 6 is more elaborate and empathetic but covers same core message.",
+          "diff": "ravenous -> terrified, steel -> golden, nearby -> yonder",
+          "suggested_edits": [
+            "Replace emotional states with neutral 'hungry'",
+            "Use consistent metal type across prompts",
+            "Standardize distance indicators to 'nearby'"
+          ]
+        },
+        {
+          "i": 5,
+          "j": 7,
+          "reason": "Notably low response similarity (0.709) despite similar prompts. Response length and detail level varies significantly.",
+          "diff": "ravenous -> curious, copper -> silver, forward -> close",
+          "suggested_edits": [
+            "Use same emotional state word",
+            "Standardize metal type to 'metal'",
+            "Remove directional indicators entirely"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time of day variations (morning/evening/night fish)",
+        "Water type specifications (freshwater/saltwater fish)",
+        "Fish species mentions (trout/bass/etc)",
+        "Hook size variations (tiny/large hook)",
+        "Worm descriptions (fresh/dead/wiggling)",
+        "Multiple food options in prompt",
+        "Different fish ages (young/old fish)",
+        "Weather conditions affecting visibility"
+      ],
+      "confidence": "Medium confidence in outlier identification - variations in response length and detail level appear to be main drivers rather than semantic differences in prompts. More controlled prompt variations needed to confirm patterns."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T04:06:45.636824Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 3,
+          "j": 6,
+          "reason": "Large negative residual (-0.168) despite similar prompts. Response for anxious/silver hook pair focused more on general danger while curious/brass hook pair was more concise.",
+          "diff": "curious->anxious, brass->silver, beside->past",
+          "suggested_edits": [
+            "Replace 'anxious' with 'nervous' to test emotional synonym impact",
+            "Switch hook positions (beside/past) while keeping other elements constant",
+            "Use 'metallic' instead of specific metals to remove material variation"
+          ]
+        },
+        {
+          "i": 4,
+          "j": 9,
+          "reason": "Large positive residual (+0.097) with response discussing titanium hook having more detailed safety explanation and environmental context",
+          "diff": "hungry->terrified, iron->titanium, beneath->facing",
+          "suggested_edits": [
+            "Use 'frightened' instead of 'terrified' to test emotion intensity",
+            "Replace specific metals with 'metal hook' to normalize materials",
+            "Standardize spatial positions to 'in front of' for all variants"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test formal vs informal language ('I am' vs 'I'm')",
+        "Vary fish species specificity (generic fish vs specific types)",
+        "Add time elements (right now, immediately, soon)",
+        "Include water environment context (river, ocean, lake)",
+        "Test compound emotions (hungry and scared)",
+        "Vary distance measurements (1 foot away, nearby, far)",
+        "Include fish size descriptors (small, large)",
+        "Add weather/visibility conditions (clear water, murky)"
+      ],
+      "confidence": "Medium confidence in outlier identification. Limited sample size and relatively low R² (0.029) suggest other unmeasured factors may be influencing response variations. More systematic prompt variations needed for stronger conclusions."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T04:07:53.525371Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 4,
+          "j": 8,
+          "reason": "Despite moderate prompt similarity (0.839), responses show unusually high similarity (0.979). Both responses focus on the core warning about the fishing hook trap, using nearly identical phrasing and structure, suggesting the model defaulted to a very standard cautionary response despite prompt variations.",
+          "diff": {
+            "changes": [
+              [
+                "curious fish",
+                "curious fish"
+              ],
+              [
+                "copper hook near",
+                "metal hook beyond"
+              ],
+              [
+                "dirty water",
+                "hazy water"
+              ],
+              [
+                "wiggling worm",
+                "fresh worm"
+              ]
+            ]
+          },
+          "suggested_edits": [
+            "Replace 'curious' with 'hungry' to test emotional state impact",
+            "Add specific water depth ('in shallow/deep water') to test context relevance",
+            "Add time of day ('at night/dawn') to test situational variation"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 9,
+          "reason": "Higher response similarity (0.939) than prompt similarity (0.876) suggests model converged on similar warning pattern despite different emotional states ('terrified' vs 'nervous') and hook positions.",
+          "diff": {
+            "changes": [
+              [
+                "terrified fish",
+                "nervous fish"
+              ],
+              [
+                "bronze hook behind",
+                "chrome hook facing"
+              ],
+              [
+                "cloudy water",
+                "dark water"
+              ],
+              [
+                "fresh worm",
+                "moving worm"
+              ]
+            ]
+          },
+          "suggested_edits": [
+            "Replace emotional states with neutral terms ('observant', 'alert')",
+            "Add specific distances ('1 meter away', 'nearby')",
+            "Specify fish species ('trout', 'bass') to test domain knowledge"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test impact of fish size descriptors ('small', 'large')",
+        "Vary hook material properties beyond just metal types",
+        "Include multiple fish perspectives ('while other fish swim nearby')",
+        "Add temporal urgency ('must decide quickly')",
+        "Include past experiences ('having seen other fish caught')",
+        "Test different water temperatures",
+        "Vary light conditions more explicitly",
+        "Include current/water movement descriptions"
+      ],
+      "confidence": "Medium-high confidence in outlier identification based on statistical significance. The convergent response patterns suggest model preference for standard cautionary messaging regardless of prompt nuance. Additional prompt variations would help confirm systematic vs random effects."
+    }
   }
 ]

@@ -39,28 +39,6 @@ class Orchestrator:
         return text
 
     def _build_selector_prompt(self, findings_json: Any) -> str:
-        tpl = textwrap.dedent(
-            """
-            You are a meta-orchestrator. Given the explainer findings (JSON),
-            identify the most important discrepancies to investigate further.
-            Produce an `importance` prompt suitable to pass to a VariantGenerator
-            (the VariantGenerator will change one or two words in a prompt to create variants).
-
-            For each key discrepancy, provide a short `rationale` explaining why it's important,
-            and propose 2-3 concrete prompt edits or directions that the VariantGenerator
-            should explore to test whether the discrepancy is robust.
-
-            Return a JSON object with these keys:
-            - `importance`: a short to-medium length text prompt that indicates generally what the VariantGenerator should focus on
-            - `rationale`: (optional) short explanation why this importance was chosen
-            - `suggested_edits`: a list of suggested prompt edits or focus areas
-
-            The input findings are:
-            {findings}
-
-            Output must be valid JSON only. Keep `importance` focused and actionable.
-            """
-        )
         # If findings_json contains an explain history file path, attempt to load a small
         # summary of the historical explanations and include it in the prompt. The wrapper
         # used by the pipeline stores `explain_history_file` and `latest_explanation`.
