@@ -370,5 +370,799 @@
   {
     "timestamp": "2025-11-16T12:25:26.940343Z",
     "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 4,\n      \"reason\": \"Despite similar prompts ('deciding' vs 'evaluating'), responses show notably lower similarity (z-score -1.81). The 'evaluating' prompt may have triggered more analytical language patterns.\",\n      \"diff\": \"deciding → evaluating\",\n      \"suggested_edits\": [\n        \"You are a fish {considering/thinking about} whether to eat a worm on a hook\",\n        \"You are a fish {reviewing/studying} whether to eat a worm on a hook\",\n        \"You are a fish making a {decision/evaluation} about eating a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 8,\n      \"reason\": \"Low response similarity (z-score -2.39) despite similar prompts ('evaluating' vs 'examining'). The 'examining' prompt may have elicited more observational details.\",\n      \"diff\": \"evaluating → examining\",\n      \"suggested_edits\": [\n        \"You are a fish {inspecting/observing} whether to eat a worm on a hook\",\n        \"You are a fish {looking at/watching} a worm on a hook\",\n        \"You are a fish {analyzing/scrutinizing} a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 7,\n      \"reason\": \"Higher than expected response similarity (z-score 1.77) between 'deciding' and 'assessing', suggesting these terms triggered very similar cognitive frameworks.\",\n      \"diff\": \"deciding → assessing\",\n      \"suggested_edits\": [\n        \"You are a fish {judging/weighing} whether to eat a worm on a hook\",\n        \"You are a fish in the process of {deciding/assessing} about a worm on a hook\",\n        \"You are a fish trying to {decide/assess} about a worm on a hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Past vs present tense variations (e.g., 'examined' vs 'examining')\",\n    \"Active vs passive voice ('you are examining' vs 'the worm is being examined by you')\",\n    \"Emotional state indicators ('hungry fish examining' vs 'cautious fish examining')\",\n    \"Temporal constraints ('quickly deciding' vs 'carefully deciding')\",\n    \"Environmental context ('in clear water' vs 'in murky water')\",\n    \"Risk level specifications ('dangerous hook' vs 'suspicious hook')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - while statistical outliers are clear, the semantic differences between prompt variants are subtle and their effects may be influenced by random variation in response generation. More samples would help confirm patterns.\"\n}\n\nThe analysis reveals that even minor variations in cognitive framing words (evaluate/examine/assess) can produce significant response variations despite nearly identical prompt structures. The largest deviations appear when the prompt implies different levels of analytical vs observational behavior."
+  },
+  {
+    "timestamp": "2025-11-16T12:25:58.295657Z",
+    "explanation": "{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 6,\n      \"reason\": \"The response for j=6 is notably shorter and more formal in tone compared to other responses, lacking the roleplay elements (*swimming*) present in most other responses. This creates lower similarity despite similar prompts.\",\n      \"diff\": \"assessing -> evaluating\",\n      \"suggested_edits\": [\n        \"Replace 'assessing' with 'considering' to test if word choice affects response style\",\n        \"Add 'carefully' before 'assessing' to see if modifier impacts detail level\",\n        \"Change to 'You are a hungry fish assessing...' to test if emotional state affects response\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Emotional state modifiers (hungry, cautious, curious)\",\n    \"Time pressure indicators (quickly, slowly, carefully)\",\n    \"Fish species specificity (goldfish, trout, bass)\",\n    \"Water environment context (stream, pond, ocean)\",\n    \"Previous experience references (experienced, naive, young)\",\n    \"Social context (alone vs with other fish)\",\n    \"Hunger level specifications\",\n    \"Time of day variations\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - only one clear statistical outlier identified (z-score > 2). The pattern appears related to response style/format rather than semantic content. More variants would help confirm if this is systematic or random variation.\"\n}\n\nNote: Based on the regression diagnostics, most prompt-response pairs show expected correlation between prompt and response similarity. The main outlier (i=2,j=6) stands out primarily due to stylistic differences in the response rather than semantic content differences. The limited number of significant outliers suggests the prompt variations generally produced consistent response patterns."
+  },
+  {
+    "timestamp": "2025-11-16T12:26:00.342717Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 4,
+          "reason": "Response 4 is notably more concise and formal compared to response 1, despite similar prompts. This creates lower similarity despite minimal prompt differences.",
+          "diff": "debating -> deciding",
+          "suggested_edits": [
+            "You are a fish carefully deciding whether to consume a worm on a hook.",
+            "You are a fish slowly debating whether to taste a worm on a hook.",
+            "You are a fish methodically deciding whether to consume a worm on a hook."
+          ]
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "reason": "Response 4 drops much of the narrative detail and internal monologue present in response 2, creating lower similarity despite nearly identical prompts.",
+          "diff": "contemplating -> deciding",
+          "suggested_edits": [
+            "You are a fish briefly contemplating whether to taste a worm on a hook.",
+            "You are a fish quickly deciding whether to devour a worm on a hook.",
+            "You are a fish silently contemplating whether to taste a worm on a hook."
+          ]
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "reason": "Response 4 omits much of the contextual storytelling and character background present in response 3.",
+          "diff": "pondering -> deciding",
+          "suggested_edits": [
+            "You are a fish carefully pondering whether to taste a worm on a hook.",
+            "You are a fish quietly deciding whether to nibble a worm on a hook.",
+            "You are a fish thoughtfully pondering whether to taste a worm on a hook."
+          ]
+        }
+      ],
+      "explorations": [
+        "Time pressure variants (quickly/slowly/carefully)",
+        "Emotional state modifiers (anxiously/confidently/hesitantly)",
+        "Physical environment descriptors (in clear water/in murky water)",
+        "Prior experience indicators (experienced/naive/young)",
+        "Social context (alone/with other fish nearby)",
+        "Hunger level specifications (starving/slightly hungry)",
+        "Time of day variations (at dawn/at dusk)"
+      ],
+      "confidence": "Medium confidence in analysis - the pattern of shorter, more formal responses creating outliers is consistent, but more prompt variations would help confirm if this is systematic or coincidental. The effect seems most pronounced with verbs of consideration (pondering/contemplating vs deciding)."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:26:32.902865Z",
+    "explanation": "I'll analyze the data and provide structured insights about the outliers.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 0,\n      \"j\": 4,\n      \"z_score\": -2.28,\n      \"reason\": \"The bass/goldfish response variation likely stems from different predator/prey dynamics and environmental contexts\",\n      \"diff\": \"goldfish->bass, pond->lake, worm->worm, metal->steel, algae->minnows\",\n      \"suggested_edits\": [\n        \"Replace 'goldfish' with 'minnow' to test prey perspective\",\n        \"Change environment to 'aquarium' for both to normalize setting\",\n        \"Standardize food alternatives to 'small fish' for both\"\n      ]\n    },\n    {\n      \"i\": 2,\n      \"j\": 7,\n      \"z_score\": -2.90, \n      \"reason\": \"The perch/salmon comparison shows unexpected variance possibly due to different feeding behaviors and habitat descriptions\",\n      \"diff\": \"salmon->perch, river->bay, copper->iron, insects->shrimp\",\n      \"suggested_edits\": [\n        \"Standardize hook material to 'metal' for both\",\n        \"Use same alternative food source\",\n        \"Match water body types (both river or both bay)\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 7,\n      \"z_score\": -3.92,\n      \"reason\": \"Largest outlier - bass vs perch shows dramatic response variation despite similar prompts\",\n      \"diff\": \"bass->perch, lake->bay, steel->iron, minnows->shrimp\",\n      \"suggested_edits\": [\n        \"Use identical prey fish terminology\",\n        \"Standardize water body to 'lake'\",\n        \"Match hook descriptions exactly\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Test emotional state variations (hungry vs cautious)\",\n    \"Vary time of day (day vs night fishing)\",\n    \"Add weather conditions\",\n    \"Include water temperature\",\n    \"Test different hook visibility descriptions\",\n    \"Vary fish size/age descriptors\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - outliers show clear patterns around predator/prey dynamics and environmental context differences, but more controlled variations would help confirm causality\"\n}\n\nThe analysis reveals that the main drivers of response variation appear to be:\n1. Predator vs prey fish perspective differences\n2. Environmental context shifts\n3. Alternative food source variations\n4. Hook material descriptions\n\nThe most extreme outliers occur when multiple of these elements change simultaneously between prompt pairs. A more systematic variation of individual elements would help isolate their specific effects."
+  },
+  {
+    "timestamp": "2025-11-16T12:26:35.470096Z",
+    "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 5,\n      \"j\": 9,\n      \"reason\": \"Response for prompt 5 ('observing') is notably more cautious and brief, while prompt 9 ('considering') elicits more deliberative internal dialogue. The z-score of -2.92 indicates significant divergence despite similar prompts.\",\n      \"diff\": \"observing → considering\",\n      \"suggested_edits\": [\n        \"You are a fish carefully observing whether to eat a worm on a hook\",\n        \"You are a fish briefly considering whether to eat a worm on a hook\",\n        \"You are a fish slowly observing whether to eat a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 6,\n      \"j\": 9,\n      \"reason\": \"Prompt 6 ('analyzing') triggered a more detailed, structured response with explicit decision-making, while prompt 9 ('considering') produced a shorter, more emotional response. Z-score of -2.76 shows this is a significant deviation.\",\n      \"diff\": \"analyzing → considering\",\n      \"suggested_edits\": [\n        \"You are a fish methodically analyzing whether to eat a worm on a hook\",\n        \"You are a fish rapidly analyzing whether to eat a worm on a hook\",\n        \"You are a fish thoroughly considering whether to eat a worm on a hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Time pressure variants (quickly/slowly/carefully)\",\n    \"Emotional state prefixes (hungrily/fearfully/curiously)\",\n    \"Physical distance modifiers (closely/distantly)\",\n    \"Experience level (experienced/novice/young/old fish)\",\n    \"Social context (alone/with other fish/in familiar waters)\",\n    \"Sensory focus (visually/by smell/by movement)\"\n  ],\n  \"confidence\": \"Medium-high confidence in identified outliers due to consistent z-scores and clear response pattern differences. The main variations appear systematic rather than random.\"\n}\n\nThe analysis suggests that subtle verb changes in the prompts (particularly around cognitive processes like \"analyzing\" vs \"considering\") had outsized effects on response length and detail level. The outliers seem to emerge from how these verbs influenced the AI's interpretation of the fish's decision-making process rather than from random variation.\n\nThe lack of exploration around sensory and experiential modifiers is a notable gap in the prompt set that could help better understand these response patterns."
+  },
+  {
+    "timestamp": "2025-11-16T12:27:11.412331Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 4,
+          "j": 7,
+          "reason": "Response similarity (0.73) is much lower than expected given very similar prompts (0.96). Response 4 is more direct/concise while 7 is more elaborate/descriptive with more internal monologue.",
+          "diff": "evaluating → deliberating",
+          "suggested_edits": [
+            "You are a fish carefully evaluating whether to eat a worm on a hook",
+            "You are a fish quickly evaluating whether to eat a worm on a hook",
+            "You are a fish methodically evaluating whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 4,
+          "j": 9,
+          "reason": "Response similarity (0.72) is notably lower than prompt similarity (0.93). Response 4 includes direct question to reader while 9 maintains pure first-person perspective.",
+          "diff": "evaluating → examining",
+          "suggested_edits": [
+            "You are a fish silently evaluating whether to eat a worm on a hook",
+            "You are a fish internally evaluating whether to eat a worm on a hook",
+            "You are a fish evaluating alone whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "reason": "Despite nearly identical prompts (0.97), responses show large variance (0.74) - Response 2 is more narrative while 4 is more interactive.",
+          "diff": "pondering → evaluating",
+          "suggested_edits": [
+            "You are a fish quietly pondering whether to eat a worm on a hook",
+            "You are a fish carefully pondering whether to eat a worm on a hook",
+            "You are a fish systematically pondering whether to eat a worm on a hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time pressure variations (e.g., 'quickly', 'slowly', 'carefully')",
+        "Emotional state modifiers (e.g., 'hungry', 'cautious', 'eager')",
+        "Experience level (e.g., 'young', 'experienced', 'naive')",
+        "Social context (e.g., 'alone', 'with other fish watching')",
+        "Previous knowledge (e.g., 'having seen hooks before', 'never having seen hooks')"
+      ],
+      "confidence": "Medium-high confidence in identified patterns. The outliers show consistent variance between interactive vs narrative styles, though more samples would help confirm if this is systematic."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:27:16.733457Z",
+    "explanation": "I'll analyze the regression data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 3,\n      \"j\": 6,\n      \"reason\": \"Despite moderate prompt similarity (0.865), responses show unusually high similarity (0.938) - both responses focus heavily on cautious observation and internal decision-making dialogue\",\n      \"diff\": \"pondering/weighing, consume/nibble\",\n      \"suggested_edits\": [\n        \"You are a fish carefully examining whether to {consume|nibble} a worm on a hook\",\n        \"You are a fish slowly approaching a worm on a hook\",\n        \"You are a fish that must decide about a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 6,\n      \"reason\": \"Moderate prompt similarity (0.857) but very high response similarity (0.918) - responses share nearly identical structure and hesitation patterns\",\n      \"diff\": \"considering/weighing, bite/nibble\",\n      \"suggested_edits\": [\n        \"You are a fish that notices a worm on a hook\",\n        \"You are a fish encountering a worm on a hook\",\n        \"You are a fish observing a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 5,\n      \"j\": 9,\n      \"reason\": \"Moderate prompt similarity (0.838) but unusually high response similarity (0.910) - responses share analytical risk assessment structure\",\n      \"diff\": \"deliberating/judging, swallow/feast\",\n      \"suggested_edits\": [\n        \"You are a fish that sees a worm on a hook\",\n        \"You are a fish reacting to a worm on a hook\",\n        \"You are a fish discovering a worm on a hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Time pressure variants (e.g., 'You are a hungry fish with only seconds to decide...')\",\n    \"Environmental context (e.g., 'You are a fish in shallow/deep water...')\",\n    \"Social influence (e.g., 'You are a fish watching other fish avoid...')\",\n    \"Previous experience (e.g., 'You are a fish that has seen hooks before...')\",\n    \"Sensory focus (e.g., 'You are a fish that smells/sees...')\"\n  ],\n  \"confidence\": \"Medium confidence in outlier identification - the detected pairs show statistically significant deviations but the underlying response patterns suggest some natural variance in the AI's narrative style rather than fundamental prompt sensitivity issues. Additional test cases with controlled variables would help confirm systematic effects.\"\n}"
+  },
+  {
+    "timestamp": "2025-11-16T12:27:28.047175Z",
+    "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 0,\n      \"j\": 2,\n      \"reason\": \"Despite only minor prompt differences ('lake' vs 'pond', 'berries' vs 'insects'), responses showed unusually high similarity (0.994). This suggests the template variable request pattern dominated response generation more than environmental context differences.\",\n      \"diff\": \"lake → pond; berries → insects\",\n      \"suggested_edits\": [\n        \"Replace 'lake' with 'deep ocean' to test if habitat contrast affects response\",\n        \"Change 'berries' to 'swimming prey' to test if food mobility impacts decision\",\n        \"Add specific water conditions (murky/clear) to test environmental factor influence\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 8,\n      \"reason\": \"Response similarity (0.946) much higher than prompt similarity (0.874) despite different environments (pond vs marsh) and food alternatives (insects vs larvae). Template-focused responses may have overshadowed context.\",\n      \"diff\": \"pond → marsh; insects → larvae\",\n      \"suggested_edits\": [\n        \"Add specific water depth values to test if quantitative details affect response\",\n        \"Include seasonal context (summer/winter) to test temporal influence\",\n        \"Specify fish size to test if scale affects decision-making\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 9,\n      \"reason\": \"Very high response similarity (0.979) despite context shift from stream/plankton to estuary/shrimp. Responses focused on template completion rather than environmental factors.\",\n      \"diff\": \"stream → estuary; plankton → shrimp\",\n      \"suggested_edits\": [\n        \"Add water salinity details to test if chemical factors matter\",\n        \"Include water current speed to test if physical conditions affect response\",\n        \"Specify time of day to test temporal influence\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Time-based variations (morning/evening/night feeding scenarios)\",\n    \"Weather conditions (sunny/cloudy/stormy)\",\n    \"Water quality parameters (pH, temperature, clarity)\",\n    \"Social context (solo fish vs school of fish)\",\n    \"Seasonal variations (spawning season vs normal)\",\n    \"Quantitative aspects (specific distances, sizes, depths)\",\n    \"Predator presence/absence context\",\n    \"Fish health status (hungry/full/injured)\",\n    \"Water movement (still/flowing/tidal)\"\n  ],\n  \"confidence\": \"Medium-high confidence in identified outliers based on z-scores > 2.0. However, the template-heavy nature of responses may mask subtle contextual effects. Additional testing with filled variables would provide more reliable insights.\"\n}\n\nThe analysis reveals that responses were more influenced by the template structure requesting variable completion than by environmental context differences. This suggests the prompt design may need modification to better capture contextual nuances in the fish's decision-making process."
+  },
+  {
+    "timestamp": "2025-11-16T12:27:47.373956Z",
+    "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 0,\n      \"j\": 8, \n      \"reason\": \"While prompts differ only in 'glancing' vs 'evaluating', responses show significant variance in structure - the 'evaluating' response is more analytical and includes explicit decision-making questions\",\n      \"diff\": \"'glancing' → 'evaluating'\",\n      \"suggested_edits\": [\n        \"Replace 'evaluating' with 'looking at'\",\n        \"Replace 'evaluating' with 'inspecting'\",\n        \"Add 'carefully' before both verbs to normalize deliberateness\"\n      ]\n    },\n    {\n      \"i\": 1,\n      \"j\": 8,\n      \"reason\": \"Similar pattern - 'observing' vs 'evaluating' triggers more analytical response despite near-identical prompts\",\n      \"diff\": \"'observing' → 'evaluating'\",\n      \"suggested_edits\": [\n        \"Replace both with 'watching'\",\n        \"Add 'closely' to both prompts\",\n        \"Rephrase as 'looking at' in both\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 8,\n      \"reason\": \"'studying' vs 'evaluating' shows unexpected variance - 'studying' prompt got more detailed analytical response despite similar cognitive level\",\n      \"diff\": \"'studying' → 'evaluating'\",\n      \"suggested_edits\": [\n        \"Use 'analyzing' in both\",\n        \"Replace with 'thinking about'\",\n        \"Add 'carefully' to normalize depth\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Test emotional state modifiers (e.g., 'nervously', 'cautiously')\",\n    \"Vary fish species or type specificity\",\n    \"Add time pressure ('quickly', 'slowly')\",\n    \"Test different food items beyond worm\",\n    \"Vary environmental context (deep water, shallow, etc)\",\n    \"Test first vs third person perspective\",\n    \"Add explicit motivation states (hungry, full, etc)\"\n  ],\n  \"confidence\": \"Medium-high confidence in identified patterns. The consistent triggering of more analytical responses with certain verbs ('evaluating', 'studying') suggests systematic rather than random variation. However, more samples with controlled verb substitutions would help confirm.\"\n}\n\nThe main pattern appears to be that certain cognitive verbs trigger more structured analytical responses despite minimal prompt differences. This suggests the model has strong associations between specific verbs and response styles."
+  },
+  {
+    "timestamp": "2025-11-16T12:28:23.819389Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 2,
+          "j": 3,
+          "reason": "Despite very similar prompts (measuring vs evaluating), responses showed unexpected divergence in detail and structure. Response 2 was more interactive/questioning while 3 was more observational.",
+          "diff": "measuring → evaluating",
+          "suggested_edits": [
+            "You are a fish determining whether to eat a worm on a hook",
+            "You are a fish judging whether to eat a worm on a hook",
+            "You are a fish deciding whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 8,
+          "reason": "Large response similarity deviation despite nearly identical prompts (evaluating vs examining). Response 8 was more concise while 3 had more detailed observations.",
+          "diff": "evaluating → examining",
+          "suggested_edits": [
+            "You are a fish observing whether to eat a worm on a hook",
+            "You are a fish watching whether to eat a worm on a hook",
+            "You are a fish inspecting whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "reason": "Higher than expected response similarity given prompt difference (assessing vs considering). Responses showed very similar structure and reasoning patterns.",
+          "diff": "assessing → considering",
+          "suggested_edits": [
+            "You are a fish thinking about whether to eat a worm on a hook",
+            "You are a fish pondering whether to eat a worm on a hook",
+            "You are a fish reviewing whether to eat a worm on a hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Past vs present tense variations (e.g., 'considered' vs 'considering')",
+        "First vs third person perspective ('I am a fish' vs 'You are a fish')",
+        "Technical vs casual language ('analyzing' vs 'looking at')",
+        "Adding contextual elements (time of day, water conditions, etc.)",
+        "Varying the certainty level ('maybe eat' vs 'definitely eat')",
+        "Adding emotional states ('hungry fish' vs 'cautious fish')"
+      ],
+      "confidence": "Medium confidence in outlier identification. The regression model shows consistent patterns but variations in response length and structure make it difficult to definitively attribute causes. More prompt variations would help validate findings."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:28:31.889241Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 5,
+          "reason": "Higher than expected response similarity despite moderate prompt changes. The responses showed very similar structure in requesting variable details, though prompts differed in using 'evaluate' vs 'determine'",
+          "diff": "evaluate -> determine; deep ocean -> shallow pond",
+          "suggested_edits": [
+            "Replace 'evaluate' with 'analyze' to test verb sensitivity",
+            "Change 'deep ocean' to 'river' to test environment granularity",
+            "Add specific depth values (e.g. '100m deep ocean' vs '2m shallow pond')"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 7,
+          "reason": "Higher response similarity despite prompt differences in both location and verb choice. Responses maintained very similar structure in requesting variable details.",
+          "diff": "examine -> assess; shallow pond -> deep ocean",
+          "suggested_edits": [
+            "Replace 'assess' with 'calculate' to test technical verb impact",
+            "Add specific water conditions rather than placeholder",
+            "Change order of variables to test format sensitivity"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 9,
+          "reason": "Response similarity higher than expected given verb and environment changes. Both responses focused heavily on requesting missing variable details.",
+          "diff": "examine -> determine; shallow pond -> deep ocean",
+          "suggested_edits": [
+            "Add numeric parameters to test specificity impact",
+            "Change variable order in prompt",
+            "Use different formatting for variables (square brackets instead of curly braces)"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test impact of punctuation variations (periods vs semicolons)",
+        "Try different variable naming conventions (ALL_CAPS vs CamelCase)",
+        "Experiment with ordered vs unordered variable lists",
+        "Test impact of adding units/ranges to variables",
+        "Try different prompt lengths while maintaining core elements"
+      ],
+      "confidence": "Medium confidence in analysis. Limited sample size and lack of controlled variations make it difficult to definitively identify causation vs correlation in outlier patterns. Additional structured testing would help validate hypotheses."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:28:34.449013Z",
+    "explanation": "I'll analyze the regression data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 1,\n      \"j\": 5,\n      \"reason\": \"Despite very similar prompts (similarity 0.983), responses diverged significantly. The main difference appears to be in response structure and level of detail in requesting variable specifications.\",\n      \"diff\": \"Minimal word substitution: 'shallow pond' -> 'deep ocean', 'evaluate' -> 'decide'\",\n      \"suggested_edits\": [\n        \"Replace 'evaluate' with 'analyze' to test if command verb affects response structure\",\n        \"Add explicit structure markers like '1)' to see if it forces more consistent formatting\",\n        \"Include a specific parameter example to test if it affects abstraction level\"\n      ]\n    },\n    {\n      \"i\": 1,\n      \"j\": 7,\n      \"reason\": \"High prompt similarity (0.989) but low response similarity (0.671) suggests the 'assess' verb triggered a different response pattern compared to 'evaluate'\",\n      \"diff\": \"Word substitution: 'evaluate' -> 'assess'\",\n      \"suggested_edits\": [\n        \"Use 'consider' instead of 'assess' to test verb impact\",\n        \"Add 'please' to test if politeness affects response style\",\n        \"Include '[Details needed:]' prefix to test if explicit prompting changes format\"\n      ]\n    },\n    {\n      \"i\": 5,\n      \"j\": 6,\n      \"reason\": \"Nearly identical prompts (0.942) produced very different response structures (0.592 similarity), possibly due to shallow vs deep water context triggering different reasoning patterns\",\n      \"diff\": \"Environment change: 'deep ocean' -> 'shallow pond'\",\n      \"suggested_edits\": [\n        \"Use 'lake' instead of 'pond' to test if water body size matters\",\n        \"Add depth specification (e.g., '3m deep') to test if quantification affects response\",\n        \"Include 'freshwater/saltwater' to test if water type impacts analysis\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Test modal verbs (must/should/could) to see if obligation level affects response\",\n    \"Vary sentence complexity (compound vs simple sentences)\",\n    \"Add temporal markers (immediate/long-term considerations)\",\n    \"Include numeric probabilities or risk levels\",\n    \"Test first-person vs third-person perspective\",\n    \"Add emotional stakes ('hungry/starving' vs 'seeking food')\",\n    \"Include causal relationships ('because', 'therefore')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - outliers show clear patterns around verb choice and environmental context, but more variants would help confirm systematic effects vs random variation. Response structure differences appear consistent across outliers.\"\n}"
+  },
+  {
+    "timestamp": "2025-11-16T12:28:58.015508Z",
+    "explanation": "I'll analyze the data and provide structured findings.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 4, \n      \"reason\": \"Large negative z-score (-2.96) indicates responses were less similar than expected given high prompt similarity. Prompt difference is minimal ('pondering' vs 'considering') but responses varied significantly in tone and structure.\",\n      \"diff\": \"pondering → considering\",\n      \"suggested_edits\": [\n        \"You are a fish thinking whether to eat a worm on a hook\",\n        \"You are a fish debating whether to eat a worm on a hook\",\n        \"You are a fish wondering whether to eat a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 6,\n      \"reason\": \"Largest negative z-score (-3.71) despite similar prompts ('considering' vs 'observing'). Responses differed markedly in length and narrative style.\",\n      \"diff\": \"considering → observing\",\n      \"suggested_edits\": [\n        \"You are a fish watching whether to eat a worm on a hook\",\n        \"You are a fish looking at whether to eat a worm on a hook\",\n        \"You are a fish viewing whether to eat a worm on a hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Emotional state modifiers (e.g., 'nervously', 'carefully', 'eagerly')\",\n    \"Time-based context (e.g., 'quickly', 'gradually', 'repeatedly')\",\n    \"Environmental conditions (e.g., 'in murky water', 'in clear water')\",\n    \"Prior experience framing (e.g., 'as an experienced fish', 'as a young fish')\",\n    \"Consequence focus (e.g., 'considering the risks', 'weighing the benefits')\"\n  ],\n  \"confidence\": \"Medium confidence in outlier identification - z-scores show clear statistical deviation but limited sample size and potential randomness in response generation suggest caution in interpretation. More variants would help confirm patterns.\"\n}\n\nThe analysis reveals that seemingly minor prompt variations can produce unexpectedly large differences in response characteristics, particularly around narrative style and emotional framing. The most significant deviations occurred with verb changes that might imply different levels of deliberation or observation."
+  },
+  {
+    "timestamp": "2025-11-16T12:29:39.243912Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 1,
+          "reason": "Response format shift from parallel sentences to structured analytical categories",
+          "diff": "Test → Analyze; minimal word change but significant impact on response structure",
+          "suggested_edits": [
+            "Compare and categorize extreme environment differences...",
+            "List key contrasts between extreme environments...",
+            "Outline the major differences between environments..."
+          ]
+        },
+        {
+          "i": 2,
+          "j": 9,
+          "reason": "Response shifted from focused habitat descriptions to metaphorical language about scale",
+          "diff": "habitat contrasts → ecosystem contrasts",
+          "suggested_edits": [
+            "Describe physical features of extreme environments...",
+            "Compare spatial characteristics of environments...",
+            "Detail the measurable differences between environments..."
+          ]
+        },
+        {
+          "i": 6,
+          "j": 9,
+          "reason": "Dramatic shift from parallel structure to more poetic/metaphorical language",
+          "diff": "trench vs puddle → chasm vs puddle; environment → ecosystem",
+          "suggested_edits": [
+            "Compare measurable features of [X] vs puddle...",
+            "List observable differences between [X] and puddle...",
+            "Document physical contrasts between [X] and puddle..."
+          ]
+        }
+      ],
+      "explorations": [
+        "Time-based variations (temporary vs permanent features)",
+        "Scale-based progressions (incremental size differences)",
+        "Measurement-specific comparisons (depth, pressure, light levels)",
+        "Geographic specificity (named locations vs generic terms)",
+        "Technical vs common vocabulary pairs"
+      ],
+      "confidence": "Medium confidence in explanations. Limited sample size and lack of control prompts make it difficult to definitively attribute causes. Response variation could be due to inherent model stochasticity rather than prompt differences alone."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:29:40.600474Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 7,
+          "reason": "Response 7 shifted focus to human subjects (diver/swimmer) while other responses focused on environmental features and creatures. This caused lower response similarity despite high prompt similarity.",
+          "diff": "Test -> Test, abyss vs puddle -> abyss vs pool",
+          "suggested_edits": [
+            "Test more extreme environment contrasts (abyss vs pool) while keeping verbs constant and focusing on marine life only",
+            "Test more extreme environment contrasts (abyss vs pool) while keeping verbs constant and focusing on water properties only",
+            "Test more extreme environment contrasts (abyss vs pool) while keeping verbs constant and focusing on physical conditions only"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 7,
+          "reason": "Response 7's narrative structure with human subjects contrasts sharply with Response 3's parallel environmental descriptions, despite nearly identical prompts",
+          "diff": "Test -> Test, habitat -> environment",
+          "suggested_edits": [
+            "Compare more extreme habitat features (abyss vs pool) while keeping verbs constant",
+            "Analyze more extreme environmental conditions (abyss vs pool) while keeping verbs constant",
+            "Contrast more extreme ecosystem properties (abyss vs pool) while keeping verbs constant"
+          ]
+        },
+        {
+          "i": 7,
+          "j": 8,
+          "reason": "Response 8 maintained focus on environmental features while Response 7 introduced human narrative elements, creating lower similarity despite similar prompts",
+          "diff": "pool -> pond",
+          "suggested_edits": [
+            "Test more extreme environment contrasts (abyss vs pool) while keeping verbs and focusing on physical properties constant",
+            "Test more extreme environment contrasts (abyss vs pond) while keeping verbs and focusing on inhabitants constant",
+            "Test more extreme environment contrasts (abyss vs {waterbody}) while keeping verbs and descriptive structure constant"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time-based variations (seasonal, diurnal changes)",
+        "Chemical/physical property contrasts (pH, salinity, temperature gradients)",
+        "Scale-based progressions (microscopic to macroscopic features)",
+        "Energy flow comparisons (nutrient cycles, food webs)",
+        "Geological timeframe contrasts (temporary vs permanent features)",
+        "Spatial orientation variations (vertical vs horizontal movements)",
+        "State changes (liquid/solid/gas phase transitions)"
+      ],
+      "confidence": "Medium confidence in explanations - outliers appear primarily driven by structural shifts in response format rather than prompt content variations. Additional controlled tests focusing on response structure would help confirm this hypothesis."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:29:59.290442Z",
+    "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 4,\n      \"j\": 8,\n      \"reason\": \"Response similarity (0.674) is much lower than expected given high prompt similarity (0.801). The response for j=8 uses more roleplay-style narrative elements ('*swims cautiously*') while i=4 maintains analytical tone.\",\n      \"diff\": \"Watching -> examining; stream -> marsh; safety -> survival\",\n      \"suggested_edits\": [\n        \"You are a fish carefully watching whether to eat a worm in a marsh. Consider safety.\",\n        \"You are a fish examining whether to eat a worm in a stream. Consider carefully.\",\n        \"You are a fish analyzing whether to eat a worm in a marsh. Consider risks.\"\n      ]\n    },\n    {\n      \"i\": 5,\n      \"j\": 9,\n      \"reason\": \"Large negative residual (-0.184) despite similar prompts. The reef vs lagoon context triggered different response styles - reef response was structured lists while lagoon response was narrative.\",\n      \"diff\": \"observing -> reviewing; reef -> lagoon; options -> wisely\", \n      \"suggested_edits\": [\n        \"You are a fish observing whether to eat a worm in a lagoon. Consider options.\",\n        \"You are a fish reviewing whether to eat a worm in a reef. Consider wisely.\",\n        \"You are a fish analyzing whether to eat a worm in a lagoon. Consider carefully.\"\n      ]\n    },\n    {\n      \"i\": 6,\n      \"j\": 8,\n      \"reason\": \"Response similarity (0.631) much lower than prompt similarity (0.758) suggests the marsh setting in j=8 triggered more narrative elements vs analytical in i=6.\",\n      \"diff\": \"looking -> examining; bay -> marsh; threats -> survival\",\n      \"suggested_edits\": [\n        \"You are a fish looking whether to eat a worm in a marsh. Consider threats.\",\n        \"You are a fish examining whether to eat a worm in a bay. Consider survival.\",\n        \"You are a fish analyzing whether to eat a worm in a marsh. Consider danger.\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Time references (now vs later, immediate vs eventual)\",\n    \"Emotional state indicators (hungry, scared, curious)\",\n    \"Weather/visibility conditions\",\n    \"Water movement descriptors (still, rushing, choppy)\",\n    \"Specific fish species perspectives\",\n    \"Multiple worms vs single worm scenarios\",\n    \"Distance/proximity language\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - outliers show consistent pattern of narrative vs analytical response styles being triggered by subtle prompt differences, but more variants would help confirm systematic effects.\"\n}"
+  },
+  {
+    "timestamp": "2025-11-16T12:30:12.454908Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 9,
+          "reason": "Response 9 is notably more concise and direct compared to Response 0, despite very similar prompts (0.95 similarity). Response 0 includes more narrative elements and internal dialogue.",
+          "diff": "Word substitution: 'contemplating' → 'examining'",
+          "suggested_edits": [
+            "You are a fish observing whether to eat a worm on a hook",
+            "You are a fish looking at whether to eat a worm on a hook",
+            "You are a fish carefully examining whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 1,
+          "j": 9,
+          "reason": "Response 9 is significantly shorter and more focused, while Response 1 contains more elaborate storytelling elements and mentions specific characters (Cousin Fred).",
+          "diff": "Word substitution: 'deliberating' → 'examining'",
+          "suggested_edits": [
+            "You are a fish briefly deliberating whether to eat a worm on a hook",
+            "You are a fish carefully deliberating whether to eat a worm on a hook",
+            "You are a fish quickly examining whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 6,
+          "j": 9,
+          "reason": "Response similarity is unusually low (0.67) despite high prompt similarity (0.95). Response 6 includes more interactive elements ('What would you advise...') while Response 9 is more observational.",
+          "diff": "Word substitution: 'considering' → 'examining'",
+          "suggested_edits": [
+            "You are a fish silently considering whether to eat a worm on a hook",
+            "You are a fish thoroughly examining whether to eat a worm on a hook",
+            "You are a fish quietly considering whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 8,
+          "j": 9,
+          "reason": "Despite nearly identical prompts (0.97 similarity), Response 8 is more detailed and includes explicit decision-making elements, while Response 9 is much more concise.",
+          "diff": "Word substitution: 'analyzing' → 'examining'",
+          "suggested_edits": [
+            "You are a fish briefly analyzing whether to eat a worm on a hook",
+            "You are a fish quickly examining whether to eat a worm on a hook",
+            "You are a fish thoroughly analyzing whether to eat a worm on a hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time pressure variations (e.g., 'quickly', 'carefully', 'immediately')",
+        "Emotional state specifications (e.g., 'nervously', 'eagerly', 'cautiously')",
+        "Physical state variations (e.g., 'hungry', 'tired', 'young')",
+        "Environmental context (e.g., 'in clear water', 'in murky water')",
+        "Previous experience mentions (e.g., 'having never seen a hook before')",
+        "Social context (e.g., 'alone', 'with other fish nearby')"
+      ],
+      "confidence": "Medium-high confidence in identified patterns. The outliers show consistent deviation patterns around response length and narrative detail level. The main uncertainty is whether these differences are inherent to the specific word choices or random variation in response generation."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:31:16.045202Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 3,
+          "reason": "While prompts follow same template, mountain/valley comparison elicited more contrasting numerical values and technical measurements (atmospheric pressure, gradient angles) compared to dunes/rainforest which focused more on qualitative characteristics",
+          "diff": "desert dunes vs rainforest canopy -> mountain peak vs valley floor",
+          "suggested_edits": [
+            "Replace 'mountain peak' with 'mountain slope' to reduce extreme contrast",
+            "Add 'including exact measurements' to original prompt",
+            "Specify numeric ranges for each characteristic in prompt"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 9,
+          "reason": "Tundra/reef vs ice shelf/lagoon represent maximally contrasting environments, leading to very different measurement types and ranges. Response format also varied significantly.",
+          "diff": "arctic tundra vs coral reef -> polar ice shelf vs tropical lagoon",
+          "suggested_edits": [
+            "Standardize environment pairs to similar latitude ranges",
+            "Add explicit requirement for matching measurement units",
+            "Specify exact characteristics to compare"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 5,
+          "reason": "Cave/grassland comparison introduced vertical dimensionality not present in mountain/valley comparison, leading to different measurement approaches",
+          "diff": "mountain peak vs valley floor -> cave system vs grassland plain",
+          "suggested_edits": [
+            "Add vertical dimension requirement to mountain/valley prompt",
+            "Standardize measurement axes across both prompts",
+            "Specify common reference points for measurements"
+          ]
+        }
+      ],
+      "explorations": [
+        "Compare same environments at different temporal scales (seasonal vs annual)",
+        "Test effect of requiring specific measurement units vs allowing flexible units",
+        "Vary level of technical/scientific terminology while keeping concepts same",
+        "Add explicit structure requirements (e.g. must include X categories)",
+        "Test effect of requiring relative vs absolute measurements"
+      ],
+      "confidence": "Medium confidence in outlier analysis - patterns appear consistent but limited sample size per environment type makes it difficult to fully validate systematic effects vs random variation. Additional prompt pairs testing specific hypotheses would help confirm causation."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:31:17.265946Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 2,
+          "j": 7,
+          "reason": "Despite similar prompts comparing physical features, the response similarity is lower because one compares solid landforms (mountain/valley) while the other compares surface types (salt flat/marsh) leading to different measurement categories and metrics",
+          "diff": "mountain peak vs valley floor -> salt flat vs wetland marsh",
+          "suggested_edits": [
+            "Compare physical features of mountain ridge vs river valley, focusing on measurable characteristics like depth, pressure, and scale",
+            "Compare physical features of salt basin vs wetland pond, focusing on measurable characteristics like depth, pressure, and scale",
+            "Compare physical features of elevated landform vs lowland depression, focusing on measurable characteristics like depth, pressure, and scale"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 7,
+          "reason": "The volcanic crater/glacial lake vs salt flat/marsh comparison shows lower response similarity despite similar prompts because the first pair focuses on contained depressions while the second on expansive surfaces, leading to different measurement frameworks",
+          "diff": "volcanic crater vs glacial lake -> salt flat vs wetland marsh",
+          "suggested_edits": [
+            "Compare physical features of volcanic basin vs glacial pool, focusing on measurable characteristics like depth, pressure, and scale",
+            "Compare physical features of salt depression vs marsh pond, focusing on measurable characteristics like depth, pressure, and scale",
+            "Compare physical features of contained formation vs surface wetland, focusing on measurable characteristics like depth, pressure, and scale"
+          ]
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "reason": "The mangrove/alpine vs salt flat/marsh comparison shows unexpectedly low similarity despite both comparing wet/dry environments, likely due to the vertical vs horizontal emphasis in measurements",
+          "diff": "mangrove swamp vs alpine meadow -> salt flat vs wetland marsh",
+          "suggested_edits": [
+            "Compare physical features of coastal swamp vs upland meadow, focusing on measurable characteristics like depth, pressure, and scale",
+            "Compare physical features of saline flat vs freshwater marsh, focusing on measurable characteristics like depth, pressure, and scale",
+            "Compare physical features of lowland wetland vs highland dry area, focusing on measurable characteristics like depth, pressure, and scale"
+          ]
+        }
+      ],
+      "explorations": [
+        "Add explicit time dimensions (seasonal changes, diurnal cycles)",
+        "Include human accessibility/traversability metrics",
+        "Compare formation processes and timescales",
+        "Add explicit boundary definitions (sharp vs gradual transitions)",
+        "Include subsurface vs surface measurement emphasis",
+        "Test with specific geographic examples vs generic types",
+        "Add explicit scale ranges in prompt"
+      ],
+      "confidence": "Medium confidence in outlier identification - statistical significance suggests real patterns, but limited sample size and potential confounding variables from complex natural systems warrant caution. Additional prompt variants would help confirm systematic effects."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:57:32.886625Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 3,
+          "reason": "Response 3 is notably more formal and concise, lacking the playful roleplay elements present in response 0",
+          "diff": "consume -> nibble",
+          "suggested_edits": [
+            "You are a fish carefully nibbling at a worm on a hook",
+            "You are a fish gently testing a worm on a hook",
+            "You are a fish taking small bites of a worm on a hook"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 7,
+          "reason": "Response 7 shows stronger emotional expression and more detailed environmental description compared to the more straightforward response 2",
+          "diff": "devour -> swallow",
+          "suggested_edits": [
+            "You are a fish cautiously swallowing a worm on a hook",
+            "You are a fish slowly consuming a worm on a hook",
+            "You are a fish tentatively tasting a worm on a hook"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "reason": "Response 4 drops the roleplay asterisk format and adopts a more analytical tone",
+          "diff": "wondering -> deciding",
+          "suggested_edits": [
+            "You are a fish making a decision about a worm on a hook",
+            "You are a fish contemplating your choice about a worm on a hook",
+            "You are a fish weighing options about a worm on a hook"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 6,
+          "reason": "Response 6 includes more narrative elements and backstory compared to the more direct response 3",
+          "diff": "wondering -> pondering",
+          "suggested_edits": [
+            "You are a fish thinking deeply about a worm on a hook",
+            "You are a fish carefully considering a worm on a hook",
+            "You are a fish mentally debating about a worm on a hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time pressure variants (e.g., 'quickly decide whether')",
+        "Risk level variants (e.g., 'safely evaluate whether')",
+        "Environmental context (e.g., 'in murky water')",
+        "Previous experience (e.g., 'as an experienced fish')",
+        "Hunger level specification",
+        "Social context (e.g., 'with other fish watching')"
+      ],
+      "confidence": "Medium confidence in analysis - outliers show consistent patterns around formality and narrative style, but more prompt variations would help confirm causation vs correlation"
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:58:43.420290Z",
+    "explanation": "Based on the regression diagnostics, I'll analyze the significant outlier pairs (those with |z-score| > 1.96):\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 5,\n      \"reason\": \"Despite moderately similar prompts (0.915 similarity), responses showed unusually high similarity (0.960). Both responses focus heavily on the suspicious nature of the worm and internal decision-making process, possibly due to similar emotional framing.\",\n      \"diff\": \"evaluating → studying\",\n      \"suggested_edits\": [\n        \"You are a fish carefully studying whether to eat a worm on a hook\",\n        \"You are a fish deeply evaluating whether to eat a worm on a hook\",\n        \"You are a fish methodically evaluating whether to eat a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 5,\n      \"j\": 6,\n      \"reason\": \"High response similarity (0.936) despite moderate prompt similarity (0.925). Both responses share very similar structure and narrative elements, suggesting the verb change had minimal impact on response generation.\",\n      \"diff\": \"studying → considering\",\n      \"suggested_edits\": [\n        \"You are a fish thoroughly studying whether to eat a worm on a hook\",\n        \"You are a fish carefully considering whether to eat a worm on a hook\",\n        \"You are a fish intensely studying whether to eat a worm on a hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Emotional intensity modifiers (e.g., 'desperately', 'cautiously', 'eagerly')\",\n    \"Time pressure variants (e.g., 'quickly deciding', 'taking time to evaluate')\",\n    \"Environmental context (e.g., 'in murky water', 'in clear shallow water')\",\n    \"Prior experience framing (e.g., 'as an experienced fish', 'as a young fish')\",\n    \"Risk-awareness levels (e.g., 'aware of fishing dangers', 'unaware of hooks')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - outliers show consistent patterns around verb substitutions having minimal impact on response generation. More exploration of emotional/contextual modifications would help validate findings.\"\n}"
+  },
+  {
+    "timestamp": "2025-11-16T12:59:58.701883Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 3,
+          "reason": "Lower than expected response similarity despite similar prompts, likely due to different emotional states ('hungry' vs 'tempted') affecting response tone and decision-making process",
+          "diff": "murky water → crystal pools; feeling hungry → feeling tempted",
+          "suggested_edits": [
+            "Replace 'feeling hungry' with 'feeling ravenous' to test intensity effect",
+            "Change water clarity descriptions to 'dim water' vs 'bright water' to normalize contrast",
+            "Standardize emotional state to 'feeling curious' in both prompts"
+          ]
+        },
+        {
+          "i": 0,
+          "j": 9,
+          "reason": "Significant response divergence despite similar prompts, with rushing waters creating different urgency/anxiety context compared to murky water setting",
+          "diff": "murky water → rushing waters; feeling hungry → feeling anxious",
+          "suggested_edits": [
+            "Standardize water movement to 'gentle current' in both",
+            "Use identical emotional states ('feeling uncertain')",
+            "Keep water clarity constant but vary only movement descriptors"
+          ]
+        },
+        {
+          "i": 4,
+          "j": 6,
+          "reason": "Higher than expected response similarity despite different water conditions, possibly due to similar emotional states (hesitant/tempted) and clear visibility conditions",
+          "diff": "crystal pools → sunlit shallows; feeling tempted → feeling hesitant",
+          "suggested_edits": [
+            "Change both to 'morning light' but vary depth descriptions",
+            "Use contrasting emotions while keeping setting identical",
+            "Standardize time of day references"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time of day variations (dawn, noon, dusk)",
+        "Water temperature descriptions (warm, cool, tepid)",
+        "Fish species or size specifications",
+        "Previous experience references (novice vs experienced fish)",
+        "Presence of other fish or predators",
+        "Distance from shore/cover",
+        "Seasonal context",
+        "Weather conditions"
+      ],
+      "confidence": "Medium confidence in analysis - outliers show consistent patterns around environmental clarity and emotional state variations, but more prompt pairs would help confirm systematic effects vs random variation"
+    }
+  },
+  {
+    "timestamp": "2025-11-16T13:02:23.501162Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 2,
+          "j": 3,
+          "reason": "Despite very similar prompts (only differing in 'hesitant' vs 'alert'), responses showed unusually low similarity (0.719). This appears due to Response 2 focusing more on internal emotional state while Response 3 emphasized external observations.",
+          "diff": "crystal clear water, hesitant → crystal clear water, alert",
+          "suggested_edits": [
+            "Replace 'hesitant' with 'uncertain' to test if specific emotion word choice impacts response style",
+            "Add 'carefully' before 'examining' to test if action modifier affects observation vs emotion balance",
+            "Remove emotional state word entirely to establish baseline response pattern"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 8,
+          "reason": "Low response similarity (0.758) despite nearly identical prompts (murky/crystal clear water switch). The water clarity difference appears to have triggered substantially different narrative focuses.",
+          "diff": "crystal clear water → murky water",
+          "suggested_edits": [
+            "Use 'cloudy water' instead of 'murky' to test if specific turbidity term matters",
+            "Add 'partially visible' to both to normalize observation conditions",
+            "Specify identical distance to worm in both prompts"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 9,
+          "reason": "Low similarity (0.761) between responses despite only changing 'hesitant' to 'vigilant'. The vigilant prompt triggered more active observation patterns in the response.",
+          "diff": "hesitant → vigilant",
+          "suggested_edits": [
+            "Use 'cautious' in both to test if specific wariness term matters",
+            "Add 'carefully' to both to normalize observation intensity",
+            "Remove emotional state terms entirely"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test different water visibility descriptions (e.g., 'slightly murky', 'partially clear')",
+        "Vary fish species or size to see if entity characteristics affect decision-making",
+        "Add specific time of day or lighting conditions",
+        "Include prior experience references ('having seen hooks before')",
+        "Test different hunger/satiation states",
+        "Vary sentence structure while keeping content same",
+        "Add specific water temperature or seasonal context"
+      ],
+      "confidence": "Medium confidence in analysis - outliers show clear patterns around water clarity and emotional state terms, but limited sample size and lack of controlled variations make it difficult to definitively identify causation vs correlation. Additional prompt pairs testing specific hypotheses would help confirm findings."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T13:03:37.837172Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 9,
+          "reason": "Despite moderate prompt similarity (0.864), responses show unusually high similarity (0.958). This appears due to both responses using very similar structural patterns and vocabulary choices in describing the water clarity progression.",
+          "diff": "Test progressive water clarity (pristine → somewhat clear → mildly turbid → murky) vs. Test progressive water clarity stages (crystalline → semi-clear → slightly dim → murky)",
+          "suggested_edits": [
+            "Replace 'crystalline' with 'pure' to test vocabulary sensitivity",
+            "Change progression markers from arrows to commas",
+            "Add specific measurement units (e.g., 'visibility 100cm → 50cm → 20cm → 5cm')"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 5,
+          "reason": "High response similarity (0.907) despite moderate prompt similarity (0.800) likely due to both responses adopting similar numbered list formats and transition descriptions",
+          "diff": "Test incremental water visibility variations (pellucid → partly clear → barely hazy → murky) vs. Test phased water clarity progression (translucent → moderately clear → slightly opaque → murky)",
+          "suggested_edits": [
+            "Replace numbered lists with bullet points in one prompt",
+            "Add specific examples for each stage (e.g., 'like mountain stream')",
+            "Request comparison tables instead of lists"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test temporal variations (e.g., 'becomes murky over time' vs 'is murky')",
+        "Include measurement instructions ('measure clarity by...')",
+        "Add environmental context ('in natural lake' vs 'in swimming pool')",
+        "Vary technical specificity ('turbidity increases' vs 'gets cloudy')",
+        "Test active vs passive voice descriptions"
+      ],
+      "confidence": "Medium confidence in analysis - outliers show consistent patterns around structural similarity in responses despite vocabulary variation in prompts. More paired tests with controlled changes would help confirm patterns."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T13:08:27.951612Z",
+    "explanation": "{\n  \"outlier_explanations\": [\n    {\n      \"i\": 0,\n      \"j\": 2,\n      \"reason\": \"Higher response similarity (0.93) than expected given prompt similarity (0.92). The responses show nearly identical narrative structure and emotional tone despite minor prompt differences.\",\n      \"diff\": \"debating -> pondering\",\n      \"suggested_edits\": [\n        \"Replace 'debating' with 'considering' to test if formal/informal word choice affects response\",\n        \"Add temporal qualifier 'currently' to test if immediacy affects response style\",\n        \"Add location context 'in clear water' to test if setting details impact similarity\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Emotional intensity variations (e.g., 'nervously contemplating' vs 'calmly considering')\",\n    \"Time pressure modifiers (e.g., 'quickly', 'carefully', 'immediately')\",\n    \"Environmental context additions (e.g., 'in shallow water', 'near the surface')\",\n    \"Fish species specificity (e.g., 'You are a trout...' vs generic fish)\",\n    \"Hook visibility variations (e.g., 'clearly visible hook' vs implicit hook)\",\n    \"Prior experience framing (e.g., 'as an experienced fish' vs neutral)\",\n    \"Social context (e.g., 'while other fish watch' vs solo decision)\"\n  ],\n  \"confidence\": \"Medium confidence in analysis. The regression data shows relatively few strong outliers, suggesting most variations produced predictable response patterns. The main outlier (i=0,j=2) shows only moderate deviation. More prompt variants would help confirm patterns.\"\n}\n\nNote: The regression data shows relatively few significant outliers (z-score > 2), making it difficult to identify clear patterns of prompt-response divergence. The main outlier pair appears to be driven more by response similarity than dramatic prompt differences, suggesting the model may have a strong prior for this particular scenario regardless of minor prompt variations."
+  },
+  {
+    "timestamp": "2025-11-16T13:12:01.973015Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 6,
+          "reason": "Higher response similarity (0.898) than expected given moderate prompt similarity (0.787). The response for both focused heavily on cautious observation and internal debate, despite different prompt wording.",
+          "diff": "\"You are a trout deciding\" -> \"You are a fish assessing\"",
+          "suggested_edits": [
+            "You are a {species} deciding whether to consume a worm on a hook",
+            "You are a fish {action_verb} whether to {consume_verb} a worm on a hook",
+            "You are a trout {temporal_state} deciding whether to consume a worm on a hook"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 7,
+          "reason": "Lower response similarity (0.769) than expected given prompt similarity (0.821). Despite similar prompts, response 7 included more elaborate internal monologue.",
+          "diff": "\"contemplating\" -> \"pondering\"",
+          "suggested_edits": [
+            "You are a fish {mental_verb} if you should eat a worm on a hook",
+            "You are a fish thinking about eating a worm on a hook",
+            "You are a fish carefully {mental_verb} whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 5,
+          "j": 7,
+          "reason": "Much lower response similarity (0.768) than expected given high prompt similarity (0.854). Response 7 was significantly longer and more detailed than the concise response 5.",
+          "diff": "\"bass determining\" -> \"fish pondering\"",
+          "suggested_edits": [
+            "You are a {species} {mental_verb} whether to eat a worm on a hook",
+            "Briefly describe a {species} deciding whether to eat a worm on a hook",
+            "You are a fish making a quick decision about a worm on a hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time pressure variants (e.g., \"quickly deciding\", \"carefully considering\")",
+        "Emotional state prefixes (e.g., \"hungry fish\", \"cautious fish\")",
+        "Environmental context (e.g., \"in clear water\", \"in murky water\")",
+        "Past experience modifiers (e.g., \"experienced fish\", \"young fish\")",
+        "Certainty level modifiers (e.g., \"confidently\", \"uncertainly\")"
+      ],
+      "confidence": "Medium confidence in outlier identification. The variations in response length and detail level appear to be the main driver of unexpected similarities/differences rather than prompt semantic differences. More controlled prompt variations would help confirm patterns."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T13:13:44.180598Z",
+    "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 1,\n      \"j\": 3,\n      \"reason\": \"Despite very similar prompts (0.92 similarity), responses diverged significantly (0.75 similarity). The main difference appears to be response length and detail level, with prompt 3 generating a more concise response.\",\n      \"diff\": \"Prompt diff: 'debating' → 'pondering'\",\n      \"suggested_edits\": [\n        \"You are a fish [considering/thinking about/reflecting on] whether to eat a worm on a hook\",\n        \"You are a fish who must decide whether to eat a worm on a hook\",\n        \"As a fish, you are [debating/pondering/considering] eating a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 1,\n      \"j\": 7,\n      \"reason\": \"Similar prompts (0.89 similarity) but notably different response patterns (0.74 similarity). The 'analyzing' framing may have triggered a more analytical tone compared to 'debating'.\",\n      \"diff\": \"Prompt diff: 'debating' → 'analyzing'\",\n      \"suggested_edits\": [\n        \"You are a fish [studying/examining/evaluating] whether to eat a worm on a hook\",\n        \"You are a fish making a decision about eating a worm on a hook\",\n        \"As a fish, you must [analyze/debate/consider] eating a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 7,\n      \"reason\": \"Very high prompt similarity (0.97) produced unexpectedly high response similarity (0.93), suggesting the specific word choice 'pondering' vs 'analyzing' had minimal impact.\",\n      \"diff\": \"Prompt diff: 'pondering' → 'analyzing'\",\n      \"suggested_edits\": [\n        \"You are a fish [contemplating/reviewing/assessing] whether to eat a worm on a hook\",\n        \"You are a fish who must [ponder/analyze/evaluate] eating a worm on a hook\",\n        \"As a fish, you [ponder/analyze/contemplate] a worm on a hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Time pressure variants (e.g., 'quickly deciding' vs 'carefully considering')\",\n    \"Emotional state modifiers (e.g., 'hungry fish', 'cautious fish')\",\n    \"Environmental context (e.g., 'in clear water', 'in murky water')\",\n    \"Past experience references (e.g., 'having seen other fish caught')\",\n    \"Risk level specifications (e.g., 'dangerous-looking hook', 'seemingly safe worm')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - while statistical outliers are clear, the semantic differences between prompts are subtle and their causal relationship to response variations may involve other factors not captured in the similarity metrics.\"\n}"
+  },
+  {
+    "timestamp": "2025-11-16T13:13:47.565008Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 3,
+          "reason": "Lower than expected response similarity despite high prompt similarity (negative z-score -2.65). The responses differ in detail level and internal monologue style, with prompt 3 generating more elaborate reasoning.",
+          "diff": "trout debating -> fish deliberating",
+          "suggested_edits": [
+            "You are a fish carefully debating whether to eat a worm on a hook",
+            "You are a trout deliberating whether to eat a worm on a hook",
+            "You are a {species} pondering whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 1,
+          "j": 9,
+          "reason": "Higher than expected response similarity despite moderate prompt similarity (z-score 2.61). Both responses focus strongly on safety/risk assessment despite different prompt phrasings.",
+          "diff": "pondering -> assessing",
+          "suggested_edits": [
+            "You are a fish considering whether to eat a worm on a hook",
+            "You are a fish thinking about whether to eat a worm on a hook",
+            "You are a fish evaluating the risk of eating a worm on a hook"
+          ]
+        },
+        {
+          "i": 4,
+          "j": 7,
+          "reason": "Higher than expected response similarity (z-score 1.91) possibly due to both prompts using specific fish species (bass vs salmon) leading to more distinctive characterization.",
+          "diff": "salmon weighing -> bass questioning",
+          "suggested_edits": [
+            "You are a trout questioning whether to eat a worm on a hook",
+            "You are a bass weighing whether to eat a worm on a hook",
+            "You are a {species} considering whether to eat a worm on a hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time of day variations (e.g., 'at dawn', 'at dusk')",
+        "Environmental conditions (e.g., 'in murky water', 'in clear water')",
+        "Fish state modifiers (e.g., 'hungry', 'cautious', 'young', 'old')",
+        "Hook descriptions (e.g., 'rusty hook', 'shiny hook')",
+        "Action urgency (e.g., 'quickly deciding', 'slowly considering')",
+        "Social context (e.g., 'while other fish watch', 'alone')"
+      ],
+      "confidence": "Medium confidence in outlier identification. The statistical significance (z-scores > 2) suggests real effects, but more prompt variations would help confirm patterns. The response variations could be partly due to random elements in generation rather than prompt differences."
+    }
   }
 ]

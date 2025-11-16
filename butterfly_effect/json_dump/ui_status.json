@@ -1,7 +1,5 @@
 {
   "status": "running",
   "current_iteration": 1,
-  "total_iterations": 5,
-  "latest_prompts_path": "/home/sameerkurbanov/programming/hackathon/UCL-Hackathon/butterfly_effect/json_dump/prompts_and_responses.json",
-  "latest_prompt_count": 10
+  "total_iterations": 5
 }

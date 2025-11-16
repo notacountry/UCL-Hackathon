@@ -24,10 +24,18 @@ def run_pipeline_background(prompt: str, importance: str, iterations: int = 5):
         pipeline(prompt, importance, iterations=iterations)
     except Exception as e:
         # write error to status
+        import traceback
+        error_details = traceback.format_exc()
+        print(f"ERROR in pipeline: {error_details}")
+        
         status_path = JSON_DIR / "ui_status.json"
         try:
             with open(status_path, "w", encoding="utf-8") as fh:
-                json.dump({"status": "error", "error": str(e)}, fh, indent=2)
+                json.dump({
+                    "status": "error", 
+                    "error": str(e),
+                    "traceback": error_details
+                }, fh, indent=2)
         except Exception:
             pass
 
@@ -314,6 +322,56 @@ def index():
   </div>
 
   <script>
+    // Track which details elements are open to preserve state
+    let openDetails = new Set();
+    
+    // Before updating, save open state
+    function saveOpenState(container) {
+      const details = container.querySelectorAll('details[open]');
+      const paths = [];
+      details.forEach(d => {
+        const path = getElementPath(d);
+        if (path) paths.push(path);
+      });
+      return paths;
+    }
+    
+    // After updating, restore open state
+    function restoreOpenState(container, paths) {
+      paths.forEach(path => {
+        const element = getElementByPath(container, path);
+        if (element && element.tagName === 'DETAILS') {
+          element.open = true;
+        }
+      });
+    }
+    
+    // Get path to element (sequence of indices)
+    function getElementPath(element) {
+      const path = [];
+      let current = element;
+      while (current && current.parentElement) {
+        const siblings = Array.from(current.parentElement.children);
+        const index = siblings.indexOf(current);
+        if (index === -1) return null;
+        path.unshift(index);
+        current = current.parentElement;
+        if (current.classList && current.classList.contains('content-box')) break;
+      }
+      return path.join('-');
+    }
+    
+    // Get element by path
+    function getElementByPath(container, pathStr) {
+      const indices = pathStr.split('-').map(Number);
+      let current = container;
+      for (const idx of indices) {
+        if (!current.children[idx]) return null;
+        current = current.children[idx];
+      }
+      return current;
+    }
+    
     // Render JSON as nested <details> elements for collapsible view
     function renderJSON(obj) {
       if (obj === null) return '<span>null</span>';
@@ -350,6 +408,16 @@ def index():
     function escapeHtml(s) {
       return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
+    
+    // Update content while preserving open details
+    function updateContent(elementId, html) {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      
+      const openPaths = saveOpenState(element);
+      element.innerHTML = html;
+      restoreOpenState(element, openPaths);
+    }
 
     const form = document.getElementById('runForm');
     form.addEventListener('submit', async (ev) => {
@@ -379,7 +447,7 @@ def index():
           document.getElementById('bar').style.width = '100%';
           // fetch summariser
           fetch('/summary').then(r=>r.json()).then(js=>{
-            document.getElementById('summary').innerHTML = renderJSON(js);
+            updateContent('summary', renderJSON(js));
           }).catch(()=>{});
         } else if(j.status === 'error'){
           statusLine.textContent = '❌ Error: ' + (j.error || '');
@@ -390,13 +458,13 @@ def index():
         // if prompts available, fetch them
         if(j.latest_prompts_path){
           fetch('/prompts').then(r=>r.json()).then(js=>{
-            document.getElementById('prompts').innerHTML = renderJSON(js);
+            updateContent('prompts', renderJSON(js));
           }).catch(()=>{});
         }
 
         // explain history
         fetch('/explain_history').then(r=>r.json()).then(js=>{
-          document.getElementById('explain').innerHTML = renderJSON(js);
+          updateContent('explain', renderJSON(js));
         }).catch(()=>{});
 
       }catch(e){ console.log(e) }
