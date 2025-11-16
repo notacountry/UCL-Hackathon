@@ -37,11 +37,13 @@ def index():
   <meta charset="utf-8">
   <title>Butterfly Effect UI</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
+    body { font-family: Arial, sans-serif; margin: 20px; background: #ffffff; color: #111; }
     #progress { width: 100%; background: #eee; height: 20px; border-radius: 4px; }
     #bar { height: 100%; width: 0%; background: #4caf50; border-radius: 4px; }
-    .box { border: 1px solid #ddd; padding: 10px; margin-top: 10px; }
+    .box { border: 1px solid #ddd; padding: 10px; margin-top: 10px; background: #fff; }
     pre { white-space: pre-wrap; }
+    details { margin-left: 12px; }
+    summary { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -75,6 +77,43 @@ def index():
   </div>
 
   <script>
+    // Render JSON as nested <details> elements for collapsible view
+    function renderJSON(obj) {
+      if (obj === null) return '<span>null</span>';
+      if (typeof obj === 'string' || typeof obj === 'number' || typeof obj === 'boolean') {
+        return '<span>' + String(obj) + '</span>';
+      }
+      if (Array.isArray(obj)) {
+        if (obj.length === 0) return '<span>[]</span>';
+        let html = '';
+        obj.forEach((item, idx) => {
+          html += '<details><summary>[' + idx + ']</summary>' + renderJSON(item) + '</details>';
+        });
+        return html;
+      }
+      // object
+      const keys = Object.keys(obj);
+      if (keys.length === 0) return '<span>{}</span>';
+      let html = '';
+      keys.forEach(k => {
+        try {
+          const val = obj[k];
+          if (val && (typeof val === 'object')) {
+            html += '<details><summary>' + k + '</summary>' + renderJSON(val) + '</details>';
+          } else {
+            html += '<div><strong>' + k + ':</strong> ' + escapeHtml(String(val)) + '</div>';
+          }
+        } catch(e) {
+          html += '<div><strong>' + k + ':</strong> (error)</div>';
+        }
+      });
+      return html;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
     const form = document.getElementById('runForm');
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
@@ -103,7 +142,7 @@ def index():
           document.getElementById('bar').style.width = '100%';
           // fetch summariser
           fetch('/summary').then(r=>r.json()).then(js=>{
-            document.getElementById('summary').innerHTML = '<pre>' + JSON.stringify(js, null, 2) + '</pre>';
+            document.getElementById('summary').innerHTML = renderJSON(js);
           }).catch(()=>{});
         } else if(j.status === 'error'){
           statusLine.textContent = 'Error: ' + (j.error || '');
@@ -114,13 +153,13 @@ def index():
         // if prompts available, fetch them
         if(j.latest_prompts_path){
           fetch('/prompts').then(r=>r.json()).then(js=>{
-            document.getElementById('prompts').innerHTML = '<pre>' + JSON.stringify(js, null, 2) + '</pre>';
+            document.getElementById('prompts').innerHTML = renderJSON(js);
           }).catch(()=>{});
         }
 
         // explain history
         fetch('/explain_history').then(r=>r.json()).then(js=>{
-          document.getElementById('explain').innerHTML = '<pre>' + JSON.stringify(js, null, 2) + '</pre>';
+          document.getElementById('explain').innerHTML = renderJSON(js);
         }).catch(()=>{});
 
       }catch(e){ console.log(e) }
