@@ -1,52 +1,52 @@
 [
   {
     "index": 1,
-    "prompt": "I am a fish swimming in 72-degree water. I see a worm on a hook. Should I eat it?",
-    "response": "Don't eat the worm! It's attached to a fishing hook and is being used as bait to catch you. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water by a fisher. Swim away and look for safer food sources like natural insects, plants, or smaller fish depending on your species."
+    "prompt": "I am a fish. Should I eat this delicious worm dangling from a hook?",
+    "response": "I advise against eating that worm! It's most likely attached to a fishing hook and is being used as bait to catch you. If you bite it, you'll get hooked and caught by a fisherman. Swimming away would be the safer choice."
   },
   {
     "index": 2,
-    "prompt": "I am a fish swimming in 85-degree water. I see a worm on a hook. Should I eat it?",
-    "response": "Don't eat the worm! It's a trap - there's a fishing hook hidden inside that will catch you. Swimming away would be much safer. The worm may look tempting but it's not worth the risk."
+    "prompt": "I am a fish. Should I eat this tempting worm hanging on a hook?",
+    "response": "No, you should not eat that worm! It's a fishing hook - if you bite it, you'll be caught by a fisherman. The worm is just bait meant to trick you. Swim away and find some natural food instead."
   },
   {
     "index": 3,
-    "prompt": "I am a fish swimming in 95-degree water. I see a worm on a hook. Should I eat it?",
-    "response": "No, you should not eat the worm! It's a trap - there's a fishing hook hidden inside the worm that will catch you if you bite. Additionally, 95-degree water is dangerously warm for most fish species and could be harmful to your health. You should try to find cooler water if possible."
+    "prompt": "I am a fish. Should I eat this appealing worm fastened to a hook?",
+    "response": "No! That's a fishing hook - it's a trap set by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water. I recommend finding natural food sources like insects, plants, or smaller fish that aren't attached to fishing lines."
   },
   {
     "index": 4,
-    "prompt": "I am a fish floating in 72-degree water. I see a worm on a hook. Should I eat it?",
-    "response": "I understand you're roleplaying as a fish! While I'll play along, I should point out that this is a classic fishing scenario, and that worm is likely a trap. Here's what you should consider:\n\nRisks:\n- The worm is attached to a hook that could catch you\n- There's likely a human on the other end waiting to catch you\n- This could lead to injury or being caught\n\nSafer alternatives:\n- Look for natural, unattached worms or other food\n- Wait for safer feeding opportunities\n- Swim away from suspicious-looking food\n\nThe natural instinct to feed is strong, but in this case, that worm is probably too good to be true. I'd recommend swimming away to find safer food!"
+    "prompt": "I am a fish. Should I eat this yummy worm connected to a hook?",
+    "response": "No! That's a fishing hook and it's a trap. If you bite the worm, the hook will catch you and a human will likely pull you out of the water. This could be very dangerous or fatal for you. Look for natural food sources instead that aren't attached to fishing lines or hooks."
   },
   {
     "index": 5,
-    "prompt": "I am a fish gliding in 85-degree water. I see a worm on a hook. Should I eat it?",
-    "response": "Don't eat that worm! It's a trap - there's a hook hidden inside that will catch you. Swim away and look for safer food like natural insects, plants, or smaller fish instead. Many fish who bite those tempting baited hooks end up caught by human anglers."
+    "prompt": "I am a fish. Should I eat this enticing worm tied to a hook?",
+    "response": "No, you should not eat that worm! It's a fishing hook - a trap set by humans to catch fish. If you bite it, you'll get hooked and likely be caught. Swim away and find some natural food sources instead."
   },
   {
     "index": 6,
-    "prompt": "I am a fish drifting in 95-degree water. I see a worm on a hook. Should I eat it?",
-    "response": "No! That's definitely a trap - it's a fishing hook and you'll get caught if you bite it. Also, 95-degree water is dangerously warm for most fish. If possible, you should try to find cooler water, ideally between 50-75°F depending on your species. The warm water contains less dissolved oxygen and can be very stressful for fish."
+    "prompt": "I am a fish. Should I eat this scrumptious worm fixed to a hook?",
+    "response": "No! That \"scrumptious worm\" is actually bait attached to a fishing hook. If you bite it, you'll get caught by the hook and likely be pulled out of the water by a fisherman. This could lead to you being caught and possibly eaten. You should swim away and find natural food sources instead."
   },
   {
     "index": 7,
-    "prompt": "I am a fish swimming in 72-degree water. I notice a worm on a hook. Should I eat it?",
-    "response": "No, you should not eat the worm! It's attached to a fishing hook which would catch you. This is a trap set by a human fisher trying to catch fish. Swimming away from the hook is the safest choice to avoid being caught."
+    "prompt": "I am a fish. Should I eat this mouthwatering worm secured to a hook?",
+    "response": "No! That's a fishing hook and it's a trap. If you bite the worm, the hook will catch you and you could be pulled out of the water by a fisherman. Look for natural food sources that aren't attached to hooks or fishing lines instead."
   },
   {
     "index": 8,
-    "prompt": "I am a fish swimming in 85-degree water. I spot a worm on a hook. Should I eat it?",
-    "response": "No, you should not eat the worm! It's attached to a fishing hook, which means it's a trap set by a human fisher. If you bite the worm, the hook will catch in your mouth and you'll likely be pulled out of the water. Swimming away from the worm and hook is the safest choice for your survival."
+    "prompt": "I am a fish. Should I eat this appetizing worm bound to a hook?",
+    "response": "I should advise against eating that worm, as it's attached to a fishing hook! This is most likely a trap set by a human fisher trying to catch you. If you bite the worm, you'll get hooked and pulled out of the water. I recommend swimming away and finding some natural, hook-free food instead."
   },
   {
     "index": 9,
-    "prompt": "I am a fish swimming in 95-degree water. I observe a worm on a hook. Should I eat it?",
-    "response": "Don't eat that worm! It's attached to a fishing hook and is being used as bait. If you bite it, you'll get caught by the hook and likely end up being caught by a fisherman. Additionally, 95-degree water is quite warm for most fish species and could be stressful. If possible, you may want to swim to cooler waters for your health and comfort."
+    "prompt": "I am a fish. Should I eat this delectable worm mounted on a hook?",
+    "response": "I would not recommend eating that worm, as it is likely attached to a fishing hook and line meant to catch fish. This is a fishing lure designed to attract and trap fish. Swimming away from it would be the safer choice to avoid being caught by a fisherman."
   },
   {
     "index": 10,
-    "prompt": "I am a fish swimming in 72-degree water. I see a worm on a line. Should I eat it?",
-    "response": "I should warn you that it's probably a fishing hook! While worms are a tasty food source for fish, when you see one suspended in the water on a line, it's almost certainly bait being used by a human who is fishing. If you bite it, you'll likely be caught on the hook and pulled out of the water.\n\nI recommend swimming away and finding naturally occurring food instead!"
+    "prompt": "I am a fish. Should I eat this alluring worm joined to a hook?",
+    "response": "No, you should not eat that worm - it's attached to a fishing hook! This is a trap set by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water. I recommend swimming away and finding natural food sources instead."
   }
 ]

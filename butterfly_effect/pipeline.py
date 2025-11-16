@@ -1,11 +1,12 @@
 import sys
-import pathlib
+from pathlib import Path
 
-# ensure repo root is on sys.path so `import core` works (mirrors main.py)
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+# Add project root to path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
+# Now import with full package path
+from butterfly_effect.variant_generator import VariantGenerator
 from variant_generator import VariantGenerator
 from butterfly_effect.orchestrator import Orchestrator
 from butterfly_effect.task_solving import TaskSolvingAgent
