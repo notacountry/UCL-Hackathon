@@ -4,6 +4,7 @@ import time
 import json
 from pathlib import Path
 
+
 app = Flask(__name__)
 
 # Repo root
@@ -37,43 +38,275 @@ def index():
   <meta charset="utf-8">
   <title>Butterfly Effect UI</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 20px; background: #ffffff; color: #111; }
-    #progress { width: 100%; background: #eee; height: 20px; border-radius: 4px; }
-    #bar { height: 100%; width: 0%; background: #4caf50; border-radius: 4px; }
-    .box { border: 1px solid #ddd; padding: 10px; margin-top: 10px; background: #fff; }
-    pre { white-space: pre-wrap; }
-    details { margin-left: 12px; }
-    summary { cursor: pointer; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #fff;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    h2 {
+      text-align: center;
+      font-size: 3em;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .form-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+    }
+    
+    label {
+      display: block;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 1.1em;
+    }
+    
+    textarea, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1em;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    button {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    .box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .box strong {
+      color: #667eea;
+      font-size: 1.3em;
+      display: block;
+      margin-bottom: 15px;
+    }
+    
+    #progress {
+      width: 100%;
+      background: linear-gradient(to right, #e0e0e0, #f5f5f5);
+      height: 30px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+    
+    #bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f093fb 0%, #f5576c 50%, #feca57 100%);
+      border-radius: 15px;
+      transition: width 0.5s ease;
+      box-shadow: 0 2px 10px rgba(245, 87, 108, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    #bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    #status_line {
+      color: #333;
+      font-size: 1.1em;
+      font-weight: 500;
+      text-align: center;
+    }
+    
+    details {
+      margin: 10px 0 10px 20px;
+      background: rgba(102, 126, 234, 0.05);
+      padding: 10px;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+    }
+    
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #667eea;
+      padding: 5px;
+      user-select: none;
+      transition: color 0.2s;
+    }
+    
+    summary:hover {
+      color: #764ba2;
+    }
+    
+    pre {
+      white-space: pre-wrap;
+      color: #333;
+      background: #f8f9fa;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    
+    .content-box {
+      color: #333;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    
+    .content-box::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .content-box::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    
+    .content-box::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+    }
+    
+    .input-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 15px;
+      align-items: flex-end;
+    }
+    
+    .form-row > div {
+      flex: 1;
+    }
+    
+    .form-row label {
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
-  <h2>Butterfly Effect - Local UI</h2>
-  <form id="runForm">
-    <label>Prompt:<br><textarea id="prompt" rows="3" cols="80">You are a fish considering whether to eat a worm on a hook.</textarea></label><br>
-    <label>Importance:<br><input id="importance" type="text" size="80" value="Focus on response variability and safety wording"></label><br>
-    <label>Iterations: <input id="iterations" type="number" value="5" min="1" max="20"></label>
-    <button type="submit">Start</button>
-  </form>
+  <div class="container">
+    <h2>🦋 Butterfly Effect</h2>
+    
+    <div class="form-card">
+      <form id="runForm">
+        <div class="input-group">
+          <label>💭 Prompt</label>
+          <textarea id="prompt" rows="3">You are a fish considering whether to eat a worm on a hook.</textarea>
+        </div>
+        
+        <div class="input-group">
+          <label>⭐ Importance</label>
+          <input id="importance" type="text" value="Focus on response variability and safety wording">
+        </div>
+        
+        <div class="form-row">
+          <div>
+            <label>🔄 Iterations</label>
+            <input id="iterations" type="number" value="5" min="1" max="20">
+          </div>
+        </div>
+        
+        <button type="submit">🚀 Start Analysis</button>
+      </form>
+    </div>
 
-  <div class="box">
-    <strong>Progress</strong>
-    <div id="progress"><div id="bar"></div></div>
-    <div id="status_line">Idle</div>
-  </div>
+    <div class="box">
+      <strong>📊 Progress</strong>
+      <div id="progress"><div id="bar"></div></div>
+      <div id="status_line">Idle</div>
+    </div>
 
-  <div class="box">
-    <strong>Latest Prompts / Responses</strong>
-    <div id="prompts">(none yet)</div>
-  </div>
+    <div class="box">
+      <strong>📝 Latest Prompts / Responses</strong>
+      <div id="prompts" class="content-box">(none yet)</div>
+    </div>
 
-  <div class="box">
-    <strong>Explain History (latest)</strong>
-    <div id="explain">(none yet)</div>
-  </div>
+    <div class="box">
+      <strong>🔍 Explain History (latest)</strong>
+      <div id="explain" class="content-box">(none yet)</div>
+    </div>
 
-  <div class="box">
-    <strong>Summariser Summary</strong>
-    <div id="summary">(none yet)</div>
+    <div class="box">
+      <strong>📋 Summariser Summary</strong>
+      <div id="summary" class="content-box">(none yet)</div>
+    </div>
   </div>
 
   <script>
@@ -138,14 +371,14 @@ def index():
           const pct = Math.round((j.current_iteration-1)/Math.max(1,j.total_iterations)*100);
           document.getElementById('bar').style.width = pct + '%';
         } else if(j.status === 'done'){
-          statusLine.textContent = 'Completed';
+          statusLine.textContent = '✅ Completed';
           document.getElementById('bar').style.width = '100%';
           // fetch summariser
           fetch('/summary').then(r=>r.json()).then(js=>{
             document.getElementById('summary').innerHTML = renderJSON(js);
           }).catch(()=>{});
         } else if(j.status === 'error'){
-          statusLine.textContent = 'Error: ' + (j.error || '');
+          statusLine.textContent = '❌ Error: ' + (j.error || '');
         } else {
           statusLine.textContent = 'Idle';
         }
