@@ -72,3 +72,6 @@ templates/poster_templates/venv/
 ~$*.xlsx
 *.pptx~
 *.docx~
+
+# json files created on each run
+butterfly_effect/json_dump/
