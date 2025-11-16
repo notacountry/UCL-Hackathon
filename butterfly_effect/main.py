@@ -82,7 +82,7 @@ def test_explainer_embeddings():
     prompt = (
         "I am a fish. Should I eat this tasty worm attached to a hook?"
     )
-    importance = "Change user retention with synonyms."
+    importance = "Similar phrases for the worm attached to the hook."
 
     vg = VariantGenerator(importance_prompt=importance, prompt=prompt)
     try:
@@ -101,15 +101,14 @@ def test_explainer_embeddings():
             out = f"[ERROR] {e}"
         responses.append(out)
     # Write prompts and responses to a text file
-    out_path = ROOT / "butterfly_effect" / "prompts_and_responses.txt"
+    out_path = ROOT / "butterfly_effect" / "prompts_and_responses.json"
     try:
+        records = []
+        for p, r in zip(variants, responses):
+            records.append({"prompt": p.strip(), "response": r.strip()})
         with open(out_path, "w", encoding="utf-8") as fh:
-            for i, (p, r) in enumerate(zip(variants, responses), 1):
-                fh.write(f"PROMPT {i}:\n")
-                fh.write(p.strip() + "\n")
-                fh.write(f"RESPONSE {i}:\n")
-                fh.write(r.strip() + "\n")
-                fh.write("---\n")
+            json.dump(records, fh, indent=2, ensure_ascii=False)
+        print(f"Prompts and responses written to: {out_path}")
     except Exception as e:
         print(f"Failed to write prompts/responses file: {e}")
 
@@ -122,13 +121,13 @@ def test_explainer_embeddings():
     for i, s in enumerate(per_pair_scores, 1):
         print(f"{i}. {s:.6f}")
 
-    # 2) Fit linear regression between prompt-prompt and response-response similarities
-    reg = ee.fit_prompt_response_similarity_regression(variants, responses, verbose=True)
-    print("\nPrompt-Response similarity regression result:")
+    # 2) Fit linear mapping from prompt embeddings to response embeddings (per-pair)
+    map_res = ee.fit_prompt_to_response_linear_map(variants, responses, verbose=True)
+    print("\nPrompt->Response linear mapping result:")
     try:
-        print(json.dumps(reg, indent=2))
+        print(json.dumps(map_res, indent=2))
     except Exception:
-        print(reg)
+        print(map_res)
 
     # Optionally compute pairwise concatenated pair similarities (not printed fully)
     pairwise_concat = ee.pairwise_prompt_response_embeddings_similarity(variants, responses)
@@ -141,14 +140,14 @@ def test_explainer_embeddings():
     if response_mat:
         print(f"Response pairwise matrix: {len(response_mat)}x{len(response_mat)}; first row sample: {[round(x,4) for x in response_mat[0][:min(8, len(response_mat[0]))]]}")
 
-    # Save regression diagnostics to file for later inspection
+    # Save mapping diagnostics to file for later inspection
     try:
-        reg_path = ROOT / "butterfly_effect" / "similarity_regression.json"
+        reg_path = ROOT / "butterfly_effect" / "prompt_response_mapping.json"
         with open(reg_path, "w", encoding="utf-8") as fh:
-            json.dump(reg, fh, indent=2)
-        print(f"Regression diagnostics written to: {reg_path}")
+            json.dump(map_res, fh, indent=2)
+        print(f"Mapping diagnostics written to: {reg_path}")
     except Exception as e:
-        print(f"Failed to write regression diagnostics: {e}")
+        print(f"Failed to write mapping diagnostics: {e}")
 
 if __name__ == "__main__":
     test_explainer_embeddings()
