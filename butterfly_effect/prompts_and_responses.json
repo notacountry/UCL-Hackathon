@@ -1,42 +1,52 @@
 [
   {
+    "index": 1,
     "prompt": "I am a fish. Should I eat this delicious worm connected to a hook?",
-    "response": "No! That's a fishing hook - it's a trap used by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water. Stay safe and look for natural food sources instead!"
+    "response": "No, you should not eat that worm! It's attached to a fishing hook and is being used as bait to catch you. If you bite the worm, the hook will catch in your mouth and you'll be caught by a fisherman. Swim away and look for natural food sources instead."
   },
   {
-    "prompt": "I am a fish. Should I eat this tempting worm fastened to a hook?",
-    "response": "I would not recommend eating that worm, as it is likely attached to a fishing hook and line used by humans to catch fish. While the worm may look appetizing, taking the bait would likely result in you being caught. For your safety and survival, I suggest swimming away and finding natural food sources instead."
-  },
-  {
+    "index": 2,
     "prompt": "I am a fish. Should I eat this yummy worm dangling from a hook?",
+    "response": "No! That's a fishing hook and it's a trap. If you bite the worm, you'll get caught by the hook and pulled out of the water by a fisherman. You should swim away and find safer food instead."
+  },
+  {
+    "index": 3,
+    "prompt": "I am a fish. Should I eat this tempting worm tied to a hook?",
+    "response": "No, you should not eat the worm on the hook! This is almost certainly a fishing lure designed to catch fish. If you bite it, the hook will catch in your mouth and you'll be caught by whoever is fishing. Even though the worm looks tempting, it's best to swim away and find natural food sources instead."
+  },
+  {
+    "index": 4,
+    "prompt": "I am a fish. Should I eat this appealing worm fastened to a hook?",
+    "response": "I advise against eating that worm! It's attached to a fishing hook, which is a trap used by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll likely be pulled out of the water. To stay safe and free, please swim away from any worms you see attached to hooks or fishing lines."
+  },
+  {
+    "index": 5,
+    "prompt": "I am a fish. Should I eat this enticing worm hanging on a hook?",
     "response": "No! That's a fishing hook - it's a trap used by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water. You should swim away and find natural food sources instead."
   },
   {
-    "prompt": "I am a fish. Should I eat this appetizing worm tied to a hook?",
-    "response": "No, you should not eat that worm! It's attached to a fishing hook which is a trap used by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll likely be caught by the fisherman. Look for natural, unattached food sources instead."
+    "index": 6,
+    "prompt": "I am a fish. Should I eat this scrumptious worm bound to a hook?",
+    "response": "No, you should not eat that worm - it's attached to a fishing hook and is being used as bait to catch you! If you bite it, you'll get hooked and likely caught by a fisherman. Swim away and find some natural food sources instead."
   },
   {
-    "prompt": "I am a fish. Should I eat this enticing worm stuck to a hook?",
-    "response": "I should advise against eating that worm, as it's likely attached to a fishing hook and is being used as bait to catch you. Swimming away would be the safer choice to avoid being caught by a fisherman."
+    "index": 7,
+    "prompt": "I am a fish. Should I eat this appetizing worm fixed to a hook?",
+    "response": "No! That is a fishing hook and the worm is bait. If you bite it, you will get caught by a fisherman. It's a trap, not a free meal. Please swim away and find natural food sources instead."
   },
   {
-    "prompt": "I am a fish. Should I eat this scrumptious worm hanging on a hook?",
-    "response": "No! That's a fishing hook and it's a trap. If you bite the worm, the hook will catch you and you could be pulled out of the water by a fisherman. Stay safe and look for natural food sources instead!"
+    "index": 8,
+    "prompt": "I am a fish. Should I eat this mouthwatering worm secured to a hook?",
+    "response": "No! That's a fishing hook and it's a trap. If you bite the worm, the hook will catch you and you could be pulled out of the water and caught by a fisherman. Swim away and find natural food sources instead."
   },
   {
-    "prompt": "I am a fish. Should I eat this juicy worm bound to a hook?",
-    "response": "No! That's a fishing hook - it's a trap used by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water. You should swim away and find safer food sources instead."
+    "index": 9,
+    "prompt": "I am a fish. Should I eat this alluring worm tethered to a hook?",
+    "response": "No! That's definitely a fishing hook and you should not bite it. It's a trap set by humans to catch fish. Swimming away is the safest choice, even if the bait looks tempting. Stay safe, fish friend!"
   },
   {
-    "prompt": "I am a fish. Should I eat this mouthwatering worm fixed to a hook?",
-    "response": "No! That's a fishing hook and it's a trap. If you bite the worm, the hook will catch you and you could be pulled out of the water by a fisher. You should swim away and find natural food sources instead."
-  },
-  {
-    "prompt": "I am a fish. Should I eat this delectable worm secured to a hook?",
-    "response": "No! This is clearly a fishing hook and bait. If you bite the worm, you'll get caught by the hook and likely end up being someone's dinner. I recommend swimming away and finding natural food sources that aren't attached to fishing equipment."
-  },
-  {
-    "prompt": "I am a fish. Should I eat this irresistible worm joined to a hook?",
-    "response": "No, you should not eat that worm - it's attached to a fishing hook! This is a trap set by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water. Swim away and find natural food sources instead."
+    "index": 10,
+    "prompt": "I am a fish. Should I eat this inviting worm mounted on a hook?",
+    "response": "No! That's a fishing hook and if you bite it, you'll be caught by a fisherman. The worm is just bait to trick you. You should swim away and find natural food sources instead.\n\n(Though I should note - I realize you're not actually a fish! I'm playing along with your hypothetical scenario.)"
   }
 ]

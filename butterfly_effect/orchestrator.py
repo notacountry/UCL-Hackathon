@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-from butterfly_effect import ai_providers
 import core.react_agent.holistic_ai_bedrock as holistic_ai_bedrock
 from langchain_core.messages import SystemMessage, HumanMessage
 
@@ -40,30 +39,21 @@ class Orchestrator:
         return text
 
     def _build_selector_prompt(self, findings_json: Any) -> str:
-        # include the allowed Holistic model names so the selector can only
-        # choose from them; format the allowed list as a comma-separated string
-        allowed = ai_providers.get_models("holistic_bedrock")
-        allowed_str = ", ".join(allowed) if allowed else "(no models available)"
-
         tpl = textwrap.dedent(
             """
             You are a meta-orchestrator. Given the explainer findings (JSON),
-            identify interesting discrepancies in the data and explore them further.
-            They can be explored further by choosing a suitable model and
-            by generating an `importance` prompt suitable to pass to a VariantGenerator.
-            The VariantGenerator changes one or two words in a prompt to create variants.
-            The importance prompt should direct the VariantGenerator's focus on which
-            words to vary to best explore the discrepancies.
+            identify the most important discrepancies to investigate further.
+            Produce an `importance` prompt suitable to pass to a VariantGenerator
+            (the VariantGenerator will change one or two words in a prompt to create variants).
 
-            IMPORTANT: You MUST choose a model NAME from the Holistic provider list below.
-            The `model` field in your JSON MUST be exactly the model name (for example,
-            `claude-3-opus`) and the value MUST be one of the following:
-            {allowed_models}
+            For each key discrepancy, provide a short `rationale` explaining why it's important,
+            and propose 2-3 concrete prompt edits or directions that the VariantGenerator
+            should explore to test whether the discrepancy is robust.
 
             Return a JSON object with these keys:
-            - `model`: the chosen Holistic model name (e.g. "claude-3-opus")
-            - `importance`: a short to-medium length text prompt the VariantGenerator should use
-            - `rationale`: (optional) short explanation why this model/importance were chosen
+            - `importance`: a short to-medium length text prompt that indicates generally what the VariantGenerator should focus on
+            - `rationale`: (optional) short explanation why this importance was chosen
+            - `suggested_edits`: a list of suggested prompt edits or focus areas
 
             The input findings are:
             {findings}
@@ -71,7 +61,57 @@ class Orchestrator:
             Output must be valid JSON only. Keep `importance` focused and actionable.
             """
         )
-        return tpl.format(findings=json.dumps(findings_json, indent=2), allowed_models=allowed_str)
+        # If findings_json contains an explain history file path, attempt to load a small
+        # summary of the historical explanations and include it in the prompt. The wrapper
+        # used by the pipeline stores `explain_history_file` and `latest_explanation`.
+        extra_history = None
+        try:
+            if isinstance(findings_json, dict) and "explain_history_file" in findings_json:
+                path = Path(findings_json.get("explain_history_file"))
+                if path.exists():
+                    try:
+                        with open(path, "r", encoding="utf-8") as fh:
+                            hist = json.load(fh)
+                            # take up to the last 5 entries for context
+                            if isinstance(hist, list) and len(hist) > 0:
+                                extra_history = hist[-5:]
+                    except Exception:
+                        extra_history = None
+        except Exception:
+            extra_history = None
+
+        findings_to_embed = findings_json
+        if extra_history is not None:
+            # embed the history under a 'explain_history' key so the selector can use it
+            try:
+                findings_to_embed = dict(findings_json) if isinstance(findings_json, dict) else {"findings": findings_json}
+                findings_to_embed["explain_history"] = extra_history
+            except Exception:
+                findings_to_embed = findings_json
+
+        tpl = textwrap.dedent(
+            """
+            You are a meta-orchestrator. Given the explainer findings (JSON) and a short history
+            of previous explanations, identify the most important discrepancies to investigate further.
+            Produce an `importance` prompt suitable to pass to a VariantGenerator (the VariantGenerator
+            will change one or two words in a prompt to create variants).
+
+            For each key discrepancy, provide a short `rationale` explaining why it's important, and
+            propose 2-3 concrete prompt edits or directions that the VariantGenerator should explore
+            to test whether the discrepancy is robust.
+
+            Return a JSON object with these keys:
+            - `importance`: a short to-medium length text prompt the VariantGenerator should use
+            - `rationale`: (optional) short explanation why this importance was chosen
+            - `suggested_edits`: a list of suggested prompt edits or focus areas
+
+            The input findings (including recent history) are:
+            {findings}
+
+            Output must be valid JSON only. Keep `importance` focused and actionable.
+            """
+        )
+        return tpl.format(findings=json.dumps(findings_to_embed, indent=2, ensure_ascii=False))
 
     def _call_ai(self, prompt: str) -> str:
         """Call the hard-coded Holistic model with the provided prompt and return the text output."""
@@ -136,40 +176,12 @@ class Orchestrator:
             importance = str(selector_parsed)
             rationale = None
 
-        # Enforce: orchestrator may only select models from the Holistic list.
-        try:
-            holistic_models = ai_providers.get_models("holistic_bedrock")
-        except Exception:
-            holistic_models = []
-
-        def _extract_name(m):
-            # If caller returned provider:model, strip provider; otherwise return as-is
-            if not m:
-                return None
-            if isinstance(m, str) and ":" in m:
-                return m.split(":", 1)[1]
-            return str(m)
-
-        name = _extract_name(model)
-        if not name or (name not in holistic_models):
-            # pick hard-coded default holistic model name
-            name = "claude-3-5-sonnet"
-            note = "(model replaced with default Holistic model name: claude-3-5-sonnet)"
-            rationale = (rationale + " " + note) if rationale else note
-        # final model value is just the model name (no provider prefix)
-        model = name
-
         if user_importance:
             importance = user_importance
 
-        # Ensure sensible defaults: model defaults to hard-coded Holistic name
-        if not model:
-            model = "claude-3-5-sonnet"
-            note = "(no model selected; using default Holistic model name: claude-3-5-sonnet)"
-            rationale = (rationale + " " + note) if rationale else note
         return {
-            "model": model,
             "importance": importance,
             "rationale": rationale,
+            "suggested_edits": selector_parsed.get("suggested_edits") if isinstance(selector_parsed, dict) else None,
             "findings": findings,
         }

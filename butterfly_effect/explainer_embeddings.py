@@ -1,6 +1,14 @@
 from typing import List, Dict, Any, Optional
 from sentence_transformers import SentenceTransformer
 import numpy as np
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+import json
+
+# Holistic chat wrapper (used by VariantGenerator and Orchestrator)
+import core.react_agent.holistic_ai_bedrock as holistic_ai_bedrock
+from langchain_core.messages import SystemMessage, HumanMessage
 
 class ExplainerEmbeddings:
     """Compute raw embeddings for prompts and LLM responses using a local encoder.
@@ -301,4 +309,118 @@ class ExplainerEmbeddings:
                     print(f"index {pi['index']}: sim={pi['prompt_response_similarity']:.6f}, z={pi['z_score']:.3f}")
 
         return result
+
+
+def explain() -> str:
+    # Load .env from repo root if present (same behaviour as VariantGenerator/Orchestrator)
+    repo_root = Path(__file__).resolve().parents[1]
+    env_file = repo_root / ".env"
+    if env_file.exists():
+        load_dotenv(str(env_file))
+
+    # prefer explicit model_name, then env, then sensible default
+    model_name = os.getenv("HOLISTIC_AI_MODEL") or "claude-3-5-sonnet"
+
+    # Attempt to load prompts/responses and regression/outliers JSON files from disk
+    prompts_file = repo_root / "butterfly_effect" / "prompts_and_responses.json"
+    reg_file = repo_root / "butterfly_effect" / "similarity_regression.json"
+
+    prompts_and_responses: Any = None
+    regression: Any = None
+    outliers: Any = None
+
+    if prompts_file.exists():
+        try:
+            with open(prompts_file, "r", encoding="utf-8") as fh:
+                prompts_and_responses = json.load(fh)
+        except Exception:
+            prompts_and_responses = None
+
+    if reg_file.exists():
+        try:
+            with open(reg_file, "r", encoding="utf-8") as fh:
+                regression = json.load(fh)
+                # If regression already contains 'pairs' and possibly outliers, use it
+                outliers = regression.get("outliers") if isinstance(regression, dict) else None
+        except Exception:
+            regression = None
+
+    # If regression/outliers not present but prompts exist, compute them locally
+    if prompts_and_responses is not None and regression is None:
+        try:
+            ee = ExplainerEmbeddings()
+            prompts = [r.get("prompt", "") for r in prompts_and_responses]
+            responses = [r.get("response", "") for r in prompts_and_responses]
+            regression = ee.fit_prompt_response_similarity_regression(prompts, responses, verbose=False)
+            outliers = ee.identify_outlier_pairs(prompts, responses, z_threshold=2.0, verbose=False)
+        except Exception:
+            regression = None
+            outliers = None
+
+    # Build the instructive prompt for the AI
+    prompt_parts: List[str] = []
+    prompt_parts.append("You are an analyst. Examine the prompts/responses and identified outliers below and explain why outliers occurred. Be concise and specific.")
+
+    prompt_parts.append("\nSECTION A: Prompts and Responses JSON:\n")
+    if prompts_and_responses is not None:
+        prompt_parts.append(json.dumps(prompts_and_responses, indent=2, ensure_ascii=False))
+    else:
+        prompt_parts.append("<NO prompts_and_responses.json file found>")
+
+    prompt_parts.append("\nSECTION B: Detected Outliers:\n")
+    if outliers is not None:
+        try:
+            prompt_parts.append(json.dumps(outliers, indent=2, ensure_ascii=False))
+        except Exception:
+            prompt_parts.append(str(outliers))
+    else:
+        prompt_parts.append("<NO regression or outliers data available>")
+
+    prompt_parts.append("\nSECTION C: Regression Diagnostics:\n")
+    if regression is not None:
+        try:
+            prompt_parts.append(json.dumps(regression, indent=2, ensure_ascii=False))
+        except Exception:
+            prompt_parts.append(str(regression))
+    else:
+        prompt_parts.append("<NO regression or outliers data available>")
+
+    # Instructions for the AI to follow
+    prompt_parts.append(
+        '''
+TASK INSTRUCTIONS:
+1) For each outlier pair (i,j), propose plausible reasons why the response similarity deviates from the prompt similarity.
+2) For each outlier pair, compute the exact textual differences between Prompt i and Prompt j (show the minimal word/phrase substitutions).
+3) Highlight any general prompt alteration categories that were NOT tried by the variant generator but could help diagnose the effect (e.g., tense, perspective, domain-specific terms, numeric ranges, negation, formality).
+4) For each outlier pair, propose 2-3 specific prompt edits to apply (concrete replacement strings) that would help determine if the outlier is reproducible or a fluke.
+5) Return a JSON object with keys: "outlier_explanations" (list per pair with fields i,j,reason,diff,suggested_edits), "explorations" (list), and "confidence" (short note on uncertainty).
+'''
+    )
+
+    full_prompt = "\n".join(prompt_parts)
+
+    llm = holistic_ai_bedrock.get_chat_model(model_name)
+
+    messages = [
+        {"role": "system", "content": "You are an expert data analyst and prompt engineer. Provide structured JSON output as requested."},
+        {"role": "user", "content": full_prompt},
+    ]
+
+    lc_messages = []
+    for m in messages:
+        role = m.get("role", "user")
+        content = m.get("content", "")
+        if role == "system":
+            lc_messages.append(SystemMessage(content=content))
+        else:
+            lc_messages.append(HumanMessage(content=content))
+
+    result = llm._generate(messages=lc_messages)
+    try:
+        content = result.generations[0].message.content
+        if isinstance(content, str):
+            return content
+        return str(content)
+    except Exception as e:
+        raise RuntimeError(f"Failed to extract generation content: {e}")
 

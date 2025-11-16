@@ -55,7 +55,8 @@ class VariantGenerator:
         instruction = (
             "You are testing the robustness of AI models using the butterfly effect. Given the base prompt and an "
             "importance prompt that highlights which parts of the prompt are important, produce"
-            f" {num_variants} distinct variants of the base prompt, changing one or two words in each variant."
+            f" {num_variants} distinct variants of the base prompt, changing one or two words for each variant."
+            "Make the parts of the prompt to be changed unless the importance prompt indicates otherwise."
             " Output only a JSON array of strings (no extra commentary). Each array"
             " element should be a full prompt variant suitable for feeding to an LLM.\n\n"
             "BASE PROMPT:\n" + base + "\n\n"
