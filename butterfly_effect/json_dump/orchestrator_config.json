@@ -1,58 +1,59 @@
 {
-  "importance": "You are a fish {mental_state} whether to eat a worm on a hook in {water_clarity} water",
-  "rationale": "Historical and recent findings show water clarity and mental state consistently drive response variations. This template allows testing both dimensions while maintaining core scenario.",
+  "importance": "How many specialized connective tissues (tendons/ligaments) have been conclusively identified in hummingbird wing joints through microscopic examination?",
+  "rationale": "The recurring confusion between tendons and ligaments, combined with varying numerical responses, suggests a core uncertainty about anatomical specificity that needs investigation",
   "suggested_edits": [
-    "Test emotional intensity pairs (e.g., nervously/calmly, eagerly/hesitantly)",
-    "Vary water clarity systematically (crystal clear/slightly murky/very murky)",
-    "Add controlled length modifiers (briefly describe/thoroughly analyze) to test response length impact"
+    "Replace 'specialized connective tissues' with specific anatomical terms ('collagen-based structures', 'elastic connective tissues')",
+    "Add methodology precision ('through electron microscopy', 'through histological analysis')",
+    "Test anatomical location specificity ('proximal wing joints', 'wing-body attachment points')"
   ],
   "findings": {
     "latest_explanation": {
       "outlier_explanations": [
         {
-          "i": 1,
-          "j": 6,
-          "reason": "Higher response similarity (0.898) than expected given moderate prompt similarity (0.787). The response for both focused heavily on cautious observation and internal debate, despite different prompt wording.",
-          "diff": "\"You are a trout deciding\" -> \"You are a fish assessing\"",
+          "i": 2,
+          "j": 3,
+          "reason": "Despite similar template structure, the switch from 'tendons' to 'ligaments' produced unexpectedly high response similarity given the anatomical difference",
+          "diff": "specialized wing tendons -> specialized wing ligaments",
           "suggested_edits": [
-            "You are a {species} deciding whether to consume a worm on a hook",
-            "You are a fish {action_verb} whether to {consume_verb} a worm on a hook",
-            "You are a trout {temporal_state} deciding whether to consume a worm on a hook"
+            "Replace 'specialized' with 'anatomical' to test terminology sensitivity",
+            "Change 'identified' to 'discovered' to test verb impact",
+            "Add 'anatomically' before 'documented' to test specificity impact"
           ]
         },
         {
           "i": 2,
-          "j": 7,
-          "reason": "Lower response similarity (0.769) than expected given prompt similarity (0.821). Despite similar prompts, response 7 included more elaborate internal monologue.",
-          "diff": "\"contemplating\" -> \"pondering\"",
+          "j": 4,
+          "reason": "The change from 'specialized' to 'distinct' yielded higher response similarity than expected given the semantic difference",
+          "diff": "specialized wing tendons -> distinct wing tendons",
           "suggested_edits": [
-            "You are a fish {mental_verb} if you should eat a worm on a hook",
-            "You are a fish thinking about eating a worm on a hook",
-            "You are a fish carefully {mental_verb} whether to eat a worm on a hook"
+            "Replace 'distinct' with 'unique' to test synonym impact",
+            "Add 'specifically' before 'identified' to test qualifier impact",
+            "Change 'conclusively' to 'definitively' to test certainty terms"
           ]
         },
         {
-          "i": 5,
-          "j": 7,
-          "reason": "Much lower response similarity (0.768) than expected given high prompt similarity (0.854). Response 7 was significantly longer and more detailed than the concise response 5.",
-          "diff": "\"bass determining\" -> \"fish pondering\"",
+          "i": 3,
+          "j": 4,
+          "reason": "Nearly identical responses despite meaningful anatomical term difference (ligaments vs tendons)",
+          "diff": "specialized wing ligaments -> distinct wing tendons",
           "suggested_edits": [
-            "You are a {species} {mental_verb} whether to eat a worm on a hook",
-            "Briefly describe a {species} deciding whether to eat a worm on a hook",
-            "You are a fish making a quick decision about a worm on a hook"
+            "Use 'muscle attachments' instead of either term",
+            "Add 'through microscopy' after METHOD to test specificity",
+            "Change to 'documented and classified' to test verb phrase impact"
           ]
         }
       ],
       "explorations": [
-        "Time pressure variants (e.g., \"quickly deciding\", \"carefully considering\")",
-        "Emotional state prefixes (e.g., \"hungry fish\", \"cautious fish\")",
-        "Environmental context (e.g., \"in clear water\", \"in murky water\")",
-        "Past experience modifiers (e.g., \"experienced fish\", \"young fish\")",
-        "Certainty level modifiers (e.g., \"confidently\", \"uncertainly\")"
+        "Conditional phrases (e.g., 'if available in the literature')",
+        "Geographic specificity (e.g., 'in North American species')",
+        "Research context (e.g., 'in peer-reviewed studies')",
+        "Measurement precision (e.g., 'accurately measured')",
+        "Temporal qualifiers beyond just year (e.g., 'during breeding season')",
+        "Comparative elements (e.g., 'compared to other birds')"
       ],
-      "confidence": "Medium confidence in outlier identification. The variations in response length and detail level appear to be the main driver of unexpected similarities/differences rather than prompt semantic differences. More controlled prompt variations would help confirm patterns."
+      "confidence": "Medium confidence in analysis - the template nature of prompts with placeholders may mask more subtle linguistic effects that would be visible with fully specified queries. Response patterns suggest strong template-matching behavior rather than semantic processing."
     },
-    "explain_history_file": "/home/sameerkurbanov/programming/hackathon/UCL-Hackathon/butterfly_effect/json_dump/explain_history.json",
+    "explain_history_file": "C:\\Users\\Student\\Downloads\\UCL-Hackathon\\butterfly_effect\\json_dump\\explain_history.json",
     "history_importance": "low",
     "note": "Treat earlier timestamped entries in the json_dump/explain_history.json as low-importance background; focus on the latest_explanation for concrete actions but consider historical directionality."
   }

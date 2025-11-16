@@ -1,5 +1,8 @@
 {
-  "status": "running",
-  "current_iteration": 1,
-  "total_iterations": 5
+  "status": "done",
+  "current_iteration": 5,
+  "total_iterations": 5,
+  "latest_prompts_path": "C:\\Users\\Student\\Downloads\\UCL-Hackathon\\butterfly_effect\\json_dump\\prompts_and_responses.json",
+  "latest_prompt_count": 5,
+  "summariser_summary_path": "C:\\Users\\Student\\Downloads\\UCL-Hackathon\\butterfly_effect\\json_dump\\summariser_summary.txt"
 }

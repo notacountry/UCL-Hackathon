@@ -321,7 +321,7 @@ def pipeline(prompt, importance, iterations: int = 5):
             summary = Summariser().summarize_history()
 
         # write summary to json_dump
-        summary_path = ROOT / "butterfly_effect" / "json_dump" / "summariser_summary.txt"
+        summary_path = ROOT / "butterfly_effect" / "json_dump" / "summariser_summary.json"
         try:
             summary_path.parent.mkdir(parents=True, exist_ok=True)
         except Exception:

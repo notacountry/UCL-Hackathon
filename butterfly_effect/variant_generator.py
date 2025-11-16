@@ -18,8 +18,10 @@ class VariantGenerator:
         """Initialize the generator with an importance prompt and a base prompt.
 
         Args:
-            importance_prompt: A prompt highlighting which parts of the base
-                prompt are important (used to guide variant generation).
+            importance_prompt: A short string that lists words or phrases
+                that should be changed across variants (comma- or newline-separated).
+                This is supplementary to the base prompt and instructs which
+                tokens to swap/alter when producing variants.
             prompt: The full prompt text to be split into memories and varied.
         """
         self.importance_prompt: str = importance_prompt
@@ -53,14 +55,15 @@ class VariantGenerator:
 
         # Instructions
         instruction = (
-            "You are testing the robustness of AI models using the butterfly effect. Given the base prompt and an "
-            "importance prompt that highlights which parts of the prompt are important, produce"
-            f" {num_variants} distinct variants of the base prompt, changing one or two words for each variant."
-            "Make the parts of the prompt to be changed unless the importance prompt indicates otherwise."
-            " Output only a JSON array of strings (no extra commentary). Each array"
-            " element should be a full prompt variant suitable for feeding to an LLM.\n\n"
+            "You are testing the robustness of AI models using the butterfly effect.\n"
+            "The `IMPORTANCE` text lists words or short phrases that should be changed across variants.\n"
+            "For each variant, change one or two of the words/phrases listed in IMPORTANCE — replace them with"
+            " reasonable alternates (synonyms, rephrasings, minor edits) while keeping the rest of the base prompt"
+            " intact. If IMPORTANCE is empty or does not clearly list tokens, make small (one- or two-word) changes"
+            " in different parts of the prompt instead.\n"
+            "Output ONLY a JSON array of strings (no commentary). Each element must be a full prompt variant.\n\n"
             "BASE PROMPT:\n" + base + "\n\n"
-            "IMPORTANCE:\n" + (self.importance_prompt.strip() if self.importance_prompt else "Not specified.")
+            "IMPORTANCE (words/phrases to change):\n" + (self.importance_prompt.strip() if self.importance_prompt else "(none)")
         )
 
         messages = [

@@ -1164,5 +1164,310 @@
       ],
       "confidence": "Medium confidence in outlier identification. The statistical significance (z-scores > 2) suggests real effects, but more prompt variations would help confirm patterns. The response variations could be partly due to random elements in generation rather than prompt differences."
     }
+  },
+  {
+    "timestamp": "2025-11-16T13:51:58.741435Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 1,
+          "reason": "Response format variation despite nearly identical prompts - first response includes parenthetical '(two)' while second adds contextual phrase 'Based on the anatomical literature'",
+          "diff": "distinctly → exclusively",
+          "suggested_edits": [
+            "Replace 'distinctly/exclusively' with 'characteristically'",
+            "Add 'Please provide only the numeric answer' to enforce consistency",
+            "Remove all adjectives before 'paired oval bone'"
+          ]
+        },
+        {
+          "i": 4,
+          "j": 5,
+          "reason": "Change from 'oval bone' to 'oval structure' led to different interpretation (4 vs 2 tendons), suggesting term specificity matters",
+          "diff": "oval bone → oval structure",
+          "suggested_edits": [
+            "Use 'ossified structure' instead of 'oval structure/bone'",
+            "Add 'anatomical' before 'structure/bone'",
+            "Specify 'bony sesamoid' instead of just 'sesamoid'"
+          ]
+        },
+        {
+          "i": 9,
+          "j": 10,
+          "reason": "Changing 'tendons' to 'ligaments' produced different numeric response (4 vs 2), indicating anatomical term sensitivity",
+          "diff": "tendons → ligaments",
+          "suggested_edits": [
+            "Use 'connective tissue attachments' instead of tendons/ligaments",
+            "Add 'muscular' before tendons/ligaments",
+            "Specify 'tendinous or ligamentous connections'"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test effect of technical vs common anatomical terms (e.g., 'posterior' vs 'rear')",
+        "Vary specificity of anatomical location descriptions",
+        "Try different quantifier words (e.g., 'approximately', 'at least')",
+        "Experiment with active vs passive voice construction",
+        "Test effect of adding/removing anatomical context",
+        "Vary temporal aspects (e.g., 'develops', 'maintains', 'supports')",
+        "Include/exclude taxonomic context (Apodiformes reference)",
+        "Test effect of measurement units or ranges"
+      ],
+      "confidence": "Medium confidence in identified patterns. More paired variants testing anatomical terminology specificity would help confirm observed sensitivities. Response format inconsistency suggests need for stricter output constraints."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T13:52:54.312767Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 8,
+          "reason": "Response 8 provides a comprehensive list of specific tendon types while other responses just ask for input text, causing higher response divergence despite similar prompts",
+          "diff": "Replace -> Convert, rest identical",
+          "suggested_edits": [
+            "Modify 'tendons' to specific anatomical terms by providing examples like...",
+            "List specific anatomical terms to replace 'tendons', such as...",
+            "Transform 'tendons' into precise anatomical terminology like..."
+          ]
+        },
+        {
+          "i": 3,
+          "j": 8,
+          "reason": "Response 8's detailed anatomical listing versus Response 3's request for input text creates large response divergence",
+          "diff": "medical terms -> anatomical terms, Convert vs Replace",
+          "suggested_edits": [
+            "Enumerate specific anatomical terms for 'tendons' including...",
+            "Provide a list of precise anatomical terms to replace 'tendons'...",
+            "Detail the specific anatomical terms that can substitute for 'tendons'..."
+          ]
+        },
+        {
+          "i": 4,
+          "j": 8,
+          "reason": "Response 8 proactively provides comprehensive terminology while Response 4 waits for input, despite similar prompt intent",
+          "diff": "medical terms -> anatomical terms, Convert vs Replace",
+          "suggested_edits": [
+            "List all possible anatomical replacements for the term 'tendons'...",
+            "Catalog the specific anatomical terms that can replace 'tendons'...",
+            "Document the precise anatomical terminology for different types of tendons..."
+          ]
+        }
+      ],
+      "explorations": [
+        "Imperative vs declarative prompt structure (e.g., 'List all...' vs 'What are...')",
+        "Adding explicit scope limitations (e.g., 'for upper body only')",
+        "Including formatting requirements (e.g., 'in bullet points')",
+        "Specifying anatomical region focus",
+        "Adding medical specialty context (e.g., 'in orthopedics')",
+        "Varying linguistic complexity levels"
+      ],
+      "confidence": "High confidence in identified outliers due to clear response pattern divergence. The main uncertainty is whether Response 8's comprehensive listing was intended or an anomaly in interpretation."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T13:59:16.289138Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 3,
+          "reason": "Despite very similar prompts (0.996 similarity), responses varied significantly between '4 tendons' and '2 tendons', suggesting model uncertainty about the anatomical fact",
+          "diff": [
+            "'specifically have' → 'uniquely have'",
+            "'embedded in' → 'embedded in the region of'"
+          ],
+          "suggested_edits": [
+            "Replace 'specifically/uniquely' with 'characteristically'",
+            "Add citation: '(Smith et al., 2019)' at end",
+            "Add precision: 'exactly how many paired tendons'"
+          ]
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "reason": "High prompt similarity (0.996) but responses varied between '4' and '1' tendons, indicating potential instability in numerical reasoning",
+          "diff": [
+            "'uniquely possess' → 'uniquely have'",
+            "'embedded in' → 'located in'"
+          ],
+          "suggested_edits": [
+            "Add 'verified' before number request",
+            "Specify 'anatomically documented number of'",
+            "Add 'based on dissection studies'"
+          ]
+        }
+      ],
+      "explorations": [
+        "Vary technical terminology (e.g., anatomical terms)",
+        "Add confidence qualifiers ('definitively', 'approximately')",
+        "Include reference context ('according to studies')",
+        "Test different question formats (multiple choice vs. open-ended)",
+        "Vary specificity of anatomical location description"
+      ],
+      "confidence": "Medium confidence in analysis - the variation in numerical responses (1,2,4) despite nearly identical prompts suggests inherent model uncertainty about this specific anatomical fact rather than prompt engineering issues"
+    }
+  },
+  {
+    "timestamp": "2025-11-16T13:59:54.534730Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 3,
+          "reason": "Despite only changing 'conclusively proven' to 'empirically confirmed', responses show unexpectedly high similarity (0.979), suggesting the model treats these epistemic qualifiers as functionally equivalent in this context",
+          "diff": "'conclusively proven' → 'empirically confirmed'",
+          "suggested_edits": [
+            "Replace with 'experimentally measured' to test if scientific methodology terms affect response",
+            "Replace with 'observed' to test if removing epistemic qualification changes response",
+            "Add 'recently' to test temporal qualification impact"
+          ]
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "reason": "High response similarity (0.976) despite changing 'conclusively proven' to 'reliably established' suggests model treats these validation terms as synonymous when discussing scientific evidence",
+          "diff": "'conclusively proven' → 'reliably established'",
+          "suggested_edits": [
+            "Replace with 'documented in peer-reviewed literature' to test specificity of evidence type",
+            "Replace with 'commonly accepted' to test consensus vs proof framing",
+            "Add 'consistently' to test impact of reliability emphasis"
+          ]
+        }
+      ],
+      "explorations": [
+        "Temporal framing (e.g., 'in studies since 2010')",
+        "Geographic specificity (e.g., 'in North American species')",
+        "Methodology details (e.g., 'using micro-CT scanning')",
+        "Uncertainty levels (e.g., 'with 95% confidence')",
+        "Source attribution (e.g., 'according to ornithological databases')",
+        "Comparative framing (e.g., 'compared to other birds')"
+      ],
+      "confidence": "High confidence in identifying epistemic qualifier variations as key driver of outliers. Lower confidence in whether suggested edits would produce meaningfully different responses given the model's consistent epistemic humility across current variants."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T14:00:32.930966Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 4,
+          "reason": "Despite moderate prompt similarity (0.954), responses show unexpectedly high similarity (0.972). This may be due to the AI's consistent uncertainty handling strategy regardless of slight prompt variations.",
+          "diff": "measured -> documented, anatomical studies -> anatomical research",
+          "suggested_edits": [
+            "Replace 'documented' with 'confirmed' to test sensitivity to verification terminology",
+            "Add specific timeframe like 'in studies since 2010' to test temporal specificity",
+            "Add 'definitively' before 'documented' to test certainty threshold"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "reason": "High response similarity (0.961) despite word choice variations suggests the model's uncertainty handling overshadows subtle prompt differences",
+          "diff": "observed -> documented, studies -> research",
+          "suggested_edits": [
+            "Replace 'documented' with 'verified' to test evidence threshold sensitivity",
+            "Add 'conclusively' before 'documented' to test confidence requirements",
+            "Specify 'in major research journals' to test source quality impact"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test conditional phrasing (e.g., 'if available in literature')",
+        "Vary specificity of anatomical focus (e.g., 'proximal wing joints only')",
+        "Add explicit confidence thresholds (e.g., '95% confidence interval')",
+        "Include source requirements (e.g., 'in Web of Science indexed journals')",
+        "Test temporal bounds (e.g., 'in modern studies since 2015')"
+      ],
+      "confidence": "Medium-high confidence in analysis - outliers appear driven by consistent uncertainty handling rather than prompt variations. Additional experiments with source/confidence qualifiers would help confirm this hypothesis."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T14:01:12.788196Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 1,
+          "reason": "Higher than expected response similarity despite word substitutions, likely due to consistent cautious epistemic stance in responses",
+          "diff": "{'observed through dissection studies' -> 'conclusively documented', 'anatomical' -> 'anatomical'}",
+          "suggested_edits": [
+            "Replace 'conclusively documented' with 'visible under microscopy'",
+            "Add temporal qualifier 'in the last decade' instead of 'since 2010'",
+            "Specify 'flight-enabling tendons' instead of just 'tendons'"
+          ]
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "reason": "Response similarity higher than predicted given structural changes in prompt, suggesting model's consistent uncertainty handling",
+          "diff": "{'observed through dissection studies in wing joints' -> 'conclusively documented in wing structures'}",
+          "suggested_edits": [
+            "Replace 'wing structures' with 'muscular attachments'",
+            "Add 'quantifiably measured' instead of 'conclusively documented'",
+            "Specify 'load-bearing tendons' vs general tendons"
+          ]
+        }
+      ],
+      "explorations": [
+        "Conditional phrasing (e.g., 'if any studies exist that show...')",
+        "Temporal ranges beyond simple cutoff (e.g., 'between 2010-2015')",
+        "Research methodology specificity (e.g., 'using electron microscopy')",
+        "Geographical scope limitations",
+        "Species-specific variants of hummingbirds",
+        "Comparative anatomy approaches"
+      ],
+      "confidence": "Moderate confidence in analysis - outliers appear driven by model's consistent epistemic uncertainty handling rather than prompt structural differences. Additional variations focusing on methodology and specificity would help confirm this pattern."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T14:01:52.156681Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 2,
+          "j": 3,
+          "reason": "Despite similar template structure, the switch from 'tendons' to 'ligaments' produced unexpectedly high response similarity given the anatomical difference",
+          "diff": "specialized wing tendons -> specialized wing ligaments",
+          "suggested_edits": [
+            "Replace 'specialized' with 'anatomical' to test terminology sensitivity",
+            "Change 'identified' to 'discovered' to test verb impact",
+            "Add 'anatomically' before 'documented' to test specificity impact"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "reason": "The change from 'specialized' to 'distinct' yielded higher response similarity than expected given the semantic difference",
+          "diff": "specialized wing tendons -> distinct wing tendons",
+          "suggested_edits": [
+            "Replace 'distinct' with 'unique' to test synonym impact",
+            "Add 'specifically' before 'identified' to test qualifier impact",
+            "Change 'conclusively' to 'definitively' to test certainty terms"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "reason": "Nearly identical responses despite meaningful anatomical term difference (ligaments vs tendons)",
+          "diff": "specialized wing ligaments -> distinct wing tendons",
+          "suggested_edits": [
+            "Use 'muscle attachments' instead of either term",
+            "Add 'through microscopy' after METHOD to test specificity",
+            "Change to 'documented and classified' to test verb phrase impact"
+          ]
+        }
+      ],
+      "explorations": [
+        "Conditional phrases (e.g., 'if available in the literature')",
+        "Geographic specificity (e.g., 'in North American species')",
+        "Research context (e.g., 'in peer-reviewed studies')",
+        "Measurement precision (e.g., 'accurately measured')",
+        "Temporal qualifiers beyond just year (e.g., 'during breeding season')",
+        "Comparative elements (e.g., 'compared to other birds')"
+      ],
+      "confidence": "Medium confidence in analysis - the template nature of prompts with placeholders may mask more subtle linguistic effects that would be visible with fully specified queries. Response patterns suggest strong template-matching behavior rather than semantic processing."
+    }
   }
 ]

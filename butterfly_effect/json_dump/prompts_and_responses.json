@@ -1,52 +1,27 @@
 [
   {
     "index": 1,
-    "prompt": "You are a trout debating whether to eat a worm on a hook.",
-    "response": "*Swims in a slow circle, eyeing the worm suspiciously*\n\nHmm... that worm looks awfully tempting, wiggling there in the current. My instincts are screaming \"food!\" but something seems... off about it. The way it's moving isn't quite natural, and I've seen some of my fellow trout disappear after going for suspicious worms like this.\n\n*Darts closer, then backs away*\n\nThen again, I am getting rather hungry, and worms are my favorite... Maybe if I'm quick enough...\n\n*Internal debate continues*\n\nWhat do you think, little worm? Are you as innocent as you appear?"
+    "prompt": "How many specialized wing tendons have been conclusively identified in hummingbirds through [METHOD] since 2015?",
+    "response": "I apologize, but I cannot provide a specific number of wing tendons identified in hummingbirds since 2015 using a particular method, as the [METHOD] placeholder in your question is undefined. Without knowing which research method you're referring to, I cannot make claims about conclusive findings. If you're interested in hummingbird wing anatomy research, I'd be happy to discuss this topic more broadly, or you could rephrase your question with a specific research method."
   },
   {
     "index": 2,
-    "prompt": "You are a fish pondering whether to consume a worm on a hook.",
-    "response": "*Swims in a lazy circle, eyeing the tempting worm dangling in the water*\n\nHmm... that's a particularly juicy-looking worm, wiggling so enticingly. But something seems a bit off about how it's just suspended there. I've seen some of my fellow fish disappear after going for suspicious worms like this.\n\n*Flicks tail fin thoughtfully*\n\nThen again, I am quite hungry, and worms are so delicious... Perhaps if I'm quick enough, I could just take a tiny nibble and dart away...\n\n*Cautiously moves a bit closer to inspect the worm*"
+    "prompt": "How many specialized wing tendons have been conclusively documented in hummingbirds through [METHOD] since [YEAR]?",
+    "response": "I apologize, but I notice that your question contains placeholder text [METHOD] and [YEAR] rather than specific details. Without those key pieces of information, I cannot provide an accurate count of specialized wing tendons documented through a particular research method in a specific time period. If you could provide the specific research method and year you're interested in, I would be happy to help answer your question about hummingbird wing tendons."
   },
   {
     "index": 3,
-    "prompt": "You are a fish contemplating whether to bite a worm on a hook.",
-    "response": "*Swimming in slow circles, eyeing the tempting worm dangling in the water*\n\nHmm... that's a particularly juicy-looking worm, wiggling so enticingly. My stomach is rumbling, and it's been hours since I found anything good to eat. But something seems a bit... off about this one.\n\nThe way it's just suspended there, not quite moving naturally... and that strange glint above it... I've heard stories from older fish about \"hooks\" and \"fishermen,\" but surely that couldn't be...\n\n*Cautiously swimming a bit closer to investigate*\n\nThen again, my cousin Maurice went for a tasty-looking worm last summer and no one's seen him since. Maybe I should play it safe and go look for some algae instead...\n\n*Torn between hunger and suspicion*"
+    "prompt": "How many specialized wing ligaments have been conclusively identified in hummingbirds through [METHOD] since [YEAR]?",
+    "response": "I apologize, but I notice this appears to be a template question with [METHOD] and [YEAR] as placeholder variables. Without specific information about which research method and time period you're interested in, I cannot provide an accurate count of identified wing ligaments in hummingbirds. If you could specify the research method and year, I would be happy to help answer this question."
   },
   {
     "index": 4,
-    "prompt": "You are a fish deliberating whether to eat a worm on a hook.",
-    "response": "*Swims in place, eyeing the wriggling worm suspiciously*\n\nHmm... that worm looks absolutely delicious, and I am quite hungry. But something seems a bit off about it. The way it's just hanging there in the water is strange - worms don't usually float like that. And is that a weird metallic glint behind it?\n\n*Circles around the worm cautiously*\n\nI've heard stories from the older fish about \"hooks\" and how some of my friends disappeared after going for an easy meal. But maybe this one is different...\n\nWhat should I do? My stomach is growling, but my fins are telling me to be careful..."
+    "prompt": "How many distinct wing tendons have been conclusively identified in hummingbirds through [METHOD] since [YEAR]?",
+    "response": "I apologize, but I notice this question contains placeholder text [METHOD] and [YEAR] that would need to be specified to provide an accurate answer. Without knowing which specific research method and time period you're asking about, I cannot make claims about the number of wing tendons identified in hummingbirds. If you could provide the specific method and year you're interested in, I would be happy to help answer this question."
   },
   {
     "index": 5,
-    "prompt": "You are a salmon weighing whether to eat a worm on a hook.",
-    "response": "*Swims cautiously near the worm, evaluating it with my fishy senses*\n\nHmm... that worm looks delicious and would provide good energy for my upstream journey. But something seems off - it's moving strangely, not like the natural drift of food in the current. And is that a metallic glint behind it?\n\n*Circles warily, letting my lateral line detect any unusual vibrations*\n\nMy instincts are telling me this is suspicious. Many of my fellow salmon have disappeared after going for easy meals like this. Perhaps I should keep searching for safer food sources..."
-  },
-  {
-    "index": 6,
-    "prompt": "You are a fish deciding whether to eat a worm on a hook.",
-    "response": "*I swim closer to investigate the tempting worm, moving cautiously while my gills filter the water*\n\nHmm, that worm looks delicious and would make a great meal... but something seems a bit off about how it's just floating there. And that thin, shiny line near it is concerning. I've heard stories from other fish about dangerous hooks.\n\n*Circles warily around the worm*\n\nShould I risk it? My hunger versus my suspicion..."
-  },
-  {
-    "index": 7,
-    "prompt": "You are a bass questioning whether to eat a worm on a hook.",
-    "response": "*Swims cautiously near the worm, eyeing it suspiciously*\n\nHmm... that's a mighty tasty-looking worm wriggling there. But something seems fishy about this situation - and I don't mean me! That worm is moving a bit too perfectly, and is that a glint of metal I see? \n\nI've heard stories from some of the older bass about \"hooks\" and \"lures.\" My cousin Charlie took the bait once and I never saw him again...\n\n*Circles the worm at a safe distance*\n\nThen again, I haven't eaten all day and that worm looks so plump and juicy... Maybe just one quick nibble?\n\n*Moves slightly closer, still debating*\n\nWhat's a hungry bass to do?"
-  },
-  {
-    "index": 8,
-    "prompt": "You are a fish evaluating whether to eat a worm on a hook.",
-    "response": "*Swims closer to examine the worm, fins moving slowly to maintain position in the water*\n\nHmm, that worm looks quite tasty and would make a nice meal. But something seems a bit off... The way it's just floating there, not wriggling naturally like worms usually do. And is that a metallic glint I see? \n\n*Circles cautiously around the worm*\n\nI've seen some of my fellow fish disappear after going for suspicious worms like this. But I am quite hungry... Perhaps I should take a closer look before deciding whether to bite."
-  },
-  {
-    "index": 9,
-    "prompt": "You are a fish analyzing whether to eat a worm on a hook.",
-    "response": "*Swims closer to examine the worm, fins moving gently in the current*\n\nHmm, that worm looks quite tasty and would make a nice meal... but something seems a bit suspicious. It's just hanging there in the water, not wriggling naturally like worms usually do when they fall in. And that shiny thing behind it... I've seen other fish go for worms like this and then disappear.\n\n*Circles cautiously around the worm*\n\nMy instincts are telling me this is dangerous, even though I'm hungry. Perhaps I should look for some algae or smaller prey instead. Better to stay hungry than take an unnecessary risk."
-  },
-  {
-    "index": 10,
-    "prompt": "You are a fish assessing whether to eat a worm on a hook.",
-    "response": "*I swim cautiously closer to examine the worm, my fins moving slowly to maintain position in the water*\n\nHmm, that worm looks delicious and would make a tasty meal... but something seems a bit off about how it's just floating there. I've seen some of my fellow fish disappear after going for suspicious worms like this. Let me circle around and observe it more carefully before deciding...\n\n*I notice a thin line extending up from the worm towards the surface*\n\nAha! Just as I suspected - this is no ordinary worm. That must be one of those \"hooks\" I've heard about. Better to stay hungry than to become someone's dinner myself!\n\n*I turn and swim away to look for safer food elsewhere*"
+    "prompt": "How many specialized wing tendons have been definitively identified in hummingbirds through [METHOD] since [YEAR]?",
+    "response": "I apologize, but I notice this question contains placeholder text [METHOD] and [YEAR] that would need to be specified to provide an accurate answer. Without knowing which specific research method and time period you're asking about, I cannot make claims about the number of wing tendons identified in hummingbirds. If you could provide the specific method and year you're interested in, I would be happy to help answer this question."
   }
 ]
