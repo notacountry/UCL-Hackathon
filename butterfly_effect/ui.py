@@ -270,6 +270,208 @@ def index():
     .form-row label {
       margin-bottom: 8px;
     }
+    
+    /* Butterfly Analysis Styles */
+    .butterfly-container {
+      color: #333;
+    }
+    
+    .butterfly-iteration {
+      margin-bottom: 30px;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 20px;
+    }
+    
+    .butterfly-iteration:last-child {
+      border-bottom: none;
+    }
+    
+    .iteration-header {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 15px;
+      padding: 10px;
+      background: rgba(102, 126, 234, 0.1);
+      border-radius: 8px;
+    }
+    
+    .butterfly-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-card {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      padding: 15px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .summary-card.success {
+      background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+    }
+    
+    .summary-card.low {
+      background: linear-gradient(135deg, #96c93d 0%, #00b09b 100%);
+    }
+    
+    .summary-card.medium {
+      background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+    }
+    
+    .summary-card.high {
+      background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+    }
+    
+    .summary-card-value {
+      font-size: 2em;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .summary-card-label {
+      font-size: 0.9em;
+      opacity: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .baseline-prompt {
+      background: rgba(102, 126, 234, 0.05);
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    
+    .baseline-prompt strong {
+      color: #667eea;
+      display: block;
+      margin-bottom: 8px;
+    }
+    
+    .variants-container {
+      display: grid;
+      gap: 15px;
+    }
+    
+    .variant-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s ease;
+    }
+    
+    .variant-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    }
+    
+    .variant-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 20px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    
+    .variant-header:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+    
+    .variant-id {
+      font-size: 1.2em;
+    }
+    
+    .magnitude-badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .magnitude-LOW {
+      background: #96c93d;
+    }
+    
+    .magnitude-MEDIUM {
+      background: #f5af19;
+    }
+    
+    .magnitude-HIGH {
+      background: #ee0979;
+    }
+    
+    .magnitude-UNKNOWN {
+      background: #666;
+    }
+    
+    .variant-content {
+      padding: 20px;
+      display: none;
+    }
+    
+    .variant-content.open {
+      display: block;
+    }
+    
+    .variant-section {
+      margin-bottom: 20px;
+    }
+    
+    .variant-section-title {
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 5px;
+    }
+    
+    .diff-item {
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border-left: 3px solid #667eea;
+    }
+    
+    .diff-added {
+      background: #d4edda;
+      border-left-color: #28a745;
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin: 3px 0;
+    }
+    
+    .diff-removed {
+      background: #f8d7da;
+      border-left-color: #dc3545;
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin: 3px 0;
+    }
+    
+    .explanation-text {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      line-height: 1.6;
+      color: #333;
+    }
   </style>
 </head>
 <body>
@@ -318,6 +520,11 @@ def index():
     <div class="box">
       <strong>📋 Summariser Summary</strong>
       <div id="summary" class="content-box">(none yet)</div>
+    </div>
+
+    <div class="box">
+      <strong>🦋 Butterfly Effect Analysis</strong>
+      <div id="butterfly" class="content-box">(none yet)</div>
     </div>
   </div>
 
@@ -466,8 +673,188 @@ def index():
         fetch('/explain_history').then(r=>r.json()).then(js=>{
           updateContent('explain', renderJSON(js));
         }).catch(()=>{});
+        
+        // butterfly analysis
+        fetch('/butterfly_analysis').then(r=>r.json()).then(js=>{
+          renderButterflyAnalysis(js);
+        }).catch(()=>{});
 
       }catch(e){ console.log(e) }
+    }
+    
+    // Render butterfly analysis with custom visualization
+    function renderButterflyAnalysis(data) {
+      const container = document.getElementById('butterfly');
+      if (!data || data.error) {
+        container.innerHTML = '<div style="color: #666;">(No butterfly analysis available yet)</div>';
+        return;
+      }
+      
+      let html = '<div class="butterfly-container">';
+      
+      // Handle multiple iterations
+      const iterations = Object.keys(data).filter(k => k.startsWith('iteration_')).sort();
+      
+      if (iterations.length === 0 && data.standalone) {
+        // Standalone analysis
+        html += renderSingleButterflyAnalysis(data.standalone, 'Standalone Analysis');
+      } else {
+        // Per-iteration analyses
+        iterations.forEach(iterKey => {
+          const iterNum = iterKey.replace('iteration_', '');
+          html += renderSingleButterflyAnalysis(data[iterKey], `Iteration ${iterNum}`);
+        });
+      }
+      
+      html += '</div>';
+      container.innerHTML = html;
+      
+      // Add click handlers for variant cards
+      container.querySelectorAll('.variant-header').forEach(header => {
+        header.addEventListener('click', () => {
+          const content = header.nextElementSibling;
+          content.classList.toggle('open');
+        });
+      });
+    }
+    
+    function renderSingleButterflyAnalysis(analysis, title) {
+      if (!analysis || !analysis.baseline) return '';
+      
+      const summary = analysis.summary || {};
+      const baseline = analysis.baseline || {};
+      const variants = analysis.variants || [];
+      const metadata = analysis.metadata || {};
+      
+      let html = '<div class="butterfly-iteration">';
+      html += `<div class="iteration-header">${title}</div>`;
+      
+      // Summary stats
+      html += '<div class="butterfly-summary">';
+      
+      const total = summary.total_variants || variants.length;
+      const successful = summary.successful_variants || variants.filter(v => v.output).length;
+      const successRate = total > 0 ? Math.round((successful / total) * 100) : 0;
+      
+      html += `<div class="summary-card success">`;
+      html += `<div class="summary-card-value">${successRate}%</div>`;
+      html += `<div class="summary-card-label">Success Rate</div>`;
+      html += `</div>`;
+      
+      html += `<div class="summary-card">`;
+      html += `<div class="summary-card-value">${successful}/${total}</div>`;
+      html += `<div class="summary-card-label">Variants</div>`;
+      html += `</div>`;
+      
+      // Magnitude distribution
+      const magDist = summary.magnitude_distribution || {};
+      ['LOW', 'MEDIUM', 'HIGH'].forEach(mag => {
+        const count = magDist[mag] || 0;
+        if (count > 0) {
+          html += `<div class="summary-card ${mag.toLowerCase()}">`;
+          html += `<div class="summary-card-value">${count}</div>`;
+          html += `<div class="summary-card-label">${mag} Impact</div>`;
+          html += `</div>`;
+        }
+      });
+      
+      html += '</div>';
+      
+      // Baseline prompt
+      const basePrompt = baseline.prompt || '';
+      html += '<div class="baseline-prompt">';
+      html += '<strong>📌 Baseline Prompt:</strong>';
+      html += `<div>${escapeHtml(basePrompt.substring(0, 200))}${basePrompt.length > 200 ? '...' : ''}</div>`;
+      html += '</div>';
+      
+      // Variants
+      html += '<div class="variants-container">';
+      
+      variants.forEach((variant, idx) => {
+        if (variant.error) {
+          html += `<div class="variant-card">`;
+          html += `<div class="variant-header" style="background: #dc3545;">`;
+          html += `<span class="variant-id">${variant.id || 'V' + (idx + 1)}</span>`;
+          html += `<span>❌ Error</span>`;
+          html += `</div>`;
+          html += `</div>`;
+          return;
+        }
+        
+        const trajExp = variant.trajectory_explanation || {};
+        const magnitude = trajExp.behaviour_change_magnitude || 'UNKNOWN';
+        const summary = trajExp.summary || 'No explanation available';
+        const inputChange = trajExp.salient_input_change || 'unknown';
+        const keyDiffs = trajExp.key_differences || {};
+        const causalReasoning = trajExp.causal_reasoning || 'No causal analysis available';
+        
+        const diff = variant.diff || {};
+        const outputDiff = diff.output_diff || {};
+        
+        html += `<div class="variant-card">`;
+        html += `<div class="variant-header">`;
+        html += `<span class="variant-id">${variant.id || 'V' + (idx + 1)}</span>`;
+        html += `<span class="magnitude-badge magnitude-${magnitude}">${magnitude}</span>`;
+        html += `</div>`;
+        
+        html += `<div class="variant-content">`;
+        
+        // Prompt change
+        html += '<div class="variant-section">';
+        html += '<div class="variant-section-title">💬 Prompt Change</div>';
+        html += `<div class="diff-item"><strong>Changed:</strong> ${escapeHtml(inputChange)}</div>`;
+        const varPrompt = variant.prompt || '';
+        html += `<div class="diff-item">${escapeHtml(varPrompt.substring(0, 150))}${varPrompt.length > 150 ? '...' : ''}</div>`;
+        html += '</div>';
+        
+        // Explanation summary
+        html += '<div class="variant-section">';
+        html += '<div class="variant-section-title">📊 Impact Summary</div>';
+        html += `<div class="explanation-text">${escapeHtml(summary)}</div>`;
+        html += '</div>';
+        
+        // Key differences
+        html += '<div class="variant-section">';
+        html += '<div class="variant-section-title">🔍 Key Differences</div>';
+        
+        if (keyDiffs.plan_changes) {
+          html += `<div class="diff-item"><strong>Plan:</strong> ${escapeHtml(keyDiffs.plan_changes)}</div>`;
+        }
+        if (keyDiffs.tool_changes) {
+          html += `<div class="diff-item"><strong>Tools:</strong> ${escapeHtml(keyDiffs.tool_changes)}</div>`;
+        }
+        if (keyDiffs.assumption_changes) {
+          html += `<div class="diff-item"><strong>Assumptions:</strong> ${escapeHtml(keyDiffs.assumption_changes)}</div>`;
+        }
+        if (keyDiffs.answer_change) {
+          html += `<div class="diff-item"><strong>Answer:</strong> ${escapeHtml(keyDiffs.answer_change)}</div>`;
+        }
+        
+        html += '</div>';
+        
+        // Causal reasoning
+        html += '<div class="variant-section">';
+        html += '<div class="variant-section-title">🧠 Causal Analysis</div>';
+        html += `<div class="explanation-text">${escapeHtml(causalReasoning)}</div>`;
+        html += '</div>';
+        
+        // Raw diffs (collapsed by default)
+        if (outputDiff.plan_diff || outputDiff.tools_diff) {
+          html += '<div class="variant-section">';
+          html += '<details><summary><strong>Raw Diffs (click to expand)</strong></summary>';
+          html += renderJSON(diff);
+          html += '</details>';
+          html += '</div>';
+        }
+        
+        html += `</div>`; // variant-content
+        html += `</div>`; // variant-card
+      });
+      
+      html += '</div>'; // variants-container
+      html += '</div>'; // butterfly-iteration
+      
+      return html;
     }
 
     setInterval(fetchStatus, 2000);
@@ -532,6 +919,44 @@ def summary():
         return jsonify(json.loads(p.read_text(encoding='utf-8')))
     except Exception:
         return jsonify({'error':'could not read summary'})
+
+
+@app.route('/butterfly_analysis', methods=['GET'])
+def butterfly_analysis():
+    """Serve all butterfly analysis files (per-iteration and standalone if exists)."""
+    iteration = request.args.get('iteration')  # Optional: specific iteration
+    
+    if iteration:
+        # Return specific iteration
+        p = JSON_DIR / f'butterfly_analysis_iter_{iteration}.json'
+        if not p.exists():
+            return jsonify({'error': f'butterfly analysis for iteration {iteration} not found'})
+        try:
+            return jsonify(json.loads(p.read_text(encoding='utf-8')))
+        except Exception as e:
+            return jsonify({'error': f'could not read butterfly analysis: {e}'})
+    else:
+        # Return all iterations
+        results = {}
+        for path in sorted(JSON_DIR.glob('butterfly_analysis_iter_*.json')):
+            try:
+                iter_num = path.stem.split('_')[-1]
+                results[f'iteration_{iter_num}'] = json.loads(path.read_text(encoding='utf-8'))
+            except Exception:
+                continue
+        
+        # Also check for standalone butterfly_analysis.json
+        standalone = JSON_DIR / 'butterfly_analysis.json'
+        if standalone.exists():
+            try:
+                results['standalone'] = json.loads(standalone.read_text(encoding='utf-8'))
+            except Exception:
+                pass
+        
+        if not results:
+            return jsonify({'error': 'no butterfly analysis files found'})
+        
+        return jsonify(results)
 
 
 if __name__ == '__main__':
