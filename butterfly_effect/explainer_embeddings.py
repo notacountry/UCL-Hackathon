@@ -208,3 +208,97 @@ class ExplainerEmbeddings:
             "per_index_prompt_response_similarity": per_index_pr,
         }
 
+    def identify_outlier_pairs(
+        self,
+        prompts: List[str],
+        responses: List[str],
+        method: str = "residual",
+        z_threshold: float = 2.0,
+        top_k: Optional[int] = None,
+        verbose: bool = False,
+    ) -> Dict[str, Any]:
+        """Identify outlier pairwise entries (i,j) based on regression residuals.
+
+        By default this uses the residuals from the linear regression fitted by
+        `fit_prompt_response_similarity_regression` and flags pairs whose
+        standardized residual (z-score) exceeds `z_threshold`.
+
+        Args:
+            prompts: list of prompt strings.
+            responses: list of response strings.
+            method: currently only supports 'residual'. Reserved for future methods.
+            z_threshold: z-score threshold to declare an outlier (default 2.0).
+            top_k: if provided, return only the top_k most extreme pairs by |z|.
+            verbose: print diagnostic lines when True.
+
+        Returns:
+            Dict with keys: 'outliers' (list of pair dicts), 'per_index_outliers'
+            (list of index dicts), 'n_pairs_total', 'n_outliers', 'std_residual',
+            'threshold'.
+        """
+        # Use the regression helper to compute pairs and residuals
+        reg = self.fit_prompt_response_similarity_regression(prompts, responses, verbose=False)
+        if not isinstance(reg, dict) or "pairs" not in reg:
+            return {"error": "could not compute regression/pairs", "regression_result": reg}
+
+        pairs = reg.get("pairs", [])
+        n_pairs = len(pairs)
+        if n_pairs == 0:
+            return {"outliers": [], "per_index_outliers": [], "n_pairs_total": 0, "n_outliers": 0}
+
+        # collect residuals and compute z-scores
+        residuals = np.array([float(p["residual"]) for p in pairs], dtype=float)
+        std = float(np.std(residuals))
+        if std == 0.0:
+            std = 1e-8
+        z_scores = (residuals / std).tolist()
+
+        # attach z to pairs
+        for k, z in enumerate(z_scores):
+            pairs[k]["z_score"] = float(z)
+
+        # Select outliers by |z| >= threshold
+        out_candidates = [p for p in pairs if abs(p.get("z_score", 0.0)) >= float(z_threshold)]
+
+        # Optionally return only top_k by absolute z-score
+        if top_k is not None and top_k > 0:
+            out_candidates = sorted(out_candidates, key=lambda x: abs(x.get("z_score", 0.0)), reverse=True)[:top_k]
+
+        # Per-index prompt<->response similarity outliers
+        per_index = reg.get("per_index_prompt_response_similarity", [])
+        per_index_outliers = []
+        if per_index:
+            arr = np.array(per_index, dtype=float)
+            mean = float(np.mean(arr))
+            s = float(np.std(arr))
+            if s == 0.0:
+                s = 1e-8
+            z_idx = ((arr - mean) / s)
+            for idx_i, zval in enumerate(z_idx):
+                if abs(float(zval)) >= float(z_threshold):
+                    per_index_outliers.append({
+                        "index": int(idx_i),
+                        "prompt_response_similarity": float(arr[idx_i]),
+                        "z_score": float(zval),
+                    })
+
+        result = {
+            "outliers": out_candidates,
+            "per_index_outliers": per_index_outliers,
+            "n_pairs_total": n_pairs,
+            "n_outliers": len(out_candidates),
+            "std_residual": std,
+            "threshold": float(z_threshold),
+        }
+
+        if verbose:
+            print(f"Identified {result['n_outliers']} outlier pairs (threshold={z_threshold}, n_pairs={n_pairs}).")
+            for o in result["outliers"]:
+                print(f"pair ({o['i']},{o['j']}): residual={o['residual']:.6f}, z={o['z_score']:.3f}")
+            if result["per_index_outliers"]:
+                print("Per-index prompt-response outliers:")
+                for pi in result["per_index_outliers"]:
+                    print(f"index {pi['index']}: sim={pi['prompt_response_similarity']:.6f}, z={pi['z_score']:.3f}")
+
+        return result
+

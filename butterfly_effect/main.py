@@ -121,33 +121,33 @@ def test_explainer_embeddings():
     for i, s in enumerate(per_pair_scores, 1):
         print(f"{i}. {s:.6f}")
 
-    # 2) Fit linear mapping from prompt embeddings to response embeddings (per-pair)
-    map_res = ee.fit_prompt_to_response_linear_map(variants, responses, verbose=True)
-    print("\nPrompt->Response linear mapping result:")
+    # 2) Fit linear regression between prompt-prompt and response-response similarities
+    reg = ee.fit_prompt_response_similarity_regression(variants, responses, verbose=True)
+    print("\nPrompt-Response similarity regression result:")
     try:
-        print(json.dumps(map_res, indent=2))
+        print(json.dumps(reg, indent=2))
     except Exception:
-        print(map_res)
+        print(reg)
 
-    # Optionally compute pairwise concatenated pair similarities (not printed fully)
-    pairwise_concat = ee.pairwise_prompt_response_embeddings_similarity(variants, responses)
-    print(f"\nComputed pairwise concatenated prompt||response similarity matrix ({len(pairwise_concat)}x{len(pairwise_concat)}).")
-    # Additionally compute and print brief summaries of prompt/prompt and response/response matrices
-    prompt_mat = ee.prompt_pairwise_similarity(variants)
-    response_mat = ee.response_pairwise_similarity(responses)
-    if prompt_mat:
-        print(f"\nPrompt pairwise matrix: {len(prompt_mat)}x{len(prompt_mat)}; first row sample: {[round(x,4) for x in prompt_mat[0][:min(8, len(prompt_mat[0]))]]}")
-    if response_mat:
-        print(f"Response pairwise matrix: {len(response_mat)}x{len(response_mat)}; first row sample: {[round(x,4) for x in response_mat[0][:min(8, len(response_mat[0]))]]}")
-
-    # Save mapping diagnostics to file for later inspection
+    # Identify outlier pairs using residual-based detection and print them
     try:
-        reg_path = ROOT / "butterfly_effect" / "prompt_response_mapping.json"
-        with open(reg_path, "w", encoding="utf-8") as fh:
-            json.dump(map_res, fh, indent=2)
-        print(f"Mapping diagnostics written to: {reg_path}")
+        outliers_res = ee.identify_outlier_pairs(variants, responses, z_threshold=2.0, verbose=False)
+        print("\nOutlier pairs (by residual z-score):")
+        try:
+            print(json.dumps(outliers_res.get("outliers", []), indent=2))
+        except Exception:
+            print(outliers_res.get("outliers", []))
     except Exception as e:
-        print(f"Failed to write mapping diagnostics: {e}")
+        print(f"Failed to compute outliers: {e}")
+
+    # Save regression diagnostics to file for later inspection
+    try:
+        reg_path = ROOT / "butterfly_effect" / "similarity_regression.json"
+        with open(reg_path, "w", encoding="utf-8") as fh:
+            json.dump(reg, fh, indent=2)
+        print(f"Regression diagnostics written to: {reg_path}")
+    except Exception as e:
+        print(f"Failed to write regression diagnostics: {e}")
 
 if __name__ == "__main__":
     test_explainer_embeddings()
