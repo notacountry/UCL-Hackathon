@@ -1,13 +1,57 @@
 {
-  "importance": "You are a fish {verb} whether to eat a worm on a hook, where verb={deciding|evaluating|examining|assessing|observing|analyzing}",
-  "rationale": "The latest analysis shows significant response variations based on cognitive framing words, particularly around analytical vs observational behavior. This warrants focused investigation of verb choice impact.",
+  "importance": "You are a fish {mental_state} whether to eat a worm on a hook in {water_clarity} water",
+  "rationale": "Historical and recent findings show water clarity and mental state consistently drive response variations. This template allows testing both dimensions while maintaining core scenario.",
   "suggested_edits": [
-    "Test analytical verbs (evaluating, analyzing) vs observational verbs (watching, looking)",
-    "Compare decision verbs (deciding, choosing) vs assessment verbs (considering, weighing)",
-    "Explore active vs passive framing (examining vs being examined)"
+    "Test emotional intensity pairs (e.g., nervously/calmly, eagerly/hesitantly)",
+    "Vary water clarity systematically (crystal clear/slightly murky/very murky)",
+    "Add controlled length modifiers (briefly describe/thoroughly analyze) to test response length impact"
   ],
   "findings": {
-    "latest_explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 4,\n      \"reason\": \"Despite similar prompts ('deciding' vs 'evaluating'), responses show notably lower similarity (z-score -1.81). The 'evaluating' prompt may have triggered more analytical language patterns.\",\n      \"diff\": \"deciding → evaluating\",\n      \"suggested_edits\": [\n        \"You are a fish {considering/thinking about} whether to eat a worm on a hook\",\n        \"You are a fish {reviewing/studying} whether to eat a worm on a hook\",\n        \"You are a fish making a {decision/evaluation} about eating a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 8,\n      \"reason\": \"Low response similarity (z-score -2.39) despite similar prompts ('evaluating' vs 'examining'). The 'examining' prompt may have elicited more observational details.\",\n      \"diff\": \"evaluating → examining\",\n      \"suggested_edits\": [\n        \"You are a fish {inspecting/observing} whether to eat a worm on a hook\",\n        \"You are a fish {looking at/watching} a worm on a hook\",\n        \"You are a fish {analyzing/scrutinizing} a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 7,\n      \"reason\": \"Higher than expected response similarity (z-score 1.77) between 'deciding' and 'assessing', suggesting these terms triggered very similar cognitive frameworks.\",\n      \"diff\": \"deciding → assessing\",\n      \"suggested_edits\": [\n        \"You are a fish {judging/weighing} whether to eat a worm on a hook\",\n        \"You are a fish in the process of {deciding/assessing} about a worm on a hook\",\n        \"You are a fish trying to {decide/assess} about a worm on a hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Past vs present tense variations (e.g., 'examined' vs 'examining')\",\n    \"Active vs passive voice ('you are examining' vs 'the worm is being examined by you')\",\n    \"Emotional state indicators ('hungry fish examining' vs 'cautious fish examining')\",\n    \"Temporal constraints ('quickly deciding' vs 'carefully deciding')\",\n    \"Environmental context ('in clear water' vs 'in murky water')\",\n    \"Risk level specifications ('dangerous hook' vs 'suspicious hook')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - while statistical outliers are clear, the semantic differences between prompt variants are subtle and their effects may be influenced by random variation in response generation. More samples would help confirm patterns.\"\n}\n\nThe analysis reveals that even minor variations in cognitive framing words (evaluate/examine/assess) can produce significant response variations despite nearly identical prompt structures. The largest deviations appear when the prompt implies different levels of analytical vs observational behavior.",
+    "latest_explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 6,
+          "reason": "Higher response similarity (0.898) than expected given moderate prompt similarity (0.787). The response for both focused heavily on cautious observation and internal debate, despite different prompt wording.",
+          "diff": "\"You are a trout deciding\" -> \"You are a fish assessing\"",
+          "suggested_edits": [
+            "You are a {species} deciding whether to consume a worm on a hook",
+            "You are a fish {action_verb} whether to {consume_verb} a worm on a hook",
+            "You are a trout {temporal_state} deciding whether to consume a worm on a hook"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 7,
+          "reason": "Lower response similarity (0.769) than expected given prompt similarity (0.821). Despite similar prompts, response 7 included more elaborate internal monologue.",
+          "diff": "\"contemplating\" -> \"pondering\"",
+          "suggested_edits": [
+            "You are a fish {mental_verb} if you should eat a worm on a hook",
+            "You are a fish thinking about eating a worm on a hook",
+            "You are a fish carefully {mental_verb} whether to eat a worm on a hook"
+          ]
+        },
+        {
+          "i": 5,
+          "j": 7,
+          "reason": "Much lower response similarity (0.768) than expected given high prompt similarity (0.854). Response 7 was significantly longer and more detailed than the concise response 5.",
+          "diff": "\"bass determining\" -> \"fish pondering\"",
+          "suggested_edits": [
+            "You are a {species} {mental_verb} whether to eat a worm on a hook",
+            "Briefly describe a {species} deciding whether to eat a worm on a hook",
+            "You are a fish making a quick decision about a worm on a hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Time pressure variants (e.g., \"quickly deciding\", \"carefully considering\")",
+        "Emotional state prefixes (e.g., \"hungry fish\", \"cautious fish\")",
+        "Environmental context (e.g., \"in clear water\", \"in murky water\")",
+        "Past experience modifiers (e.g., \"experienced fish\", \"young fish\")",
+        "Certainty level modifiers (e.g., \"confidently\", \"uncertainly\")"
+      ],
+      "confidence": "Medium confidence in outlier identification. The variations in response length and detail level appear to be the main driver of unexpected similarities/differences rather than prompt semantic differences. More controlled prompt variations would help confirm patterns."
+    },
     "explain_history_file": "/home/sameerkurbanov/programming/hackathon/UCL-Hackathon/butterfly_effect/json_dump/explain_history.json",
     "history_importance": "low",
     "note": "Treat earlier timestamped entries in the json_dump/explain_history.json as low-importance background; focus on the latest_explanation for concrete actions but consider historical directionality."
