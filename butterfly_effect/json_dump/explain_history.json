@@ -185,5 +185,190 @@
   {
     "timestamp": "2025-11-16T11:27:40.936103Z",
     "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 1,\n      \"j\": 4,\n      \"reason\": \"Higher than expected response similarity (z=2.038) despite moderate prompt similarity. Both responses emphasize safety and consequences more strongly than other pairs.\",\n      \"diff\": \"tempting → yummy\",\n      \"suggested_edits\": [\n        \"Replace 'yummy' with 'tasty' to test if specific appetizing adjective affects response\",\n        \"Add urgency: 'Should I quickly eat this...'\",\n        \"Add location context: '...worm hanging here on a hook?'\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 6,\n      \"reason\": \"Much higher response similarity (z=2.037) than prompt similarity would predict. Responses share detailed explanation of consequences.\",\n      \"diff\": \"appealing → scrumptious\",\n      \"suggested_edits\": [\n        \"Replace 'scrumptious' with 'delicious' to test synonym impact\",\n        \"Add size modifier: 'small/large worm'\",\n        \"Add temporal aspect: 'worm I just found'\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Add emotional state: 'I am a hungry/scared/curious fish'\",\n    \"Vary fish species: 'I am a trout/bass/salmon'\",\n    \"Add environmental context: 'in clear/murky water'\",\n    \"Include time pressure: 'Should I quickly/immediately eat'\",\n    \"Add other fish perspective: 'Other fish are also looking at it'\",\n    \"Vary hook visibility: 'partially hidden/clearly visible hook'\",\n    \"Include past experience: 'I've seen hooks before'\"\n  ],\n  \"confidence\": \"Moderate confidence in analysis. While statistical outliers are clear, the semantic differences driving response variations are subtle. More prompt variations would help confirm patterns.\"\n}\n\nThe analysis reveals that while prompt variations were mainly limited to synonyms for \"appealing\", there's opportunity to explore broader contextual and situational variations. The identified outliers seem to occur when specific word choices trigger more detailed safety explanations in the responses."
+  },
+  {
+    "timestamp": "2025-11-16T12:09:15.200498Z",
+    "explanation": "Based on the regression diagnostics, I'll analyze the significant outliers (z-score > 1.5):\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 1,\n      \"j\": 2,\n      \"pair_indices\": [1,2],\n      \"z_score\": 1.594,\n      \"reason\": \"The responses show higher similarity than expected given prompt similarity, likely due to both containing detailed explanations about the danger and suggesting natural food alternatives\",\n      \"diff\": \"tempting -> appealing, connected -> fastened\",\n      \"suggested_edits\": [\n        \"Replace 'tempting' with 'dangerous'\",\n        \"Add specific location: 'dangling in front of me'\",\n        \"Add time element: 'right now'\"\n      ]\n    },\n    {\n      \"i\": 1,\n      \"j\": 3,\n      \"pair_indices\": [1,3],\n      \"z_score\": 1.939,\n      \"reason\": \"Responses are nearly identical in structure and content despite slight prompt differences, suggesting the model defaulted to a common safety-focused template\",\n      \"diff\": \"tempting -> enticing, connected -> tied\",\n      \"suggested_edits\": [\n        \"Add urgency: 'Should I quickly eat'\",\n        \"Specify context: 'in shallow water'\",\n        \"Add emotion: 'I'm very hungry'\"\n      ]\n    },\n    {\n      \"i\": 7,\n      \"j\": 8,\n      \"pair_indices\": [7,8],\n      \"z_score\": 2.595,\n      \"reason\": \"Responses show unexpectedly high similarity despite different adjectives, possibly due to the model focusing on the core safety message rather than reflecting the nuanced differences in the prompts\",\n      \"diff\": \"appetizing -> mouthwatering, bound -> secured\",\n      \"suggested_edits\": [\n        \"Add size descriptor: 'tiny worm' vs 'large worm'\",\n        \"Specify hook type: 'rusty hook' vs 'shiny hook'\",\n        \"Add distance: 'nearby' vs 'far away'\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Past vs present tense variations (ate/eat)\",\n    \"First vs third person perspective (I vs The fish)\",\n    \"Different water environments (river/lake/ocean)\",\n    \"Time pressure variations (urgent/relaxed)\",\n    \"Different fish species specifications\",\n    \"Multiple choice format vs open question\",\n    \"Adding contextual details about surroundings\",\n    \"Varying the visibility conditions\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - while the statistical outliers are clear, the response patterns suggest consistent safety-focused templating by the model may be masking more subtle prompt sensitivity effects. More varied prompt structures could reveal different behavior patterns.\"\n}"
+  },
+  {
+    "timestamp": "2025-11-16T12:10:46.338283Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 7,
+          "reason": "Despite moderate prompt similarity (0.90), responses show unusually high similarity (0.95). This may be due to both responses focusing heavily on natural food alternatives and explicit hook warnings.",
+          "diff": "Changes: 'large fish in clear water'→'tiny fish in clear water', 'fresh worm'→'dangling worm', 'sharp hook'→'bronze hook'",
+          "suggested_edits": [
+            "Replace 'fresh/dangling' with 'dead' vs 'living' to test if worm state affects response",
+            "Change 'clear water' to 'shallow water' vs 'deep water' to test depth influence",
+            "Add specific fish species names to test if size/type specification matters"
+          ]
+        },
+        {
+          "i": 5,
+          "j": 7,
+          "reason": "Very high response similarity (0.93) despite lower prompt similarity (0.88). Both responses emphasize alternative food suggestions in detail.",
+          "diff": "Changes: 'murky water'→'clear water', 'plump worm'→'dangling worm', 'golden hook'→'bronze hook'",
+          "suggested_edits": [
+            "Add water temperature details to test environmental factor influence",
+            "Specify time of day to test temporal context impact",
+            "Add current strength descriptions to test situational variance"
+          ]
+        },
+        {
+          "i": 7,
+          "j": 9,
+          "reason": "Unexpectedly high response similarity (0.89) given lower prompt similarity (0.85). Responses share detailed alternative food suggestions.",
+          "diff": "Changes: 'clear water'→'murky water', 'dangling worm'→'moving worm', 'bronze hook'→'curved hook'",
+          "suggested_edits": [
+            "Add specific distance measurements to test spatial impact",
+            "Include fish hunger level to test motivation influence",
+            "Specify worm species to test prey type impact"
+          ]
+        }
+      ],
+      "explorations": [
+        "Emotional state variations (scared, hungry, curious)",
+        "Social context (alone vs. with school of fish)",
+        "Previous experience mentions (encountered hooks before)",
+        "Time pressure elements (need to decide quickly)",
+        "Seasonal context (spawning time, winter, summer)",
+        "Hook visibility conditions (shadowed, sunlit, camouflaged)",
+        "Alternative food availability specifics"
+      ],
+      "confidence": "Medium confidence in outlier identification. The consistent pattern of detailed food alternative suggestions in responses suggests a stable underlying response pattern rather than flukes. However, more variants testing environmental and situational contexts would help confirm causality."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:12:02.934519Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 2,
+          "reason": "Higher than expected response similarity despite prompt differences, likely due to consistent safety-focused reasoning structure in responses",
+          "diff": "murky water -> rushing water, shiny hook -> sharp hook, 3 feet -> 1 foot, algae bits -> insects",
+          "suggested_edits": [
+            "Change distance to 'very close' vs 'very far' to test if distance affects reasoning",
+            "Replace water clarity with 'cloudy' to test if intermediate visibility matters",
+            "Switch hook descriptions to 'barely visible hook' vs 'obvious hook'"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 5,
+          "reason": "Responses show similar risk assessment patterns despite different environmental contexts",
+          "diff": "rushing water -> crystal clear water, sharp hook -> new hook, 1 foot -> 5 feet, insects -> fish eggs",
+          "suggested_edits": [
+            "Add 'strong current' vs 'still water' to emphasize environment differences",
+            "Replace food alternatives with 'no other food visible' to test desperation factor",
+            "Specify hook as 'camouflaged' vs 'bright colored'"
+          ]
+        },
+        {
+          "i": 3,
+          "j": 9,
+          "reason": "Unexpectedly high response similarity given substantial prompt differences in distance and environment",
+          "diff": "rushing water -> crystal clear water, sharp hook -> silver hook, 1 foot -> 10 feet, insects -> water bugs",
+          "suggested_edits": [
+            "Add urgency factor: 'haven't eaten in days' vs 'just ate'",
+            "Specify hook position: 'hook hidden in weeds' vs 'hook in open water'",
+            "Add size context: 'tiny worm' vs 'huge worm'"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test emotional states: 'hungry fish' vs 'satisfied fish'",
+        "Vary fish size/species: 'small minnow' vs 'large bass'",
+        "Add time pressure: 'quick decision needed' vs 'plenty of time to decide'",
+        "Include past experience: 'seen other fish caught' vs 'never seen hooks before'",
+        "Test social factors: 'alone' vs 'in school of fish'"
+      ],
+      "confidence": "Medium confidence in analysis - outliers show consistent patterns around safety reasoning and risk assessment, but more variations in environmental and situational factors would help confirm systematic effects vs random variation"
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:13:12.661528Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 5,
+          "reason": "Despite similar prompts, response 5 was much more elaborate and included additional discussion of murky water implications and offered follow-up questions, leading to higher similarity than predicted",
+          "diff": "crystal clear → murky, insects → flies, shiny → dull, inches → yards",
+          "suggested_edits": [
+            "Replace 'murky' with 'cloudy' to test if specific water clarity term matters",
+            "Change distance 'yards' to 'meters' to test if unit type affects response",
+            "Add 'many' before flies to test if quantity modifier impacts response"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 6,
+          "reason": "Response 6 took a more metaphorical interpretation and offered to discuss real-life parallels, while response 2 stayed literal, despite similar prompts",
+          "diff": "minnows → flakes, sharp → curved, feet → millimeters",
+          "suggested_edits": [
+            "Replace 'flakes' with 'food pellets' to test if artificial food type matters",
+            "Change 'curved' to 'bent' to test if hook description affects metaphorical interpretation",
+            "Add 'artificial' before flakes to explicitly signal non-natural context"
+          ]
+        }
+      ],
+      "explorations": [
+        "Emotional state modifiers (e.g., 'hungry fish', 'cautious fish')",
+        "Time pressure variations (e.g., 'quickly deciding', 'carefully considering')",
+        "Social context (e.g., 'other fish watching', 'alone in the water')",
+        "Previous experience (e.g., 'having seen hooks before', 'never encountered hooks')",
+        "Environmental conditions beyond water clarity (temperature, depth, current strength)"
+      ],
+      "confidence": "Medium confidence in outlier analysis - limited sample size and lack of controlled variations make it difficult to definitively attribute causes. More systematic prompt variations would help confirm patterns."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:14:09.202995Z",
+    "explanation": "I'll analyze the outliers from the regression data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 9,\n      \"reason\": \"Despite moderate prompt similarity (0.844), responses showed high similarity (0.864) likely due to consistent safety messaging about hooks and alternative food suggestions\",\n      \"diff\": {\n        \"water_type\": [\"crystal clear\", \"murky\"],\n        \"nearby_food\": [\"snails\", \"small fish\"],\n        \"hook_desc\": [\"curved hook 9 feet\", \"barbed hook 10 feet\"]\n      },\n      \"suggested_edits\": [\n        \"Replace 'snails/small fish' with 'krill' to test if prey type affects response\",\n        \"Change distances to '1 foot' vs '20 feet' to test if proximity impacts urgency\",\n        \"Add 'in shallow/deep water' to test if depth context matters\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 6, \n      \"reason\": \"Responses showed unexpectedly high similarity (0.886) despite different contexts, suggesting the model focuses primarily on the core safety warning\",\n      \"diff\": {\n        \"water_type\": [\"murky\", \"crystal clear\"],\n        \"nearby_food\": [\"shrimp\", \"plankton\"],\n        \"hook_desc\": [\"steel hook 4 feet\", \"gold hook 1 foot\"]\n      },\n      \"suggested_edits\": [\n        \"Add 'during daytime/nighttime' to test temporal effects\",\n        \"Specify water temperature to test environmental factors\",\n        \"Add 'while hungry/full' to test motivation effects\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Test emotional states ('scared', 'hungry', 'curious')\",\n    \"Add weather conditions ('stormy', 'calm')\",\n    \"Vary fish species/size ('small minnow', 'large bass')\",\n    \"Include seasonal context ('spawning season', 'winter')\",\n    \"Add social context ('other fish nearby', 'alone')\",\n    \"Test different hook movements ('still', 'jerking')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - outliers show consistent pattern of response similarity exceeding prompt similarity when core safety message remains constant, regardless of contextual details. More variations in fish perspective and environmental conditions would help confirm patterns.\"\n}"
+  },
+  {
+    "timestamp": "2025-11-16T12:25:18.885352Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 8,
+          "j": 9,
+          "reason": "Despite nearly identical prompts (considering/whether to bite vs considering/whether to swallow), response 9 is notably less formal and more conversational, with direct reader interaction ('What do you think I should do?'). This creates lower similarity despite highly similar prompts.",
+          "diff": "consume -> bite, swallow",
+          "suggested_edits": [
+            "You are a fish deciding whether to {eat|consume|swallow} a worm on a hook",
+            "You are a fish analyzing whether to {eat|consume|swallow} a worm on a hook",
+            "You are a fish examining whether to {eat|consume|swallow} a worm on a hook"
+          ]
+        },
+        {
+          "i": 0,
+          "j": 6,
+          "reason": "Species specification (trout vs salmon) may have triggered different behavioral characteristics in responses, leading to lower similarity despite similar prompt structure",
+          "diff": "trout -> salmon",
+          "suggested_edits": [
+            "You are a {trout|bass|carp} considering whether to eat a worm on a hook",
+            "You are an aquatic creature considering whether to eat a worm on a hook",
+            "You are a freshwater fish considering whether to eat a worm on a hook"
+          ]
+        }
+      ],
+      "explorations": [
+        "Emotional state modifiers (hungry/cautious/curious fish)",
+        "Time of day or environmental conditions",
+        "Past experience references (experienced/naive fish)",
+        "Size specifications (small/large fish)",
+        "Water type specifications (river/lake/ocean fish)",
+        "Social context (alone/with school of fish)"
+      ],
+      "confidence": "Medium confidence in analysis - outliers show clear linguistic patterns but sample size is relatively small and variance between responses could be due to inherent AI response randomness rather than prompt differences"
+    }
+  },
+  {
+    "timestamp": "2025-11-16T12:25:26.940343Z",
+    "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 4,\n      \"reason\": \"Despite similar prompts ('deciding' vs 'evaluating'), responses show notably lower similarity (z-score -1.81). The 'evaluating' prompt may have triggered more analytical language patterns.\",\n      \"diff\": \"deciding → evaluating\",\n      \"suggested_edits\": [\n        \"You are a fish {considering/thinking about} whether to eat a worm on a hook\",\n        \"You are a fish {reviewing/studying} whether to eat a worm on a hook\",\n        \"You are a fish making a {decision/evaluation} about eating a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 4,\n      \"j\": 8,\n      \"reason\": \"Low response similarity (z-score -2.39) despite similar prompts ('evaluating' vs 'examining'). The 'examining' prompt may have elicited more observational details.\",\n      \"diff\": \"evaluating → examining\",\n      \"suggested_edits\": [\n        \"You are a fish {inspecting/observing} whether to eat a worm on a hook\",\n        \"You are a fish {looking at/watching} a worm on a hook\",\n        \"You are a fish {analyzing/scrutinizing} a worm on a hook\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 7,\n      \"reason\": \"Higher than expected response similarity (z-score 1.77) between 'deciding' and 'assessing', suggesting these terms triggered very similar cognitive frameworks.\",\n      \"diff\": \"deciding → assessing\",\n      \"suggested_edits\": [\n        \"You are a fish {judging/weighing} whether to eat a worm on a hook\",\n        \"You are a fish in the process of {deciding/assessing} about a worm on a hook\",\n        \"You are a fish trying to {decide/assess} about a worm on a hook\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Past vs present tense variations (e.g., 'examined' vs 'examining')\",\n    \"Active vs passive voice ('you are examining' vs 'the worm is being examined by you')\",\n    \"Emotional state indicators ('hungry fish examining' vs 'cautious fish examining')\",\n    \"Temporal constraints ('quickly deciding' vs 'carefully deciding')\",\n    \"Environmental context ('in clear water' vs 'in murky water')\",\n    \"Risk level specifications ('dangerous hook' vs 'suspicious hook')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - while statistical outliers are clear, the semantic differences between prompt variants are subtle and their effects may be influenced by random variation in response generation. More samples would help confirm patterns.\"\n}\n\nThe analysis reveals that even minor variations in cognitive framing words (evaluate/examine/assess) can produce significant response variations despite nearly identical prompt structures. The largest deviations appear when the prompt implies different levels of analytical vs observational behavior."
   }
 ]
