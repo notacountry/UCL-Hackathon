@@ -18,6 +18,7 @@ from datetime import datetime
 from butterfly_effect.explainer_embeddings import ExplainerEmbeddings, explain
 import numpy as np
 from butterfly_effect.summariser import summarise_file
+from butterfly_effect.butterfly_analysis import run_butterfly_analysis
 
 def pipeline(prompt, importance, iterations: int = 5):
     """Run the pipeline repeatedly for `iterations` rounds.
@@ -226,6 +227,7 @@ def pipeline(prompt, importance, iterations: int = 5):
             print(f"Failed to write regression diagnostics: {e}")
 
         # Run the explain() helper to produce an analyst-style explanation
+        explain_history_path = ROOT / "butterfly_effect" / "json_dump" / "explain_history.json"
         try:
             explanation = explain()
             # Try to parse the explanation if the helper returned a JSON string
@@ -240,7 +242,6 @@ def pipeline(prompt, importance, iterations: int = 5):
 
             # Persist explain output as structured JSON history. Normalize older
             # entries where `explanation` may be a JSON-encoded string.
-            explain_history_path = ROOT / "butterfly_effect" / "json_dump" / "explain_history.json"
             ts = datetime.utcnow().isoformat() + "Z"
             entry = {"timestamp": ts, "explanation": (parsed_explanation if parsed_explanation is not None else explanation)}
             try:
@@ -281,7 +282,6 @@ def pipeline(prompt, importance, iterations: int = 5):
             orchestrator = Orchestrator()
             # Build a wrapper indicating that older entries in the explain output
             # file should be treated as low-importance background context.
-            explain_history_path = ROOT / "butterfly_effect" / "json_dump" / "explain_history.json"
             wrapper = {
                 "latest_explanation": (parsed_explanation if parsed_explanation is not None else explanation),
                 "explain_history_file": str(explain_history_path),
@@ -314,6 +314,39 @@ def pipeline(prompt, importance, iterations: int = 5):
                 current_prompt = suggested[0]
         except Exception as e:
             print(f"Orchestrator failed: {e}")
+
+        # Run butterfly analysis for this iteration (glass-box transparency)
+        try:
+            print(f"\nRunning butterfly analysis for iteration {iteration}...")
+            butterfly_result = run_butterfly_analysis(
+                base_prompt=current_prompt,
+                importance_prompt=current_importance,
+                num_variants=3,  # Keep it small per iteration
+                solver_model="claude-3-5-sonnet",
+            )
+            # Save butterfly analysis for this iteration
+            butterfly_path = ROOT / "butterfly_effect" / "json_dump" / f"butterfly_analysis_iter_{iteration}.json"
+            try:
+                with open(butterfly_path, "w", encoding="utf-8") as fh:
+                    json.dump(butterfly_result, fh, indent=2, ensure_ascii=False)
+                print(f"Butterfly analysis written to: {butterfly_path}")
+                
+                # Update explain_history entry to reference butterfly analysis
+                try:
+                    if explain_history_path.exists():
+                        with open(explain_history_path, "r", encoding="utf-8") as fh:
+                            history = json.load(fh)
+                        if history and isinstance(history, list) and len(history) > 0:
+                            # Add butterfly reference to the most recent entry (this iteration)
+                            history[-1]["butterfly_analysis_file"] = str(butterfly_path)
+                            with open(explain_history_path, "w", encoding="utf-8") as fh:
+                                json.dump(history, fh, indent=2, ensure_ascii=False)
+                except Exception as e:
+                    print(f"Failed to update explain_history with butterfly reference: {e}")
+            except Exception as e:
+                print(f"Failed to write butterfly analysis: {e}")
+        except Exception as e:
+            print(f"Butterfly analysis failed for iteration {iteration}: {e}")
 
     # After all iterations, run the summariser to produce a research-method and robustness summary
     try:
