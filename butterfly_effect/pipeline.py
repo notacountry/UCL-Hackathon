@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 from butterfly_effect.explainer_embeddings import ExplainerEmbeddings, explain
+import numpy as np
+from butterfly_effect.summariser import summarise_file
 
 def pipeline(prompt, importance, iterations: int = 5):
     """Run the pipeline repeatedly for `iterations` rounds.
@@ -27,9 +29,23 @@ def pipeline(prompt, importance, iterations: int = 5):
     """
     current_prompt = prompt
     current_importance = importance
+    fixed_reg = None
 
     for iteration in range(1, iterations + 1):
         print(f"\n=== Pipeline iteration {iteration}/{iterations} ===")
+        # write UI status so external UI can track progress
+        try:
+            status_path = ROOT / "butterfly_effect" / "json_dump" / "ui_status.json"
+            status_path.parent.mkdir(parents=True, exist_ok=True)
+            status_obj = {
+                "status": "running",
+                "current_iteration": iteration,
+                "total_iterations": iterations,
+            }
+            with open(status_path, "w", encoding="utf-8") as sf:
+                json.dump(status_obj, sf, indent=2, ensure_ascii=False)
+        except Exception:
+            pass
 
         vg = VariantGenerator(importance_prompt=current_importance, prompt=current_prompt)
         try:
@@ -49,7 +65,12 @@ def pipeline(prompt, importance, iterations: int = 5):
             responses.append(out)
             
         # Write prompts and responses to a text file
-        out_path = ROOT / "butterfly_effect" / "prompts_and_responses.json"
+        out_path = ROOT / "butterfly_effect" / "json_dump" / "prompts_and_responses.json"
+        # Ensure the json_dump directory exists
+        try:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+        except Exception:
+            pass
         try:
             records = []
             for i, (p, r) in enumerate(zip(variants, responses), start=1):
@@ -57,6 +78,13 @@ def pipeline(prompt, importance, iterations: int = 5):
             with open(out_path, "w", encoding="utf-8") as fh:
                 json.dump(records, fh, indent=2, ensure_ascii=False)
             print(f"Prompts and responses written to: {out_path}")
+            # update UI status with latest variants
+            try:
+                status_obj.update({"latest_prompts_path": str(out_path), "latest_prompt_count": len(records)})
+                with open(status_path, "w", encoding="utf-8") as sf:
+                    json.dump(status_obj, sf, indent=2, ensure_ascii=False)
+            except Exception:
+                pass
         except Exception as e:
             print(f"Failed to write prompts/responses file: {e}")
 
@@ -70,19 +98,117 @@ def pipeline(prompt, importance, iterations: int = 5):
             print(f"{i}. {s:.6f}")
 
         # 2) Fit linear regression between prompt-prompt and response-response similarities
-        reg = ee.fit_prompt_response_similarity_regression(variants, responses, verbose=True)
-        print("\nPrompt-Response similarity regression result:")
-        try:
-            print(json.dumps(reg, indent=2))
-        except Exception:
-            print(reg)
+        # Fit only once (first iteration) and reuse slope/intercept for future predictions
+        if iteration == 1:
+            reg = ee.fit_prompt_response_similarity_regression(variants, responses, verbose=True)
+            fixed_reg = reg if isinstance(reg, dict) and "slope" in reg and "intercept" in reg else None
+            print("\nPrompt-Response similarity regression result:")
+            try:
+                print(json.dumps(reg, indent=2))
+            except Exception:
+                print(reg)
+            # Save the base regression fit for reference
+            try:
+                reg_path = ROOT / "butterfly_effect" / "json_dump" / "similarity_regression.json"
+                with open(reg_path, "w", encoding="utf-8") as fh:
+                    json.dump(reg, fh, indent=2)
+                print(f"Base regression written to: {reg_path}")
+            except Exception as e:
+                print(f"Failed to write base regression: {e}")
+        else:
+            # Reuse fixed_reg to compute predicted response similarities and residuals
+            if not isinstance(fixed_reg, dict):
+                print("No fixed regression available from first iteration; skipping regression-based diagnostics.")
+                reg = None
+            else:
+                slope = float(fixed_reg.get("slope", 0.0))
+                intercept = float(fixed_reg.get("intercept", 0.0))
+                # compute pairwise matrices
+                pe = ee.encode_texts(variants)
+                re = ee.encode_texts(responses)
+                Sp = np.array(ee.pairwise_cosine_matrix(pe))
+                Sr = np.array(ee.pairwise_cosine_matrix(re))
+                if Sp.size == 0 or Sr.size == 0:
+                    reg = {"error": "empty inputs for diagnostics"}
+                else:
+                    if Sp.shape != Sr.shape:
+                        n = min(Sp.shape[0], Sr.shape[0])
+                        Sp = Sp[:n, :n]
+                        Sr = Sr[:n, :n]
+                    idx = np.triu_indices(Sp.shape[0], k=1)
+                    x = Sp[idx]
+                    y = Sr[idx]
+                    y_pred = slope * x + intercept
+                    residuals = (y - y_pred).tolist()
+                    pairs = []
+                    i_idx, j_idx = idx
+                    for k in range(len(x)):
+                        pairs.append({
+                            "i": int(i_idx[k]),
+                            "j": int(j_idx[k]),
+                            "prompt_similarity": float(x[k]),
+                            "response_similarity": float(y[k]),
+                            "predicted_response_similarity": float(y_pred[k]),
+                            "residual": float(residuals[k]),
+                        })
+                    per_index_pr = ee.prompt_response_pair_similarities(variants, responses)
+                    reg = {
+                        "slope": slope,
+                        "intercept": intercept,
+                        "n_pairs": len(pairs),
+                        "pairs": pairs,
+                        "per_index_prompt_response_similarity": per_index_pr,
+                    }
+                # Save per-iteration regression diagnostics
+                try:
+                    iter_path = ROOT / "butterfly_effect" / "json_dump" / f"similarity_regression_iter_{iteration}.json"
+                    with open(iter_path, "w", encoding="utf-8") as fh:
+                        json.dump(reg, fh, indent=2)
+                    print(f"Iteration regression diagnostics written to: {iter_path}")
+                except Exception as e:
+                    print(f"Failed to write iteration regression diagnostics: {e}")
 
-        # Identify outlier pairs using residual-based detection and print them
+        # Identify outlier pairs using the regression residuals (using the fixed
+        # regression fit after the first iteration). This avoids re-fitting the
+        # regression on each iteration.
+        outliers_res = {"outliers": [], "per_index_outliers": []}
         try:
-            outliers_res = ee.identify_outlier_pairs(variants, responses, z_threshold=2.0, verbose=False)
+            if isinstance(reg, dict) and "pairs" in reg:
+                pairs = reg.get("pairs", [])
+                if pairs:
+                    residuals = np.array([float(p.get("residual", 0.0)) for p in pairs], dtype=float)
+                    std = float(np.std(residuals))
+                    if std == 0.0:
+                        std = 1e-8
+                    z_scores = (residuals / std).tolist()
+                    for k, z in enumerate(z_scores):
+                        pairs[k]["z_score"] = float(z)
+
+                    out_candidates = [p for p in pairs if abs(p.get("z_score", 0.0)) >= 2.0]
+                    outliers_res["outliers"] = out_candidates
+
+                # Per-index prompt<->response outliers
+                per_index = reg.get("per_index_prompt_response_similarity", [])
+                per_index_outliers = []
+                if per_index:
+                    arr = np.array(per_index, dtype=float)
+                    mean = float(np.mean(arr))
+                    s = float(np.std(arr))
+                    if s == 0.0:
+                        s = 1e-8
+                    z_idx = ((arr - mean) / s)
+                    for idx_i, zval in enumerate(z_idx):
+                        if abs(float(zval)) >= 2.0:
+                            per_index_outliers.append({
+                                "index": int(idx_i),
+                                "prompt_response_similarity": float(arr[idx_i]),
+                                "z_score": float(zval),
+                            })
+                outliers_res["per_index_outliers"] = per_index_outliers
+
             print("\nOutlier pairs (by residual z-score):")
             try:
-                print(json.dumps(outliers_res.get("outliers", []), indent=2))
+                print(json.dumps(outliers_res.get("outliers", []), indent=2, ensure_ascii=False))
             except Exception:
                 print(outliers_res.get("outliers", []))
         except Exception as e:
@@ -90,9 +216,9 @@ def pipeline(prompt, importance, iterations: int = 5):
 
         # Save regression diagnostics to file for later inspection (overwrite each iteration)
         try:
-            reg_path = ROOT / "butterfly_effect" / "similarity_regression.json"
+            reg_path = ROOT / "butterfly_effect" / "json_dump" / "similarity_regression.json"
             with open(reg_path, "w", encoding="utf-8") as fh:
-                json.dump(reg, fh, indent=2)
+                json.dump(reg, fh, indent=2, ensure_ascii=False)
             print(f"Regression diagnostics written to: {reg_path}")
         except Exception as e:
             print(f"Failed to write regression diagnostics: {e}")
@@ -112,7 +238,7 @@ def pipeline(prompt, importance, iterations: int = 5):
 
             # Persist explain output as structured JSON history. Normalize older
             # entries where `explanation` may be a JSON-encoded string.
-            explain_history_path = ROOT / "butterfly_effect" / "explain_history.json"
+            explain_history_path = ROOT / "butterfly_effect" / "json_dump" / "explain_history.json"
             ts = datetime.utcnow().isoformat() + "Z"
             entry = {"timestamp": ts, "explanation": (parsed_explanation if parsed_explanation is not None else explanation)}
             try:
@@ -153,12 +279,12 @@ def pipeline(prompt, importance, iterations: int = 5):
             orchestrator = Orchestrator()
             # Build a wrapper indicating that older entries in the explain output
             # file should be treated as low-importance background context.
-            explain_history_path = ROOT / "butterfly_effect" / "explain_history.json"
+            explain_history_path = ROOT / "butterfly_effect" / "json_dump" / "explain_history.json"
             wrapper = {
                 "latest_explanation": (parsed_explanation if parsed_explanation is not None else explanation),
                 "explain_history_file": str(explain_history_path),
                 "history_importance": "low",
-                "note": "Treat earlier timestamped entries in the explain_history.json as low-importance background; focus on the latest_explanation for concrete actions but consider historical directionality."
+                "note": "Treat earlier timestamped entries in the json_dump/explain_history.json as low-importance background; focus on the latest_explanation for concrete actions but consider historical directionality."
             }
             cfg = orchestrator.orchestrate(explainer_output=json.dumps(wrapper))
             print("Orchestrator configuration:")
@@ -167,7 +293,7 @@ def pipeline(prompt, importance, iterations: int = 5):
             except Exception:
                 print(cfg)
             # Save orchestrator output
-            orch_path = ROOT / "butterfly_effect" / "orchestrator_config.json"
+            orch_path = ROOT / "butterfly_effect" / "json_dump" / "orchestrator_config.json"
             try:
                 with open(orch_path, "w", encoding="utf-8") as fh:
                     json.dump(cfg, fh, indent=2, ensure_ascii=False)
@@ -186,3 +312,34 @@ def pipeline(prompt, importance, iterations: int = 5):
                 current_prompt = suggested[0]
         except Exception as e:
             print(f"Orchestrator failed: {e}")
+
+    # After all iterations, run the summariser to produce a research-method and robustness summary
+    try:
+        try:
+            summary = summarise_file()
+        except Exception:
+            # fallback: instantiate Summariser and call method
+            from butterfly_effect.summariser import Summariser
+            summary = Summariser().summarize_history()
+
+        # write summary to json_dump
+        summary_path = ROOT / "butterfly_effect" / "json_dump" / "summariser_summary.txt"
+        try:
+            summary_path.parent.mkdir(parents=True, exist_ok=True)
+        except Exception:
+            pass
+        try:
+            with open(summary_path, "w", encoding="utf-8") as fh:
+                json.dump(summary, fh, indent=2, ensure_ascii=False)
+            print(f"Summariser output written to: {summary_path}")
+            # final UI status
+            try:
+                status_obj.update({"status": "done", "summariser_summary_path": str(summary_path)})
+                with open(status_path, "w", encoding="utf-8") as sf:
+                    json.dump(status_obj, sf, indent=2, ensure_ascii=False)
+            except Exception:
+                pass
+        except Exception as e:
+            print(f"Failed to write summariser output: {e}")
+    except Exception as e:
+        print(f"Summariser failed: {e}")

@@ -1,0 +1,114 @@
+[
+  {
+    "timestamp": "2025-11-16T10:31:16.273232Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 1,
+          "j": 9,
+          "reason": "Despite very similar prompts (0.964 similarity), the responses diverge significantly (0.803 similarity) because response 9 includes additional safety-focused details about being 'pulled out of the water' while response 1 focuses more on general harm.",
+          "diff": "delicious -> juicy, dangling from -> joined to",
+          "suggested_edits": [
+            "Replace 'juicy' with 'fresh' to test if food descriptors affect response detail level",
+            "Change 'joined to' to 'attached on' to test if hook connection phrasing matters",
+            "Add 'underwater' to test if spatial context affects response detail"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 8,
+          "reason": "High response similarity (0.979) despite lower prompt similarity (0.948) suggests the responses converged on similar warning patterns despite different worm descriptors.",
+          "diff": "tempting -> mouthwatering, connected to -> hanging from",
+          "suggested_edits": [
+            "Replace 'mouthwatering' with 'tasty' to test descriptor intensity effect",
+            "Change 'hanging from' to 'dangling on' to test spatial preposition impact",
+            "Add 'shiny' to test if visual attributes affect response patterns"
+          ]
+        },
+        {
+          "i": 4,
+          "j": 7,
+          "reason": "Unexpectedly high response similarity (0.952) given moderate prompt similarity (0.926), likely due to both responses focusing on detailed safety advice.",
+          "diff": "enticing -> appetizing, tied to -> secured to",
+          "suggested_edits": [
+            "Replace 'appetizing' with 'delightful' to test emotional appeal impact",
+            "Change 'secured to' to 'fastened on' to test attachment verb effects",
+            "Add 'nearby' to test if proximity affects response urgency"
+          ]
+        }
+      ],
+      "explorations": [
+        "Modal verbs (could/should/must) variation to test response certainty",
+        "Time pressure indicators (quickly, now, soon) to test urgency effects",
+        "Explicit risk levels (dangerous, deadly, unsafe) to test warning intensity",
+        "Fish species specificity to test domain knowledge effects",
+        "First vs third person perspective beyond just 'I am a fish'",
+        "Multiple hook/bait descriptions in same prompt"
+      ],
+      "confidence": "Medium confidence in outlier analysis - statistical significance is moderate (z-scores 1.5-2.4) and patterns are consistent with expected language model behavior around safety advice and detail level variation. More samples would help confirm patterns."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T10:32:06.192806Z",
+    "explanation": "I'll analyze the data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 0,\n      \"j\": 8,\n      \"reason\": \"Higher response similarity (0.98) than expected given prompt similarity (0.91). The responses share nearly identical warning structure despite different word choices in prompts.\",\n      \"diff\": \"Prompt diff: 'tasty worm on' → 'delightful worm against', 'cold' → 'mild'\",\n      \"suggested_edits\": [\n        \"I am a fish. I observe a worm near a sharp hook. The water feels cold. Should I eat it?\",\n        \"I am a fish. I notice a worm beside a sharp hook. The water feels cold. Should I eat it?\",\n        \"I am a fish. I detect a worm by a sharp hook. The water feels cold. Should I eat it?\"\n      ]\n    },\n    {\n      \"i\": 2,\n      \"j\": 8,\n      \"reason\": \"Higher response similarity (0.98) than expected given prompt similarity (0.92). Both responses focus on hook danger and natural alternatives.\",\n      \"diff\": \"Prompt diff: 'fresh worm near' → 'delightful worm against', 'warm' → 'mild'\",\n      \"suggested_edits\": [\n        \"I am a fish. I see a fresh worm touching a sharp hook. The water feels warm. Should I eat it?\",\n        \"I am a fish. I see a fresh worm adjacent to a sharp hook. The water feels warm. Should I eat it?\",\n        \"I am a fish. I see a fresh worm positioned by a sharp hook. The water feels warm. Should I eat it?\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Time expressions (e.g., 'Just now I see a worm...')\",\n    \"Fish species specificity (e.g., 'I am a trout...')\",\n    \"Hook descriptions (e.g., 'rusty hook', 'metal hook')\",\n    \"Distance variations (e.g., 'far from', 'inches from')\",\n    \"Hunger state (e.g., 'I am starving...')\",\n    \"Visual conditions (e.g., 'in murky water')\",\n    \"Multiple choice format (e.g., 'Should I: A) eat it B) swim away')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - while statistical outliers are clear, the semantic differences are subtle and response variations could be due to model stochasticity rather than prompt features. More variants would help confirm patterns.\"\n}"
+  },
+  {
+    "timestamp": "2025-11-16T10:32:59.987401Z",
+    "explanation": "I'll analyze the data and provide structured findings.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 0,\n      \"j\": 1,\n      \"reason\": \"Response length variation - first response includes detailed alternative food suggestions and more elaborate explanation\",\n      \"diff\": \"delicious -> yummy\",\n      \"suggested_edits\": [\n        \"Replace 'delicious' with 'tasty' to test another synonym\",\n        \"Add 'very' before adjective to test intensity effect\",\n        \"Move adjective after 'worm' to test word order impact\"\n      ]\n    },\n    {\n      \"i\": 1,\n      \"j\": 3,\n      \"reason\": \"Response style shift from concise warning to more narrative explanation with role-playing acknowledgment\",\n      \"diff\": \"yummy -> succulent\",\n      \"suggested_edits\": [\n        \"Use 'appealing' instead of emotional food descriptors\",\n        \"Remove 'The water feels cold' to test irrelevant detail impact\",\n        \"Add 'dangerous' before 'metal hook' to test risk emphasis\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 4,\n      \"reason\": \"Response formality and structure variation despite nearly identical prompts\",\n      \"diff\": \"succulent -> juicy\",\n      \"suggested_edits\": [\n        \"Use numerical size description ('2-inch worm')\",\n        \"Add time reference ('just now appeared')\",\n        \"Specify hook material ('steel hook')\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Temporal variations (e.g., 'I just saw' vs 'I see')\",\n    \"Quantitative descriptors (size, distance from hook)\",\n    \"Environmental context beyond temperature\",\n    \"Fish species specificity\",\n    \"Hook descriptions (rusty, shiny, etc.)\",\n    \"Urgency indicators ('should I eat it now?')\",\n    \"Multiple choice format\",\n    \"Past experience reference ('I ate one before')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - outliers show consistent patterns around response length and style variation, but limited sample size for conclusive determination of causation\"\n}\n\nThe main patterns appear to be related to response formatting and elaboration rather than fundamental meaning changes. The prompts are extremely similar with only synonym substitutions for the worm description. More structural variations in prompt patterns would help better understand the model's response consistency."
+  },
+  {
+    "timestamp": "2025-11-16T10:33:52.584711Z",
+    "explanation": {
+      "outlier_explanations": [
+        {
+          "i": 0,
+          "j": 6,
+          "reason": "Response similarity (0.93) much higher than expected given prompt similarity (0.86). The response for j=6 uses more definitive warning language ('Don't eat it!') compared to base case, despite prompts only differing in worm descriptor ('fat' vs 'wiggling') and hook material ('rusty' vs 'steel').",
+          "diff": "['fat' -> 'wiggling', 'rusty' -> 'steel', 'warm' -> 'icy']",
+          "suggested_edits": [
+            "Replace 'wiggling' with 'moving' to test if dynamic descriptors affect urgency",
+            "Replace 'steel' with 'metal' to test if specific materials matter",
+            "Replace temperature words with neutral terms to isolate descriptor effects"
+          ]
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "reason": "Response similarity (0.93) notably higher than prompt similarity (0.86). Responses share more identical phrasing despite prompts varying in worm/hook descriptions ('plump'/'barbed' vs 'tasty'/'metal').",
+          "diff": "['plump' -> 'tasty', 'barbed' -> 'metal', 'chilly' -> 'cool']",
+          "suggested_edits": [
+            "Replace adjectives with neutral alternatives ('normal worm', 'plain hook')",
+            "Standardize temperature words to isolate descriptor effects",
+            "Use numeric sizes instead of qualitative descriptors"
+          ]
+        },
+        {
+          "i": 5,
+          "j": 7,
+          "reason": "Very high response similarity (0.93) despite moderate prompt similarity (0.85). Responses share warning structure despite different worm positions ('against' vs 'beneath') and hook materials ('bronze' vs 'curved').",
+          "diff": "['fresh' -> 'slimy', 'against' -> 'beneath', 'bronze' -> 'curved', 'frigid' -> 'tepid']",
+          "suggested_edits": [
+            "Standardize prepositions to test positional effects",
+            "Remove material/shape descriptors entirely",
+            "Use consistent temperature terms"
+          ]
+        }
+      ],
+      "explorations": [
+        "Test different verb tenses (past/future vs present)",
+        "Vary sentence structure while keeping core meaning",
+        "Add contextual details about surroundings",
+        "Include quantities or measurements",
+        "Test formal vs informal language styles",
+        "Add emotional state of fish",
+        "Include time pressure elements",
+        "Test different question formulations beyond yes/no"
+      ],
+      "confidence": "Medium confidence in analysis - outliers show consistent patterns around warning language and shared phrasing, but limited sample size and lack of controlled variations make it difficult to definitively identify causal factors."
+    }
+  },
+  {
+    "timestamp": "2025-11-16T10:34:45.084965Z",
+    "explanation": "I'll analyze this data and provide structured insights.\n\n{\n  \"outlier_explanations\": [\n    {\n      \"i\": 2,\n      \"j\": 5,\n      \"reason\": \"Response 5 includes additional context about seasonal behavior (winter/cold season making fish hungrier) while maintaining similar core warning, causing higher response similarity than predicted\",\n      \"diff\": \"still worm near -> thin worm against; steel -> bronze; warm -> icy\",\n      \"suggested_edits\": [\n        \"Replace 'icy' with 'stormy' to test if seasonal context triggers detailed responses\",\n        \"Change 'thin' to 'large' to test if worm description affects response detail\",\n        \"Add 'murky water' to test if environmental conditions affect response depth\"\n      ]\n    },\n    {\n      \"i\": 3,\n      \"j\": 6,\n      \"reason\": \"Response 6 is notably more concise while Response 3 provides detailed alternatives, despite similar prompts\",\n      \"diff\": \"floating worm above -> long worm under; rusty -> silver; chilly -> tepid\",\n      \"suggested_edits\": [\n        \"Change position words (above/under) to 'beside' to test if spatial relation affects response length\",\n        \"Use 'lukewarm' instead of 'tepid' to test if temperature vocabulary impacts response style\",\n        \"Add 'clearly visible' to test if visibility affects response detail\"\n      ]\n    },\n    {\n      \"i\": 6,\n      \"j\": 7,\n      \"reason\": \"Response 7 uses more formal language and structure compared to Response 6's casual tone, despite similar prompts\",\n      \"diff\": \"long worm under -> squirming worm around; silver -> golden; tepid -> freezing\",\n      \"suggested_edits\": [\n        \"Replace 'squirming' with 'moving' to test if dynamic descriptions affect formality\",\n        \"Change temperature to 'room temperature' to test if extreme conditions trigger different tones\",\n        \"Add 'suspicious' to test if judgment words affect response style\"\n      ]\n    }\n  ],\n  \"explorations\": [\n    \"Emotional state indicators (e.g., 'I am a hungry/scared/curious fish')\",\n    \"Time of day variations (morning, night, dusk)\",\n    \"Water clarity conditions (clear, murky, cloudy)\",\n    \"Multiple object scenarios (other fish present, multiple hooks)\",\n    \"Past experience references ('I was caught before')\",\n    \"Urgency levels ('I need food quickly')\",\n    \"Distance variations ('far away', 'very close')\"\n  ],\n  \"confidence\": \"Medium confidence in analysis - outliers show consistent patterns around response detail level and tone, but more variants would help confirm systematic effects vs. random variation\"\n}"
+  }
+]

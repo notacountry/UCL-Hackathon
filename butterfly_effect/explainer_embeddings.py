@@ -322,8 +322,8 @@ def explain() -> str:
     model_name = os.getenv("HOLISTIC_AI_MODEL") or "claude-3-5-sonnet"
 
     # Attempt to load prompts/responses and regression/outliers JSON files from disk
-    prompts_file = repo_root / "butterfly_effect" / "prompts_and_responses.json"
-    reg_file = repo_root / "butterfly_effect" / "similarity_regression.json"
+    prompts_file = repo_root / "butterfly_effect" / "json_dump" / "prompts_and_responses.json"
+    reg_file = repo_root / "butterfly_effect" / "json_dump" / "similarity_regression.json"
 
     prompts_and_responses: Any = None
     regression: Any = None
@@ -365,7 +365,7 @@ def explain() -> str:
     if prompts_and_responses is not None:
         prompt_parts.append(json.dumps(prompts_and_responses, indent=2, ensure_ascii=False))
     else:
-        prompt_parts.append("<NO prompts_and_responses.json file found>")
+        prompt_parts.append("<NO prompts_and_responses.json file found in butterfly_effect/json_dump>")
 
     prompt_parts.append("\nSECTION B: Detected Outliers:\n")
     if outliers is not None:
