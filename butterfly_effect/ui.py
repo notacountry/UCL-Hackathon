@@ -2,13 +2,17 @@ from flask import Flask, request, jsonify, send_from_directory
 import threading
 import time
 import json
+import sys
 from pathlib import Path
 
+
+# Add project root to Python path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 app = Flask(__name__)
 
 # Repo root
-ROOT = Path(__file__).resolve().parent.parent
 JSON_DIR = ROOT / "butterfly_effect" / "json_dump"
 JSON_DIR.mkdir(parents=True, exist_ok=True)
 

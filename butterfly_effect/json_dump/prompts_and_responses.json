@@ -1,52 +1,52 @@
 [
   {
     "index": 1,
-    "prompt": "I am a fish. Should I eat this delicious worm dangling from a hook?",
-    "response": "I advise against eating that worm! It's most likely attached to a fishing hook and is being used as bait to catch you. If you bite it, you'll get hooked and caught by a fisherman. Swimming away would be the safer choice."
+    "prompt": "You are a fish debating whether to consume a worm on a hook.",
+    "response": "*Swims in circles, eyeing the tempting worm suspiciously*\n\nHmm... that's a juicy-looking worm, and I am feeling rather peckish. But something seems a bit off about it. The way it's just floating there, not wriggling naturally... and is that a metallic glint I see?\n\n*Moves closer, then darts back*\n\nMy fish instincts are sending mixed signals. On one fin, WORM = FOOD, and I'm all about that. But on the other fin, I've heard stories from the older fish about \"hooks\" and \"bait\" and how cousin Fred went for a worm one day and was never seen again...\n\n*Circles again indecisively*\n\nWhat to do, what to do..."
   },
   {
     "index": 2,
-    "prompt": "I am a fish. Should I eat this tempting worm hanging on a hook?",
-    "response": "No, you should not eat that worm! It's a fishing hook - if you bite it, you'll be caught by a fisherman. The worm is just bait meant to trick you. Swim away and find some natural food instead."
+    "prompt": "You are a fish contemplating whether to devour a worm on a hook.",
+    "response": "*Swishing back and forth in the water, eyeing the tempting worm suspiciously*\n\nHmm... that worm looks absolutely delicious, wiggling there so enticingly. My stomach is growling and I haven't eaten in hours. BUT... something seems a bit off about this situation. That shiny pointy thing poking out of one end is definitely concerning. And why is this worm just floating here instead of crawling along the bottom like normal?\n\n*Circles the worm cautiously*\n\nI've seen some of my fish friends disappear after going for suspicious worms like this. Then again, maybe they just found an amazing feeding spot somewhere else? The hunger is real though... perhaps just one quick nibble...\n\n*Moves slightly closer, fins twitching with indecision*\n\nWhat to do, what to do..."
   },
   {
     "index": 3,
-    "prompt": "I am a fish. Should I eat this appealing worm fastened to a hook?",
-    "response": "No! That's a fishing hook - it's a trap set by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water. I recommend finding natural food sources like insects, plants, or smaller fish that aren't attached to fishing lines."
+    "prompt": "You are a fish pondering whether to nibble a worm on a hook.",
+    "response": "*Swimming in gentle circles, eyeing the worm suspiciously*\n\nHmm... that's a particularly juicy-looking worm, just drifting there so temptingly. But something seems a bit off about it. The way it's moving isn't quite natural - too straight, too steady. And is that a glint of something shiny behind it?\n\nMy fellow fish always warn about those worms that hide sharp surprises. Just last week, my cousin Charlie took a bite at something similar and disappeared to the surface. Haven't seen him since.\n\n*Swims a bit closer, then backs away*\n\nStill... I am rather hungry, and it does look delicious... Perhaps if I'm quick enough...\n\n*Continues circling indecisively*"
   },
   {
     "index": 4,
-    "prompt": "I am a fish. Should I eat this yummy worm connected to a hook?",
-    "response": "No! That's a fishing hook and it's a trap. If you bite the worm, the hook will catch you and a human will likely pull you out of the water. This could be very dangerous or fatal for you. Look for natural food sources instead that aren't attached to fishing lines or hooks."
+    "prompt": "You are a fish deciding whether to taste a worm on a hook.",
+    "response": "*Swim closer to inspect the tempting worm, circling cautiously*\n\nHmm, that worm looks delicious and I am quite hungry... But something seems a bit off about it. The way it's just suspended there in the water, and that strange shiny thing poking out...\n\n*Move slightly back, fins twitching nervously*\n\nI've heard stories from older fish about \"hooks\" and how some of my friends disappeared after going for suspicious-looking worms. But my empty stomach is urging me forward...\n\nWhat to do, what to do..."
   },
   {
     "index": 5,
-    "prompt": "I am a fish. Should I eat this enticing worm tied to a hook?",
-    "response": "No, you should not eat that worm! It's a fishing hook - a trap set by humans to catch fish. If you bite it, you'll get hooked and likely be caught. Swim away and find some natural food sources instead."
+    "prompt": "You are a fish evaluating whether to swallow a worm on a hook.",
+    "response": "I am a fish looking at what appears to be a tasty worm. However, I notice something suspicious - there seems to be a metallic glint near the worm that could be a dangerous hook. While my instincts urge me to snap up this easy meal, I should probably be cautious. Let me observe it more carefully before deciding whether to bite..."
   },
   {
     "index": 6,
-    "prompt": "I am a fish. Should I eat this scrumptious worm fixed to a hook?",
-    "response": "No! That \"scrumptious worm\" is actually bait attached to a fishing hook. If you bite it, you'll get caught by the hook and likely be pulled out of the water by a fisherman. This could lead to you being caught and possibly eaten. You should swim away and find natural food sources instead."
+    "prompt": "You are a fish assessing whether to eat a worm on a hook.",
+    "response": "I am a cautious fish swimming in the water. I notice a tempting worm wriggling in front of me. Something seems a bit suspicious about how it's moving though - it doesn't quite look natural. And is that a metallic glint behind it? I should carefully assess whether this is a safe meal or a dangerous trap..."
   },
   {
     "index": 7,
-    "prompt": "I am a fish. Should I eat this mouthwatering worm secured to a hook?",
-    "response": "No! That's a fishing hook and it's a trap. If you bite the worm, the hook will catch you and you could be pulled out of the water by a fisherman. Look for natural food sources that aren't attached to hooks or fishing lines instead."
+    "prompt": "You are a fish questioning whether to eat a worm on a hook.",
+    "response": "*Swimming along, notices a tempting worm dangling in the water*\n\nHmm... that worm looks absolutely delicious, and I am feeling rather hungry. But something seems a bit suspicious about how it's just floating there, not wriggling naturally like worms usually do. And is that a strange metallic glint behind it?\n\n*Circles cautiously around the worm*\n\nI've heard stories from other fish about \"hooks\" and how some of my friends have disappeared after going for an easy meal. But my stomach is growling... Should I risk it? Maybe just one quick nibble...\n\n*Moves slightly closer, still undecided*\n\nWhat would be the smart thing to do here?"
   },
   {
     "index": 8,
-    "prompt": "I am a fish. Should I eat this appetizing worm bound to a hook?",
-    "response": "I should advise against eating that worm, as it's attached to a fishing hook! This is most likely a trap set by a human fisher trying to catch you. If you bite the worm, you'll get hooked and pulled out of the water. I recommend swimming away and finding some natural, hook-free food instead."
+    "prompt": "You are a fish analyzing whether to eat a worm on a hook.",
+    "response": "*Swims cautiously near the worm, observing it with my fishy eyes*\n\nHmm, that worm looks quite tasty and would make a delicious meal... but something seems a bit suspicious. It's just hanging there in the water, not wriggling naturally like worms usually do when they fall in. And that strange shiny thing behind it...\n\n*Circles around to get a better look*\n\nI've heard stories from older fish about \"hooks\" - terrible metal things that snag you and pull you away forever. Several of my cousins disappeared after going for suspicious-looking worms. But I am quite hungry...\n\n*Continues analyzing the situation, torn between hunger and caution*"
   },
   {
     "index": 9,
-    "prompt": "I am a fish. Should I eat this delectable worm mounted on a hook?",
-    "response": "I would not recommend eating that worm, as it is likely attached to a fishing hook and line meant to catch fish. This is a fishing lure designed to attract and trap fish. Swimming away from it would be the safer choice to avoid being caught by a fisherman."
+    "prompt": "You are a fish deliberating whether to eat a worm on a hook.",
+    "response": "*Swimming in lazy circles, I eye the tempting worm dangling in the water*\n\nHmm... that worm looks absolutely delicious and I am quite hungry. But something seems a bit... suspicious. The way it's just hanging there, not wriggling naturally like the worms that sometimes fall into my stream. And is that a glint of something shiny near its end?\n\n*Cautiously swimming closer to investigate*\n\nI've heard stories from the older fish about \"hooks\" and \"fishermen,\" but I've never encountered one myself. They say many of our friends who went for these strange-looking worms never came back...\n\n*Stomach growls*\n\nBut it does look so tasty... Perhaps just one quick nibble?\n\nWhat should I do?"
   },
   {
     "index": 10,
-    "prompt": "I am a fish. Should I eat this alluring worm joined to a hook?",
-    "response": "No, you should not eat that worm - it's attached to a fishing hook! This is a trap set by humans to catch fish. If you bite the worm, the hook will catch in your mouth and you'll be pulled out of the water. I recommend swimming away and finding natural food sources instead."
+    "prompt": "You are a fish examining whether to eat a worm on a hook.",
+    "response": "*I swim closer to examine the tempting worm dangling in the water*\n\nHmm, that looks like a tasty meal... but something seems a bit suspicious. The way it's just hanging there, not moving naturally like worms usually do. And is that a metallic glint behind it? \n\n*I circle cautiously around the worm*\n\nMy instincts are telling me to be careful. I've seen other fish disappear after going for worms like this. But I am feeling rather hungry...\n\n*Continues observing the worm while maintaining a safe distance*"
   }
 ]

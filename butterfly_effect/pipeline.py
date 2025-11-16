@@ -7,16 +7,13 @@ sys.path.insert(0, str(ROOT))
 
 # Now import with full package path
 from butterfly_effect.variant_generator import VariantGenerator
-from variant_generator import VariantGenerator
+# REMOVE THIS LINE - it's causing the error:
+# from variant_generator import VariantGenerator
 from butterfly_effect.orchestrator import Orchestrator
 from butterfly_effect.task_solving import TaskSolvingAgent
 from sentence_transformers import SentenceTransformer
 import json
 from datetime import datetime
-from pathlib import Path
-
-# make a repo-root `ROOT` similar to other scripts
-ROOT = Path(__file__).resolve().parent.parent
 
 from butterfly_effect.explainer_embeddings import ExplainerEmbeddings, explain
 import numpy as np
